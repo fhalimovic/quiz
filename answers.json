@@ -1,0 +1,3263 @@
+{
+  "Evendžers": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "Mark VII",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "9.11.1488",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "Bruce Banner",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1942–1944",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "Oko Agamotta",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "1200 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "Viac než 6",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "Zlato",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Vision a Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Tanto",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Howard Stark",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Wakandské štíty od Shuri",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "Clint Eastwood ",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Žltá so zlatým odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "FRIDAY",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Black Widow",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Kruh",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Devianti",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "Killmonger Joe",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "Hugo Weaving",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Len Tony Stark",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "Project Insight",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Bojový pilot v letectve USA",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Accuser",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Michael Keaton",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "Kniha Cagliostra",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Killmonger",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "No answer provided.",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Xu Wenwu",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "Whiplash suit",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Kang the Conqueror",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "James Rogers Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "No answer provided.",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Moci",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V žezle Lokiho",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Tesseract",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Thanos",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "V oku Agamotta",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Power Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Star-Lord",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "Snezna planeta",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Mysle",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Pozostatok Big Bangu",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Ancient One",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vznikli pri Veľkom tresku",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-838",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Professor Charles Xavier",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "John Krasinski",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "manual_incorrect",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "He Who Remains",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "Peter Parker",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Žiadny - vrodená schopnosť",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Quantum Realm",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Iný herec",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "838",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Človek z 31. storočia",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "Keith David",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "Avengers",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Nick Fury prichádza k Tonymu",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "J. Robert Oppenheimer",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "7 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "10 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "Nick Fury",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "183 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Iron Man Mark I",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "Avengers",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Chris Hemsworth",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "Iron Man",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "Jon Favreau",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Female Robot Intelligence Design Assistant",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3495",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "Final war",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "OG UNIZA Esports": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "Mark VII",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "1967",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "Tony Stark",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1942–1944",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "Oko Agamotta",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "1500 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "Viac než 6",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "Titanium",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Vision a Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Dr. Erskine",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Wakandské štíty od Shuri",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "Clint Barton",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Modrá so strieborným odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "EDITH",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Wanda Maximoff a Pietro Maximoff",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Trojuholník",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Titans",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "No answer provided.",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "Hugo Weaving",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Tony Stark a Bruce Banner",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "A.I.M.",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Veteránsky poradca (poradca pre PTSD)",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Accuser",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Michael Keaton",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "Kniha Cagliostra",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Killmonger",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "No answer provided.",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Xu Wenwu",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "Whiplash suit",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Ghost",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "Bucky Steven Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Reality Stone",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V žezle Lokiho",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Tesseract",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Thanos",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "Carma thaz",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Power Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Star-Lord",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "Na planéte Vormir",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Mysle",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Temná hmota Aether",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vznikli pri Veľkom tresku",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-838",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Professor Charles Xavier",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "John Krasinski",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "Time varranty agency",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "Eternity",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Spider-Man: No Way Home",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "Peter Parker",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Žiadny - vrodená schopnosť",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "Doctor strange",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Quantum Realm",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Laurence Fishburne",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "838",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Človek z 31. storočia",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "James Earl Jones",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "Multiverse saga",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "Tom hiddelston",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Nick Fury prichádza k Tonymu",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "J. Robert Oppenheimer",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "Samuel L. jackson",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "6 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "15 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "Iron man",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "183 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Proof That Tony Stark Has a Heart",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "Avengers",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "Black Panther",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "Russo",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Female Replacement Intelligent Digital Assistant Youth",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3549",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "Avengers part 2",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "Plachtoví Avengeri 🦾": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "Mark VI",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "1984",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "Tony Stark",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1943–1945",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "Oko Agamotta",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "2000 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "Viac než 6",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "Zlato a titán",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Vision a Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Howard Stark",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Wakandské štíty od Shuri",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "Quinn ",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Žltá so zlatým odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "EDITH",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Black Widow / Clint Barton",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Trojuholník",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Devianti",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "NEGER",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "Hugo Weaving",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Tony Stark a Bruce Banner",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "Red skull ",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "A.I.M.",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Bojový pilot v letectve USA",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Accuser",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Willem Dafoe",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "Kniha Cagliostra",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Killmonger",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "No answer provided.",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Xu Wenwu",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "Mark 2",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Kang the Conqueror",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "Bucky Steven Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Reality Stone",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V žezle Lokiho",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Tesseract",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Thanos",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "V oku Agamotta",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Power Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Star-Lord",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "Pluto",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Mysle",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Temná hmota Aether",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vznikli pri Veľkom tresku",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-838",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Reed Richards",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "John Krasinski",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "Time Variance Authority",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "He Who Remains",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Spider-Man: No Way Home",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "No answer provided.",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Žiadny - vrodená schopnosť",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Quantum Realm",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Samuel L. Jackson",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "630",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Človek z 31. storočia",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "James Earl Jones",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "Thunderbolts",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "Robert Downey jr",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Nick Fury prichádza k Tonymu",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "J. Robert Oppenheimer",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "Robert Downey jr",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "6 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "20 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "Nick Fury",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "181 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Proof That Tony Stark Has a Heart",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "Project Signalis",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "The Avengers",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "Mark Russo ",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Female Replacement Intelligent Digital Assistant Youth",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3495",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "Avengerd 3",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "MyčoNemáNároQ": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "Mark V",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "1963",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "Nick Fury",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1943–1945",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "No answer provided.",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "2000 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "Viac než 6",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "Adamantium",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Vision a Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "No answer provided.",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Klasický vibranium štít",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "Clint Barton",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Žltá so zlatým odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "EDITH",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Wanda Maximoff a Pietro Maximoff",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Trojuholník",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "Heil hitler",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Titans",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "Michael Jordan ",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "James Spader",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Tony Stark a Bruce Banner",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "Red Skull",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "Hydra",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Bojový pilot v letectve USA",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Supreme",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Danny DeVito",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "No answer provided.",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Killmonger",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "Jack ",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Trevor Slattery",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "Jozef",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Ghost",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "Bucky Steven Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Reality Stone",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V Tesseracte",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Chleba",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Iron Man",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "V oku Agamotta",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Mind Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Star-Lord",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "Na spodku priepasti ",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Priestoru",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Temná hmota Aether",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Wong",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vyťažili ",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-838",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "161",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Reed Richards",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "Michael Fassbender",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "Kang the conqueror",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "He Who Remains",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Spider-Man: No Way Home",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "Peter Parker",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Sling Ring",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "Doktor strange",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Microverse",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Morgan Freeman",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "1488",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Deviant",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "James Earl Jones",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "Uniza",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Infinity War",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "Stanley",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Tony stretáva Nicka Furyho",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "Stephen Hawking",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "7 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "15 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "Black widow",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "179 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Built by Genius",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "Earths mightiest heroes",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Chris Hemsworth",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "Guardians of the Galaxy",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "Stan lee",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Female Replacement Intelligent Digital Assistant Youth",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3549",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "Gameover ",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "Koťátka": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "Mark V",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "1987",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "S.H.I.E.L.D.",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1943–1945",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "Oko Agamotta",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "1200 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "1-3",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "zliatina cín - zlato",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Howard Stark",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Klasický vibranium štít",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Žltá so zlatým odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "EDITH",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Wanda Maximoff a Pietro Maximoff",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Trojuholník",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "i am ironman",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Titans",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "No answer provided.",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "Hugo Weaving",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Tony Stark a Bruce Banner",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "howard ",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "Hydra",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Veteránsky poradca (poradca pre PTSD)",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Commander",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Michael Keaton",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "Temná Kniha (The Darkhold)",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Ultron",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Justin Hammer",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "jano",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Xu Wenwu",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "mark II",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Yellowjacket",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "James Buchanan Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Reality Stone",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V žezle Lokiho",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Tesseract",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Thanos",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "V oku Agamotta",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Power Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Hulk",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "Na planéte Vormir",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Mysle",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Temná hmota Aether",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vznikli pri Veľkom tresku",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Professor Charles Xavier",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "Chris Evans",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "keng ",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "He Who Remains",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Spider-Man: No Way Home",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "Peter Parker",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Žiadny - vrodená schopnosť",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "wanda vision",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Quantum Realm",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Samuel L. Jackson",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "No answer provided.",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Človek z 31. storočia",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "Morgan Freeman",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "65",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Tony stretáva Nicka Furyho",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "J. Robert Oppenheimer",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "robert downey junior",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "5 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "15 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "capitan america",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "181 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Iron Man Mark I",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "No answer provided.",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "The Avengers",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "stan lee",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Fast Response Intelligence Day Assistant",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3549",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "infinity war part 2",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "Princezky👑": [
+    null,
+    null,
+    {
+      "question": "Aký model obleku nosí Tony Stark v bitke o New York?",
+      "answer": "No answer provided.",
+      "correct_answer": "Mark VII"
+    },
+    {
+      "question": "Aký je dátum úmrtia rodičov Tonyho Starka podľa Captain America: Civil War?",
+      "answer": "No answer provided.",
+      "correct_answer": "16. december 1991"
+    },
+    {
+      "question": "Kto navrhol Quinjet pre Avengers?",
+      "answer": "S.H.I.E.L.D.",
+      "correct_answer": "S.H.I.E.L.D."
+    },
+    {
+      "question": "V akom roku sa odohráva Captain America: The First Avenger?",
+      "answer": "1943–1945",
+      "correct_answer": "1943–1945"
+    },
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "Oko Agamotta",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "1200 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "Viac než 6",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "Oceľ",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Captain America",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Howard Stark",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Wakandské štíty od Shuri",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "Edward",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Žltá so zlatým odleskom",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "FRIDAY",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "Wanda Maximoff a Pietro Maximoff",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Yelena Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Trojuholník",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "No answer provided.",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Titans",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "No answer provided.",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "Josh Brolin",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Tony Stark a Bruce Banner",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "A.I.M.",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Bojový pilot v letectve USA",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Accuser",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Michael Keaton",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "Temná Kniha (The Darkhold)",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "Vision",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Ultron",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Obadiah Stane",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "No answer provided.",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Trevor Slattery",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "Whiplash suit",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "Kang the Conqueror",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "Bucky Steven Barnes",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "Reality Stone",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "Ronan the Accuser",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "V čele Visiona",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "Tesseract",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "Thanos",
+      "correct_answer": "Thanos"
+    },
+    {
+      "question": "Kde sa nachádzal Time Stone?",
+      "answer": "V oku Agamotta",
+      "correct_answer": "V oku Agamotta"
+    },
+    {
+      "question": "Aký kameň získal Thanos ako prvý?",
+      "answer": "Power Stone",
+      "correct_answer": "Power Stone"
+    },
+    {
+      "question": "Ktorý Avenger držal Power Stone holou rukou?",
+      "answer": "Star-Lord",
+      "correct_answer": "Star-Lord"
+    },
+    {
+      "question": "Kde bol Soul Stone ukrytý?",
+      "answer": "No answer provided.",
+      "correct_answer": "Na planéte Vormir"
+    },
+    {
+      "question": "Kto obetoval svoju dušu pre Soul Stone?",
+      "answer": "Gamora a Black Widow",
+      "correct_answer": "Gamora a Black Widow"
+    },
+    {
+      "question": "Kto bol \"sprievodcom\" na Vormire?",
+      "answer": "Red Skull",
+      "correct_answer": "Red Skull"
+    },
+    {
+      "question": "Ktorý Kameň nekonečna bol posledný, ktorý Thanos získal?",
+      "answer": "Kameň Mysle",
+      "correct_answer": "Kameň Mysle"
+    },
+    {
+      "question": "Aký bol pôvod Reality Stone?",
+      "answer": "Temná hmota Aether",
+      "correct_answer": "Temná hmota Aether"
+    },
+    {
+      "question": "Kto držal Time Stone proti Thanosovi v Endgame?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Doctor Strange"
+    },
+    {
+      "question": "Ako vznikli kamene nekonečna?",
+      "answer": "Vznikli pri Veľkom tresku",
+      "correct_answer": "Vznikli pri Veľkom tresku"
+    },
+    {
+      "question": "Aké slová povedal Tony, keď použil rukavicu?",
+      "answer": "I am Iron Man",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký je názov sveta, kam padol Doctor Strange v Multiverse of Madness?",
+      "answer": "Earth-838",
+      "correct_answer": "Earth-838"
+    },
+    {
+      "question": "Aké číslo má hlavná realita MCU?",
+      "answer": "Earth-616",
+      "correct_answer": "Earth-616"
+    },
+    {
+      "question": "Kto je hlavou Illuminati v Earth-838?",
+      "answer": "Professor Charles Xavier",
+      "correct_answer": "Professor Charles Xavier"
+    },
+    {
+      "question": "Aký herec stvárnil Reed Richardsa?",
+      "answer": "John Krasinski",
+      "correct_answer": "John Krasinski"
+    },
+    {
+      "question": "Kto v Loki dozerá na plynutie času (celý názov)?",
+      "answer": "TIME VARIATION AGENCY",
+      "correct_answer": "Time Variance Authority"
+    },
+    {
+      "question": "Ako sa volá entita, ktorá stráži hranice multivesmíru?",
+      "answer": "The Watcher",
+      "correct_answer": "He Who Remains"
+    },
+    {
+      "question": "Ako sa volá film, kde sa prvýkrát ukázal multivesmír?",
+      "answer": "Doctor Strange",
+      "correct_answer": "Spider-Man: No Way Home"
+    },
+    {
+      "question": "Aké sú mená všetkých troch Spider-Manov v MCU multiverse?",
+      "answer": "No answer provided.",
+      "correct_answer": "Peter Parker"
+    },
+    {
+      "question": "Aký artefakt používa America Chavez na cestovanie multivesmírom?",
+      "answer": "Žiadny - vrodená schopnosť",
+      "correct_answer": "Žiadny - vrodená schopnosť"
+    },
+    {
+      "question": "Čo robí Loki na konci 2. sezóny Loki?",
+      "answer": "Sedí na tróne a udržuje realitu",
+      "correct_answer": "Sedí na tróne a udržuje realitu"
+    },
+    {
+      "question": "Kto zničil Darkhold vo všetkých vesmíroch?",
+      "answer": "Wanda Maximoff",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Ako sa volá svet, kde sa odohráva väčšina Quantumania?",
+      "answer": "Quantum Realm",
+      "correct_answer": "Quantum Realm"
+    },
+    {
+      "question": "Ktorý herec hral variant Nicka Furyho vo What If...?",
+      "answer": "Morgan Freeman",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aké univerzum pochádza Spider-Man z Tobeyho verzie?",
+      "answer": "312",
+      "correct_answer": "Earth-96283"
+    },
+    {
+      "question": "Aký je názov rasy, ku ktorej patrí Kang?",
+      "answer": "Človek z 31. storočia",
+      "correct_answer": "Človek z 31. storočia"
+    },
+    {
+      "question": "Kto hrá The Watchera (hlas)?",
+      "answer": "James Earl Jones",
+      "correct_answer": "Jeffrey Wright"
+    },
+    {
+      "question": "Aký názov má multivesmírna verzia Avengers plánovaná v MCU?",
+      "answer": "Doomsday",
+      "correct_answer": "Secret Wars"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "Robert Downey jr",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Tony stretáva Nicka Furyho",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "Albert Einstein",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "Robert Downey jr",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "8 rokov",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "15 miliárd dolárov",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "Thor",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "183 minút",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Built by Genius",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "World savers",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "Robert Downey Jr.",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "Iron Man",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "No answer provided.",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "Female Replacement Intelligent Digital Assistant Youth",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "3495",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "Infinity war 2",
+      "correct_answer": "Mary Lou"
+    }
+  ],
+  "Renáta": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "question": "Aký tvar má amulet Doctora Strangea?",
+      "answer": "No answer provided.",
+      "correct_answer": "Oko Agamotta"
+    },
+    {
+      "question": "Aký je Thorov vek podľa Avengers: Infinity War?",
+      "answer": "1200 rokov",
+      "correct_answer": "1500 rokov"
+    },
+    {
+      "question": "Koľko jazykov ovláda Natasha Romanoff?",
+      "answer": "4-5",
+      "correct_answer": "Viac než 6"
+    },
+    {
+      "question": "Z akého materiálu je Iron-Manov oblek Mark 2?",
+      "answer": "No answer provided.",
+      "correct_answer": "Zlato a titán"
+    },
+    {
+      "question": "Kto zdvihol Mjolnir okrem Thora v MCU?",
+      "answer": "Hulk",
+      "correct_answer": "Vision a Captain America"
+    },
+    {
+      "question": "Aký druh zbrane používa Hawkeye v Endgame počas misie v Tokiu?",
+      "answer": "Katana",
+      "correct_answer": "Katana"
+    },
+    {
+      "question": "Kto bol vyvinul sérum, po ktorom sa zo Steva stal Captain America?",
+      "answer": "Howard Stark",
+      "correct_answer": "Dr. Erskine"
+    },
+    {
+      "question": "Aké meno mala Thorova nová sekera?",
+      "answer": "Stormbreaker",
+      "correct_answer": "Stormbreaker"
+    },
+    {
+      "question": "Aký štít mal Steve Rogers v Avengers: Infinity War?",
+      "answer": "Wakandské štíty od Shuri",
+      "correct_answer": "Wakandské štíty od Shuri"
+    },
+    {
+      "question": "Aké je skutočné civilné meno Hawkeyea v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Clint Barton"
+    },
+    {
+      "question": "Aká je farba očí Visiona?",
+      "answer": "Zelená",
+      "correct_answer": "Žltá so zlatým odleskom"
+    },
+    {
+      "question": "Ako sa volá AI systém v Spider-Manovom obleku?",
+      "answer": "VERONICA",
+      "correct_answer": "KAREN"
+    },
+    {
+      "question": "Kto sa narodil v Sokovii?",
+      "answer": "No answer provided.",
+      "correct_answer": "Wanda Maximoff a Pietro Maximoff"
+    },
+    {
+      "question": "Ako sa volá sestra Natashi?",
+      "answer": "Anya Belova",
+      "correct_answer": "Yelena Belova"
+    },
+    {
+      "question": "Aký tvar má Tonyho ark reaktor po Iron Man 2?",
+      "answer": "Kruh",
+      "correct_answer": "Trojuholník"
+    },
+    {
+      "question": "Aký je posledný citát Tonyho pred jeho smrťou?",
+      "answer": "No answer provided.",
+      "correct_answer": "I am Iron Man"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ako sa volá rasa, z ktorej pochádza Thanos?",
+      "answer": "Kree",
+      "correct_answer": "Eternals"
+    },
+    {
+      "question": "Aké je celé meno Killmongera?",
+      "answer": "No answer provided.",
+      "correct_answer": "Erik Stevens"
+    },
+    {
+      "question": "Aký herec hrá Red Skulla v Avengers: Infinity War a Endgame?",
+      "answer": "James Spader",
+      "correct_answer": "Ross Marquand"
+    },
+    {
+      "question": "Kto vytvoril Ultrona?",
+      "answer": "Bruce Banner a Nick Fury",
+      "correct_answer": "Tony Stark a Bruce Banner"
+    },
+    {
+      "question": "Ktorý záporák sa objavil ako prvý v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Kto je Helin otec?",
+      "answer": "Odin",
+      "correct_answer": "Odin"
+    },
+    {
+      "question": "Ako sa volá organizácia, ktorú založil Alexander Pierce?",
+      "answer": "Hydra",
+      "correct_answer": "Project Insight"
+    },
+    {
+      "question": "Aké bolo pôvodné zamestnanie Sama Wilsona, keď ho prvýkrát stretol Steve Rogers v Captain America: The Winter Soldier?",
+      "answer": "Mechanik pre S.H.I.E.L.D.",
+      "correct_answer": "Veteránsky poradca (poradca pre PTSD)"
+    },
+    {
+      "question": "Aký titul má Ronan?",
+      "answer": "Kree Supreme",
+      "correct_answer": "Kree Accuser"
+    },
+    {
+      "question": "Kto hral Vulturea?",
+      "answer": "Jack Nicholson",
+      "correct_answer": "Michael Keaton"
+    },
+    {
+      "question": "Aký kľúčový artefakt alebo zdroj sily používal Kaecilius na vykonávanie svojich temných rituálov a ohýbanie reality vo filme Doctor Strange?",
+      "answer": "No answer provided.",
+      "correct_answer": "Kniha Cagliostra"
+    },
+    {
+      "question": "Ako sa volá android, ktorého vytvoril Ultron ako \"nové telo\"?",
+      "answer": "FRIDAY",
+      "correct_answer": "Vision"
+    },
+    {
+      "question": "Kto zabil T’Challu v alternatívnej realite What If...?",
+      "answer": "Thanos",
+      "correct_answer": "Killmonger"
+    },
+    {
+      "question": "Kto je otcom Star-Lorda?",
+      "answer": "Ego",
+      "correct_answer": "Ego"
+    },
+    {
+      "question": "Kto bol obchodný partner a dlhoročný priateľ Tonyho Starka, ktorý ho zradil v Afganistane a neskôr sa stal Iron Mongerom?",
+      "answer": "Justin Hammer",
+      "correct_answer": "Obadiah Stane"
+    },
+    {
+      "question": "Aké je skutočné meno muža, ktorý sa vydával za Mysteria vo filme *Spider-Man: Far From Home*?",
+      "answer": "No answer provided.",
+      "correct_answer": "Quentin Beck"
+    },
+    {
+      "question": "Kto je \"The Mandarin\" v Shang-Chi?",
+      "answer": "Xu Wenwu",
+      "correct_answer": "Xu Wenwu"
+    },
+    {
+      "question": "Ako sa volá klon Tonyho obleku, ktorý používa Ivan Vanko?",
+      "answer": "No answer provided.",
+      "correct_answer": "Whiplash suit"
+    },
+    {
+      "question": "Kto je hlavný záporák v Ant-Man and the Wasp: Quantumania?",
+      "answer": "No answer provided.",
+      "correct_answer": "Kang the Conqueror"
+    },
+    {
+      "question": "Aké je plné a oficiálne meno postavy známej ako Winter Soldier?",
+      "answer": "No answer provided.",
+      "correct_answer": "James Buchanan Barnes"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko je kameňov nekonečna?",
+      "answer": "No answer provided.",
+      "correct_answer": "6"
+    },
+    {
+      "question": "Ktorý kameň má červenú farbu?",
+      "answer": "No answer provided.",
+      "correct_answer": "Reality Stone"
+    },
+    {
+      "question": "Kto prvý použil Power Stone v MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ronan the Accuser"
+    },
+    {
+      "question": "Kde sa objavil prvýkrát Mind Stone?",
+      "answer": "No answer provided.",
+      "correct_answer": "V žezle Lokiho"
+    },
+    {
+      "question": "Aký objekt skrýval Space Stone?",
+      "answer": "No answer provided.",
+      "correct_answer": "Tesseract"
+    },
+    {
+      "question": "Kto zničil Mind Stone?",
+      "answer": "No answer provided.",
+      "correct_answer": "Wanda Maximoff"
+    },
+    {
+      "question": "Kto zničil ostatné Infinity Stones?",
+      "answer": "No answer provided.",
+      "correct_answer": "Thanos"
+    }
+  ],
+  "sušienka": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "question": "Aký film mal najviac postáv v jednom zábere?",
+      "answer": "Avengers: Endgame",
+      "correct_answer": "Avengers: Endgame"
+    },
+    {
+      "question": "Kto je jediný herec, ktorý sa objavil v každej fáze MCU?",
+      "answer": "No answer provided.",
+      "correct_answer": "Samuel L. Jackson"
+    },
+    {
+      "question": "Aký je prvý post-credit v MCU histórii?",
+      "answer": "Nick Fury prichádza k Tonymu",
+      "correct_answer": "Nick Fury prichádza k Tonymu"
+    },
+    {
+      "question": "Aký reálny fyzik inšpiroval postavu Bruce Bannera?",
+      "answer": "Stephen Hawking",
+      "correct_answer": "J. Robert Oppenheimer"
+    },
+    {
+      "question": "Ktorý herec mal najdlhšiu zmluvu v MCU?",
+      "answer": "Robert Downey JR. (down)",
+      "correct_answer": "Chris Evans"
+    },
+    {
+      "question": "Koľko rokov uplynulo medzi udalosťami Civil War a Endgame?",
+      "answer": "No answer provided.",
+      "correct_answer": "7 rokov"
+    },
+    {
+      "question": "Koľko Tony Stark utratil za svoje obleky podľa Iron Man 3?",
+      "answer": "No answer provided.",
+      "correct_answer": "10 miliárd dolárov"
+    },
+    {
+      "question": "Ktorá postava mala najviac výskytov mimo vlastné filmy?",
+      "answer": "No answer provided.",
+      "correct_answer": "Nick Fury"
+    },
+    {
+      "question": "Koľko minút trvá Avengers: Endgame?",
+      "answer": "No answer provided.",
+      "correct_answer": "181 minút"
+    },
+    {
+      "question": "Aký nápis má Tonyho prvý oblek Mark I vyrytý vo vnútri?",
+      "answer": "Proof That Tony Stark Has a Heart",
+      "correct_answer": "Proof That Tony Stark Has a Heart"
+    },
+    {
+      "question": "Aký je interný názov projektu Avengers vo S.H.I.E.L.D.e?",
+      "answer": "No answer provided.",
+      "correct_answer": "Project Avengers Initiative"
+    },
+    {
+      "question": "Ktorý herec improvizoval najviac replík?",
+      "answer": "No answer provided.",
+      "correct_answer": "Robert Downey Jr."
+    },
+    {
+      "question": "Ktorý film MCU ako prvý získal Oscara?",
+      "answer": "No answer provided.",
+      "correct_answer": "Black Panther"
+    },
+    {
+      "question": "Kto bol prvý režisér MCU, ktorý sa objavil aj ako postava vo filme?",
+      "answer": "No answer provided.",
+      "correct_answer": "Jon Favreau"
+    },
+    {
+      "question": "Aké je celé meno Tonyho AI FRIDAY?",
+      "answer": "No answer provided.",
+      "correct_answer": "Female Replacement Intelligent Digital Assistant Youth"
+    },
+    {
+      "question": "Aké číslo nosí väzenie, v ktorom bol Scott Lang?",
+      "answer": "No answer provided.",
+      "correct_answer": "3495"
+    },
+    {
+      "question": "Aký bol pracovný názov Endgame počas natáčania?",
+      "answer": "No answer provided.",
+      "correct_answer": "Mary Lou"
+    }
+  ]
+}

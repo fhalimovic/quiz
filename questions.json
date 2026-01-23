@@ -1,0 +1,207 @@
+[
+  {
+    "type": "title",
+    "content": "TRIVIA KVÍZ – Otestuj svoje znalosti!"
+  },
+
+  {
+    "type": "title",
+    "content": "JEDNO KOLO: 20 otázok"
+  },
+  
+  {
+    "type": "question",
+    "question": "Ktorý americký prezident bol na minci s hodnotou 1 cent?",
+    "question_type": "multiple_choice",
+    "options": ["George Washington", "Abraham Lincoln", "Thomas Jefferson", "Franklin D. Roosevelt"],
+    "correct_answer": "Abraham Lincoln",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Koľko sŕdc má chobotnica?",
+    "question_type": "multiple_choice",
+    "options": ["1", "2", "3", "4"],
+    "correct_answer": "3",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Aký je najväčší cicavec na svete?",
+    "question_type": "text",
+    "correct_answer": "Modrá veľryba",
+    "time_limit": 20
+  },
+
+  {
+    "type": "question",
+    "question": "Kto napísal 'Harry Potter'?",
+    "question_type": "multiple_choice",
+    "options": ["J.R.R. Tolkien", "J.K. Rowling", "C.S. Lewis", "Roald Dahl"],
+    "correct_answer": "J.K. Rowling",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "V ktorom roku pristál človek prvýkrát na Mesiaci?",
+    "question_type": "multiple_choice",
+    "options": ["1965", "1967", "1969", "1971"],
+    "correct_answer": "1969",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Aký je najrýchlejší suchozemský cicavec?",
+    "question_type": "text",
+    "correct_answer": "Gepard",
+    "time_limit": 20
+  },
+
+  {
+    "type": "question",
+    "question": "Koľko kostí má dospelý človek?",
+    "question_type": "multiple_choice",
+    "options": ["186", "206", "246", "266"],
+    "correct_answer": "206",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorá rieka je najdlhšia na svete?",
+    "question_type": "multiple_choice",
+    "options": ["Amazonka", "Níl", "Jangcy", "Mississippi"],
+    "correct_answer": "Níl",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "V ktorom roku sa skončila druhá svetová vojna?",
+    "question_type": "text",
+    "correct_answer": "1945",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorá krajina má najväčšiu populáciu na svete?",
+    "question_type": "multiple_choice",
+    "options": ["India", "Čína", "USA", "Indonézia"],
+    "correct_answer": "India",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Koľko strán má štandardná kocka na hranie hier?",
+    "question_type": "text",
+    "correct_answer": "6",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorý plyn tvorí približne 78% zemskej atmosféry?",
+    "question_type": "multiple_choice",
+    "options": ["Kyslík", "Dusík", "Oxid uhličitý", "Hélium"],
+    "correct_answer": "Dusík",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Kto namaľoval 'Hviezdnu noc'?",
+    "question_type": "text",
+    "correct_answer": "Vincent van Gogh",
+    "time_limit": 20
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorá planéta je najbližšie k Slnku?",
+    "question_type": "multiple_choice",
+    "options": ["Venuša", "Merkúr", "Mars", "Zem"],
+    "correct_answer": "Merkúr",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Koľko hráčov má basketbalový tím na ihrisku?",
+    "question_type": "multiple_choice",
+    "options": ["4", "5", "6", "7"],
+    "correct_answer": "5",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Aká je mena Japonska?",
+    "question_type": "text",
+    "correct_answer": "Jen",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "KtoréMoreŔíši je najväčšie?",
+    "question_type": "multiple_choice",
+    "options": ["Karibské more", "Stredozemné more", "Čierne more", "Baltské more"],
+    "correct_answer": "Stredozemné more",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "V ktorom roku začala prvá svetová vojna?",
+    "question_type": "text",
+    "correct_answer": "1914",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorý hudobný nástroj hral slávny Ludwig van Beethoven?",
+    "question_type": "multiple_choice",
+    "options": ["Husle", "Klavír", "Gitara", "Trúbka"],
+    "correct_answer": "Klavír",
+    "time_limit": 15
+  },
+
+  {
+    "type": "question",
+    "question": "Ktorý je najmenší kontinent?",
+    "question_type": "multiple_choice",
+    "options": ["Európa", "Austrália", "Antarktída", "Južná Amerika"],
+    "correct_answer": "Austrália",
+    "time_limit": 15
+  },
+
+  {
+    "type": "check_answers",
+    "content": "Kontrola odpovedí",
+    "scope": "round"
+  },
+
+  {
+    "type": "check_answers",
+    "content": "FINÁLNE - Kontrola všetkých odpovedí",
+    "scope": "final"
+  },
+
+  {
+    "type": "results",
+    "content": "FINÁLNE VÝSLEDKY - TRIVIA KVÍZ DOKONČENÝ!",
+    "scope": "final"
+  },
+
+  {
+    "type": "title",
+    "content": "🏆 Ďakujeme za účasť v trivia kvíze! 🏆"
+  }
+]

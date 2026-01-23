@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div id="results-content"></div>
+
+<script>
+    const resultsData = JSON.parse(sessionStorage.getItem('resultsData'));
+
+    if (resultsData) {
+        const resultsDiv = document.getElementById('results-content');
+        
+        // Zoraď výsledky podľa skóre (zostupne)
+        const sortedResults = [...resultsData.results].sort((a, b) => b.score - a.score);
+        
+        let resultsTable = `<h2>${resultsData.heading}</h2><table><thead><tr><th>Poradie</th><th>Tím</th><th>Skóre</th></tr></thead><tbody>`;
+
+        sortedResults.forEach((result, index) => {
+            resultsTable += `<tr><td>${index + 1}.</td><td>${result.name}</td><td><strong>${result.score}</strong></td></tr>`;
+        });
+
+        resultsTable += `</tbody></table>`;
+        resultsDiv.innerHTML = resultsTable;
+    } else {
+        document.getElementById('results-content').innerHTML = "<p>Results not available.</p>";
+    }
+
+</script>
+</body>
+</html>

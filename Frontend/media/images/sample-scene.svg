@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+                <rect width="400" height="300" fill="#ff7f00" stroke="#ccc" stroke-width="2"/>
+                <circle cx="80" cy="80" r="50" fill="#ffff00"/>
+                <rect x="0" y="200" width="400" height="100" fill="#4169e1"/>
+                <text x="200" y="250" text-anchor="middle" font-family="Arial" font-size="18" fill="white">
+                    Sample Scene (Sunset)
+                </text>
+            </svg>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container" id="namePrompt" style="display: block;">
+    <h1>Quiz</h1>
+    <div id="namePresentation">
+        <h2>Enter Your Name</h2>
+        <input type="text" id="clientName" placeholder="Your Name" style="padding: 10px; margin: 10px 0; width: 80%; max-width: 400px; border-radius: 10px; border: 2px solid #4a4a4a; font-size: 18px; text-align: left; background-color: #3a3a3a; color: #ffffff;">
+        <button id="submitName" style="padding: 10px 20px; font-size: 18px; background-color: #4a4a4a; color: #ffffff; border: none; border-radius: 10px; cursor: pointer; margin-top: 10px;">Join Quiz</button>
+    </div>
+</div>
+<div class="container" id="quizContainer" style="display: none;">
+    <h1>Quiz</h1>
+    <div id="presentation"></div>
+    <div id="options"></div>
+</div>
+
+<script>
+    let clientName = '';
+    let socket = null;
+    let selectedOption = null; // Track the selected option
+    let timer = null; // Timer variable
+    let timeLeft = 0; // Time left for current question
+    let reconnectAttempts = 0;
+    let maxReconnectAttempts = 10;
+    let reconnectInterval = 2000; // Start with 2 seconds
+    let isReconnecting = false;
+    let connectionStatusDiv = null;
+    let pingInterval = null;
+
+    document.getElementById('submitName').onclick = () => {
+        clientName = document.getElementById('clientName').value.trim();
+        if (clientName) {
+            // Save name to localStorage for future sessions
+            localStorage.setItem('quizClientName', clientName);
+            
+            // Hide name prompt and show quiz container
+            document.getElementById('namePrompt').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+
+            // Connect using the new connection function
+            connectWebSocket();
+        } else {
+            alert('Please enter a name to join the quiz.');
+        }
+    };
+
+    function showConnectionStatus(message, type = 'info') {
+        // Remove existing status if present
+        if (connectionStatusDiv) {
+            document.body.removeChild(connectionStatusDiv);
+        }
+
+        connectionStatusDiv = document.createElement('div');
+        let backgroundColor;
+        switch (type) {
+            case 'success':
+                backgroundColor = 'rgba(46, 160, 67, 0.95)';
+                break;
+            case 'warning':
+                backgroundColor = 'rgba(255, 193, 7, 0.95)';
+                break;
+            case 'error':
+                backgroundColor = 'rgba(220, 53, 69, 0.95)';
+                break;
+            default:
+                backgroundColor = 'rgba(74, 158, 255, 0.95)';
+        }
+
+        connectionStatusDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: ${backgroundColor};
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 1000;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            min-width: 300px;
+        `;
+        connectionStatusDiv.textContent = message;
+        document.body.appendChild(connectionStatusDiv);
+
+        // Auto-remove success messages after 3 seconds
+        if (type === 'success') {
+            setTimeout(() => {
+                if (connectionStatusDiv) {
+                    document.body.removeChild(connectionStatusDiv);
+                    connectionStatusDiv = null;
+                }
+            }, 3000);
+        }
+    }
+
+    function connectWebSocket() {
+        // Reset reconnection state
+        reconnectAttempts = 0;
+        isReconnecting = false;
+
+        // Connect to WebSocket with the client's name - detect protocol for ngrok compatibility
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        // For ngrok and standard ports, don't include port in WebSocket URL
+        const wsUrl = window.location.hostname.includes('ngrok') || 
+                     (window.location.protocol === 'https:' && !window.location.port) ||
+                     (window.location.protocol === 'http:' && !window.location.port) ?
+                     `${protocol}//${window.location.hostname}` :
+                     `${protocol}//${window.location.hostname}:${window.location.port || '3000'}`;
+        
+        console.log('Connecting to WebSocket:', wsUrl);
+        
+        socket = new WebSocket(wsUrl);
+        
+        socket.onopen = () => {
+            console.log('Client connected to WebSocket');
+            reconnectAttempts = 0;
+            reconnectInterval = 2000; // Reset interval
+            
+            if (isReconnecting) {
+                showConnectionStatus('Pripojenie obnovené!', 'success');
+                isReconnecting = false;
+            }
+            
+            socket.send(JSON.stringify({ type: 'join', name: clientName, role: 'client' }));
+            
+            // Start sending pings to keep connection alive
+            startPinging();
+        };
+
+        socket.onmessage = (event) => {
+            console.log('Received message:', event.data);
+            const data = JSON.parse(event.data);
+            if (data.type === 'slide') {
+                displaySlide(data.content);
+            } else if (data.type === 'restore_session') {
+                console.log('Session restored with answers:', data.answers);
+                showConnectionStatus(data.message, 'success');
+            } else if (data.type === 'new_question') {
+                // Reset timer and UI for new question
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+                selectedOption = null;
+                // Remove any existing selected state
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct-answer');
+                });
+            } else if (data.type === 'pong') {
+                // Server responded to our ping - connection is alive
+                console.log('Received pong from server');
+            } else if (data.type === 'timer_update') {
+                // Host is controlling the timer
+                updateTimerDisplay(data.timeLeft);
+
+            }
+        };
+
+        socket.onclose = (event) => {
+            console.log('Client disconnected from WebSocket', event);
+            
+            // Stop pinging when connection closes
+            stopPinging();
+            
+            // Don't attempt reconnection if it was a normal close (code 1000) or if we're not initialized
+            if (event.code === 1000 || !clientName) {
+                return;
+            }
+            
+            if (!isReconnecting) {
+                isReconnecting = true;
+                showConnectionStatus('Spojenie prerušené. Pokúšam sa znovu pripojiť...', 'warning');
+            }
+            
+            setTimeout(() => {
+                reconnectWebSocket();
+            }, reconnectInterval);
+        };
+        
+        socket.onerror = (error) => {
+            console.error('WebSocket error:', error);
+            if (!isReconnecting) {
+                showConnectionStatus('Chyba pripojenia. Skúšam znovu...', 'error');
+            }
+        };
+    }
+
+    function reconnectWebSocket() {
+        if (reconnectAttempts >= maxReconnectAttempts) {
+            showConnectionStatus('Nepodarilo sa obnoviť pripojenie. Obnovte stránku.', 'error');
+            return;
+        }
+
+        reconnectAttempts++;
+        isReconnecting = true;
+        
+        // Show attempt counter for multiple attempts
+        if (reconnectAttempts > 1) {
+            showConnectionStatus(`Pokus o pripojenie ${reconnectAttempts}/${maxReconnectAttempts}...`, 'warning');
+        }
+
+        // Exponential backoff with jitter
+        reconnectInterval = Math.min(reconnectInterval * 1.5 + Math.random() * 1000, 30000);
+
+        console.log(`Reconnect attempt ${reconnectAttempts}/${maxReconnectAttempts}`);
+        connectWebSocket();
+    }
+
+    function startPinging() {
+        // Send ping every 25 seconds to keep connection alive
+        pingInterval = setInterval(() => {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({ type: 'ping', timestamp: Date.now() }));
+                console.log('Sent ping to server');
+            }
+        }, 25000);
+    }
+
+    function stopPinging() {
+        if (pingInterval) {
+            clearInterval(pingInterval);
+            pingInterval = null;
+        }
+    }
+
+    function updateTimerDisplay(timeLeft) {
+        const timerElement = document.getElementById('timer');
+        if (timerElement) {
+            if (timeLeft <= 0) {
+                timerElement.textContent = '⏰ Čas vypršal!';
+                timerElement.className = 'timer expired';
+            } else {
+                timerElement.textContent = `${timeLeft}s`;
+                timerElement.classList.remove('warning', 'danger', 'expired');
+                
+                if (timeLeft <= 5) {
+                    timerElement.classList.add('danger');
+                } else if (timeLeft <= 10) {
+                    timerElement.classList.add('warning');
+                }
+            }
+        }
+    }
+
+    function showCorrectAnswerAfterTimeout(slide) {
+        if (slide.question_type === 'multiple_choice' || slide.question_type === 'image' || slide.question_type === 'audio') {
+            // Highlight correct answer button in green - keep it permanently
+            const buttons = document.querySelectorAll('.option-button');
+            buttons.forEach(button => {
+                if (button.textContent === slide.correct_answer) {
+                    button.classList.add('correct-answer');
+                    button.disabled = true;
+                } else {
+                    button.disabled = true;
+                    button.classList.add('locked');
+                }
+            });
+        } else if (slide.question_type === 'text' || slide.question_type === 'image_text') {
+            // Show correct answer in the center where text input was
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = `
+                <div style="
+                    text-align: center;
+                    padding: 20px;
+                    background: rgba(34, 197, 94, 0.1);
+                    border: 2px solid #22c55e;
+                    border-radius: 10px;
+                    margin: 20px 0;
+                ">
+                    <h3 style="color: #22c55e; margin: 0 0 10px 0;">Správna odpoveď:</h3>
+                    <p style="
+                        color: #ffffff;
+                        font-size: 18px;
+                        font-weight: 600;
+                        margin: 0;
+                        word-wrap: break-word;
+                    ">${slide.correct_answer}</p>
+                </div>
+            `;
+            optionsDiv.className = ''; // Make sure it's visible
+        }
+    }
+
+    function displaySlide(slide) {
+        const presentationDiv = document.getElementById('presentation');
+        const optionsDiv = document.getElementById('options');
+
+        // Clear any existing timer
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        presentationDiv.innerHTML = '';
+        optionsDiv.innerHTML = '';
+        optionsDiv.className = 'hidden'; // Hide options by default
+        selectedOption = null; // Reset selected option for each new slide
+
+        if (slide.type === 'title') {
+            presentationDiv.innerHTML = `<h2>${slide.content}</h2>`;
+        } else if (slide.type === 'question') {
+            let questionHTML = `<h2>${slide.question}</h2>`;
+            
+            // Add timer display if question has time limit (timer controlled by host)
+            if (slide.time_limit) {
+                questionHTML += `<div class="timer-container">
+                    <div id="timer" class="timer">Čaká sa na host...</div>
+                </div>`;
+            }
+            
+            // Add image if present
+            if (slide.mediaInfo && slide.mediaInfo.hasImage && slide.mediaInfo.imageValid) {
+                questionHTML += `<div class="media-container">
+                    <img src="${slide.image}" alt="Question Image" class="question-image" style="max-width: 400px; max-height: 300px; border-radius: 10px; margin: 20px 0;">
+                </div>`;
+            }
+            
+            // Audio is only played on host, not on client
+            
+            presentationDiv.innerHTML = questionHTML;
+            
+            if (slide.question_type === 'multiple_choice' || slide.question_type === 'image' || slide.question_type === 'audio') {
+                if (slide.options?.length > 0) {
+                    let optionsHTML = '';
+                    slide.options.forEach(option => {
+                        optionsHTML += `<button class="option-button" onclick="selectOption('${option}')">${option}</button>`;
+                    });
+                    optionsDiv.innerHTML = optionsHTML;
+                    optionsDiv.className = ''; // Show options for multiple-choice questions
+                }
+            } else if (slide.question_type === 'text' || slide.question_type === 'image_text') {
+                optionsDiv.innerHTML = `
+                    <input type="text" id="answerInput" placeholder="Enter your answer" style="padding: 10px; margin: 10px; width: 80%; max-width: 400px; border-radius: 10px; border: 2px solid #4a4a4a; font-size: 18px; background-color: #3a3a3a; color: #ffffff;" 
+                           oninput="handleTextChange()">
+                    <button id="submitButton" onclick="submitTextAnswer()" style="padding: 10px 20px; font-size: 18px; background-color: #4a4a4a; color: #ffffff; border: none; border-radius: 10px; cursor: pointer;">Submit</button>
+                `;
+                optionsDiv.className = ''; // Show options for text questions
+            }
+        } else if (slide.type === 'check_answers' || slide.type === 'results') {
+            presentationDiv.innerHTML = `<h2>${slide.content}</h2>`;
+            if (slide.type === 'check_answers' && slide.answers) {
+                // No action needed here for client, as check_answers is for host
+            }
+            if (slide.type === 'results' && slide.results) {
+                // Zoraď výsledky podľa skóre (zostupne)
+                const sortedResults = [...slide.results].sort((a, b) => b.score - a.score);
+                
+                let resultsHTML = '<h3>Výsledky:</h3><table><thead><tr><th>Poradie</th><th>Tím</th><th>Skóre</th></tr></thead><tbody>';
+                sortedResults.forEach((result, index) => {
+                    resultsHTML += `<tr><td>${index + 1}.</td><td>${result.name}</td><td><strong>${result.score}</strong></td></tr>`;
+                });
+                resultsHTML += '</tbody></table>';
+                presentationDiv.innerHTML += resultsHTML;
+            }
+        } else if (slide.type === 'waiting') {
+            presentationDiv.innerHTML = `<h2>${slide.content}</h2>`;
+        } else if (slide.type === 'show_answer') {
+            let answerHTML = `<h2>Správna odpoveď</h2>`;
+            if (slide.question) {
+                answerHTML += `<div class="question-text">${slide.question}</div>`;
+            }
+            answerHTML += `<div class="correct-answer">${slide.correct_answer}</div>`;
+            if (slide.explanation) {
+                answerHTML += `<div class="explanation">${slide.explanation}</div>`;
+            }
+            presentationDiv.innerHTML = answerHTML;
+        }
+        
+        // Check if correct answer should be shown
+        if (slide.showCorrectAnswer && slide.type === 'question') {
+            showCorrectAnswerAfterTimeout(slide);
+            disableAllInputs();
+        }
+    }
+
+    function disableAllInputs() {
+        // Disable option buttons with smooth animation
+        const buttons = document.querySelectorAll('.option-button');
+        buttons.forEach((button, index) => {
+            setTimeout(() => {
+                button.disabled = true;
+                button.classList.add('locked');
+                button.style.transition = 'all 0.3s ease';
+            }, index * 50); // Stagger the disabling for smooth effect
+        });
+        
+        // Disable text input
+        const input = document.getElementById('answerInput');
+        if (input) {
+            setTimeout(() => {
+                input.disabled = true;
+                input.style.transition = 'all 0.3s ease';
+            }, 100);
+        }
+        
+        // Disable submit button
+        const submitButton = document.getElementById('submitButton');
+        if (submitButton) {
+            setTimeout(() => {
+                submitButton.disabled = true;
+                submitButton.style.transition = 'all 0.3s ease';
+            }, 150);
+        }
+    }
+
+    function selectOption(option) {
+        // Check if inputs are disabled (timer expired)
+        const buttons = document.querySelectorAll('.option-button');
+        const firstButton = buttons[0];
+        if (firstButton && firstButton.disabled) {
+            return; // Don't allow selection if timer expired
+        }
+        
+        // Allow changing answer during time limit
+        selectedOption = option;
+        
+        buttons.forEach(button => {
+            button.classList.remove('selected'); // Remove previous selection
+            if (button.textContent === option) {
+                button.classList.add('selected');
+                // Add smooth selection animation
+                button.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    button.style.transform = 'scale(1)';
+                }, 200);
+            }
+        });
+
+        // Send the answer to the server with the client's name
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'answer', name: clientName, answer: option }));
+        }
+    }
+
+    function submitTextAnswer() {
+        const input = document.getElementById('answerInput');
+        const submitButton = document.getElementById('submitButton');
+        
+        // Check if inputs are disabled (timer expired)
+        if (input && input.disabled) {
+            return; // Don't allow submission if timer expired
+        }
+        
+        const answer = input ? input.value : '';
+        if (answer && socket && socket.readyState === WebSocket.OPEN) {
+            selectedOption = answer; // Update selected option
+            
+            socket.send(JSON.stringify({ type: 'answer', name: clientName, answer: answer }));
+            
+            // Visual feedback but don't disable yet - allow changes during time limit
+            if (submitButton) {
+                submitButton.textContent = 'Odpoveď odoslaná';
+                submitButton.style.backgroundColor = '#4CAF50';
+                // Add success animation
+                submitButton.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    submitButton.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+    }
+    
+    function handleTextChange() {
+        // Reset button appearance when user changes text
+        const submitButton = document.getElementById('submitButton');
+        if (submitButton) {
+            submitButton.textContent = 'Submit';
+            submitButton.style.backgroundColor = '#4a4a4a';
+        }
+    }
+    
+    function autoSubmitAnswer(slide) {
+        // Submit current answer or default
+        let answer = selectedOption || '';
+        if (!answer) {
+            if (slide.question_type === 'text' || slide.question_type === 'image_text') {
+                const input = document.getElementById('answerInput');
+                answer = input ? input.value : 'Bez odpovede';
+            } else {
+                answer = 'Bez odpovede'; // Default for multiple choice
+            }
+        }
+        
+        selectedOption = answer;
+        
+        // Send the answer to the server
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'answer', name: clientName, answer: answer }));
+        }
+    }
+
+    // Keyboard shortcuts for clients
+    document.addEventListener('keydown', function(event) {
+        // Number keys 1-4 for multiple choice answers
+        if (event.key >= '1' && event.key <= '4') {
+            const optionButtons = document.querySelectorAll('.option-button');
+            const index = parseInt(event.key) - 1;
+            if (optionButtons[index] && !optionButtons[index].disabled) {
+                event.preventDefault();
+                optionButtons[index].click();
+            }
+        }
+        
+        // Enter key to submit text answer
+        if (event.key === 'Enter') {
+            const textInput = document.querySelector('.text-input');
+            const submitButton = document.getElementById('submitButton');
+            if (textInput && textInput.style.display !== 'none' && submitButton) {
+                event.preventDefault();
+                submitButton.click();
+            }
+        }
+    });
+
+    // Handle page visibility changes to improve connection reliability
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && socket && socket.readyState !== WebSocket.OPEN && clientName) {
+            console.log('Page became visible, checking connection...');
+            // If we have a socket but it's not open, attempt to reconnect
+            setTimeout(() => {
+                if (socket.readyState !== WebSocket.OPEN) {
+                    console.log('Connection not restored, attempting reconnect...');
+                    reconnectWebSocket();
+                }
+            }, 1000);
+        }
+    });
+
+    // Handle page before unload
+    window.addEventListener('beforeunload', () => {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            // Send a clean close signal
+            socket.close(1000, 'Page unload');
+        }
+        stopPinging();
+    });
+
+    // Allow Enter key to submit name
+    document.getElementById('clientName').addEventListener('keypress', (event) => {
+        if (event.key === 'Enter') {
+            document.getElementById('submitName').click();
+        }
+    });
+
+    // Auto-restore session on page load
+    window.addEventListener('load', () => {
+        const savedName = localStorage.getItem('quizClientName');
+        if (savedName) {
+            // Fill the name input
+            document.getElementById('clientName').value = savedName;
+            
+            // Show restore session message
+            const namePrompt = document.getElementById('namePrompt');
+            const existingMessage = namePrompt.querySelector('.restore-message');
+            if (!existingMessage) {
+                const restoreMessage = document.createElement('div');
+                restoreMessage.className = 'restore-message';
+                restoreMessage.innerHTML = `
+                    <p style="color: #4CAF50; margin: 10px 0; font-size: 14px;">
+                        ✨ Našli sme vaše predchádzajúce meno: <strong>${savedName}</strong>
+                    </p>
+                    <button onclick="autoConnect()" style="
+                        background: #4CAF50; 
+                        color: white; 
+                        border: none; 
+                        padding: 8px 16px; 
+                        border-radius: 5px; 
+                        margin: 5px; 
+                        cursor: pointer;
+                    ">Pripojiť automaticky</button>
+                    <button onclick="clearSavedName()" style="
+                        background: #f44336; 
+                        color: white; 
+                        border: none; 
+                        padding: 8px 16px; 
+                        border-radius: 5px; 
+                        margin: 5px; 
+                        cursor: pointer;
+                    ">Použiť iné meno</button>
+                `;
+                namePrompt.appendChild(restoreMessage);
+            }
+        }
+    });
+
+    // Auto-connect with saved name
+    window.autoConnect = function() {
+        const savedName = localStorage.getItem('quizClientName');
+        if (savedName) {
+            clientName = savedName;
+            document.getElementById('namePrompt').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            connectWebSocket();
+        }
+    };
+
+    // Clear saved name and allow new input
+    window.clearSavedName = function() {
+        localStorage.removeItem('quizClientName');
+        document.getElementById('clientName').value = '';
+        const restoreMessage = document.querySelector('.restore-message');
+        if (restoreMessage) {
+            restoreMessage.remove();
+        }
+        document.getElementById('clientName').focus();
+    };
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="simple-status" id="simpleStatus">👥 Čakám na účastníkov...</div>
+
+<!-- Admin Menu -->
+<div class="admin-menu" id="adminMenu">
+    <button class="admin-toggle" id="adminToggle">⚙️</button>
+    <div class="admin-dropdown" id="adminDropdown">
+        <div class="admin-header">Admin Tools</div>
+        <button class="admin-item" onclick="jumpToSlide()">📍 Skočiť na slide</button>
+        <button class="admin-item" onclick="goBackSlide()">⬅️ Vrátiť sa späť</button>
+        <button class="admin-item" onclick="repeatQuestion()">🔄 Zopakovať otázku</button>
+        <button class="admin-item" onclick="showParticipants()">👥 Správa účastníkov</button>
+        <button class="admin-item" onclick="resetQuiz()">🔄 Reset kvízu</button>
+    </div>
+</div>
+
+<!-- Admin Modals -->
+<div class="admin-modal" id="jumpSlideModal">
+    <div class="admin-modal-content">
+        <button class="close-btn" onclick="closeModal('jumpSlideModal')">&times;</button>
+        <h3>📍 Skočiť na slide</h3>
+        <p>Vyberte slide:</p>
+        <select id="slideSelectDropdown" size="8" style="width: 100%; border-radius: 10px; border: 1px solid rgba(74,158,255,0.3); background: rgba(45,45,45,0.8); color: white; margin: 10px 0; padding: 8px;">
+            <option value="">Načítavam slides...</option>
+        </select>
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="modal-btn cancel" onclick="closeModal('jumpSlideModal')">Zrušiť</button>
+            <button class="modal-btn confirm" onclick="confirmJumpToSlide()">Skočiť</button>
+        </div>
+    </div>
+</div>
+
+<div class="admin-modal" id="participantsModal">
+    <div class="admin-modal-content">
+        <button class="close-btn" onclick="closeModal('participantsModal')">&times;</button>
+        <h3>👥 Správa účastníkov</h3>
+        <div id="participantsList" style="margin: 20px 0;"></div>
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="modal-btn confirm" onclick="closeModal('participantsModal')">Zavrieť</button>
+        </div>
+    </div>
+</div>
+
+<div class="admin-modal" id="confirmModal">
+    <div class="admin-modal-content">
+        <button class="close-btn" onclick="closeModal('confirmModal')">&times;</button>
+        <h3 id="confirmTitle">Potvrdiť akciu</h3>
+        <p id="confirmMessage">Ste si istí?</p>
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="modal-btn cancel" onclick="closeModal('confirmModal')">Zrušiť</button>
+            <button class="modal-btn confirm" onclick="executeConfirmAction()">Potvrdiť</button>
+        </div>
+    </div>
+</div>
+
+<div class="admin-modal" id="infoModal">
+    <div class="admin-modal-content">
+        <button class="close-btn" onclick="closeModal('infoModal')">&times;</button>
+        <h3 id="infoTitle">Informácia</h3>
+        <p id="infoMessage">Akcia bola vykonaná.</p>
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="modal-btn confirm" onclick="closeModal('infoModal')">OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- Correct Answer Popup -->
+<div class="admin-modal" id="correctAnswerModal">
+    <div class="admin-modal-content" style="max-width: 500px;">
+        <button class="close-btn" onclick="closeModal('correctAnswerModal')">&times;</button>
+        <h3 style="color: #4CAF50; text-align: center;">⏰ Čas vypršal!</h3>
+        <div style="background: rgba(76, 175, 80, 0.1); border: 1px solid rgba(76, 175, 80, 0.3); border-radius: 8px; padding: 15px; margin: 15px 0;">
+            <p style="margin: 0; font-weight: bold; color: #4CAF50;">Správna odpoveď:</p>
+            <p id="correctAnswerText" style="margin: 10px 0 0 0; font-size: 1.1rem; color: white;"></p>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="modal-btn confirm" onclick="closeModal('correctAnswerModal')">OK</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Quiz</h1>
+    <div id="presentation"></div>
+    <div id="options"></div>
+</div>
+
+<button id="nextButton">Start Quiz</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing host...');
+    
+    // Detect protocol for ngrok compatibility
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    // For ngrok and standard ports, don't include port in WebSocket URL
+    const wsUrl = window.location.hostname.includes('ngrok') || 
+                 (window.location.protocol === 'https:' && !window.location.port) ||
+                 (window.location.protocol === 'http:' && !window.location.port) ?
+                 `${protocol}//${window.location.hostname}` :
+                 `${protocol}//${window.location.hostname}:${window.location.port || '3000'}`;
+    
+    console.log('Connecting to WebSocket:', wsUrl);
+    
+    let socket = null;
+    let quizStarted = false;
+    let questions = [];
+    let timer = null;
+    let timeLeft = 0;
+    let participants = new Set();
+    let answeredParticipants = new Set();
+    let isQuestionActive = false;
+    let correctAnswerShown = false;
+    let reconnectAttempts = 0;
+    let maxReconnectAttempts = 10;
+    let reconnectInterval = 2000;
+    let isReconnecting = false;
+    let pingInterval = null;
+
+    // Initialize connection
+    connectWebSocket();
+
+    function connectWebSocket() {
+        // Reset reconnection state
+        reconnectAttempts = 0;
+        isReconnecting = false;
+
+        socket = new WebSocket(wsUrl);
+
+        socket.onopen = () => {
+            console.log('Host connected to WebSocket');
+            reconnectAttempts = 0;
+            reconnectInterval = 2000;
+            
+            if (isReconnecting) {
+                showConnectionStatus('Pripojenie obnovené!', 'success');
+                isReconnecting = false;
+            }
+            
+            socket.send(JSON.stringify({ type: 'join', name: "Host", role: 'host' }));
+            
+            // Load questions
+            fetch('/questions')
+                .then(response => response.json())
+                .then(data => {
+                    questions = data;
+                    console.log('Fetched questions:', questions);
+                })
+                .catch(error => console.error('Error fetching questions:', error));
+                
+            // Start pinging
+            startPinging();
+        };
+
+        socket.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.type === 'slide') {
+                displaySlide(data.content);
+            } else if (data.type === 'participant_joined') {
+                participants.add(data.name);
+                updateSimpleStatus();
+            } else if (data.type === 'participant_left') {
+                participants.delete(data.name);
+                answeredParticipants.delete(data.name);
+                updateSimpleStatus();
+            } else if (data.type === 'answer_received') {
+                answeredParticipants.add(data.name);
+                updateSimpleStatus();
+            } else if (data.type === 'new_question') {
+                // Reset answered participants for new question
+                answeredParticipants.clear();
+                isQuestionActive = true;
+                updateSimpleStatus();
+            } else if (data.type === 'pong') {
+                // Server responded to our ping - connection is alive
+                console.log('Received pong from server');
+            } else if (data.type === 'show_correct_answer_on_host') {
+                // Client timer expired, show correct answer on host interface
+                showCorrectAnswerOnHost(data.slideData);
+                console.log('Showing correct answer on host from client timeout');
+            }
+        };
+
+        socket.onclose = (event) => {
+            console.log('Host disconnected from WebSocket', event);
+            stopPinging();
+            
+            if (event.code !== 1000) { // Not a normal close
+                if (!isReconnecting) {
+                    isReconnecting = true;
+                    showConnectionStatus('Spojenie prerušené. Pokúšam sa znovu pripojiť...', 'warning');
+                }
+                setTimeout(() => {
+                    reconnectWebSocket();
+                }, reconnectInterval);
+            }
+        };
+
+        socket.onerror = (error) => {
+            console.error('Host WebSocket error:', error);
+            if (!isReconnecting) {
+                showConnectionStatus('Chyba pripojenia. Skúšam znovu...', 'error');
+            }
+        };
+    }
+
+    function reconnectWebSocket() {
+        if (reconnectAttempts >= maxReconnectAttempts) {
+            showConnectionStatus('Nepodarilo sa obnoviť pripojenie. Obnovte stránku.', 'error');
+            return;
+        }
+
+        reconnectAttempts++;
+        isReconnecting = true;
+        
+        if (reconnectAttempts > 1) {
+            showConnectionStatus(`Pokus o pripojenie ${reconnectAttempts}/${maxReconnectAttempts}...`, 'warning');
+        }
+
+        reconnectInterval = Math.min(reconnectInterval * 1.5 + Math.random() * 1000, 30000);
+        console.log(`Host reconnect attempt ${reconnectAttempts}/${maxReconnectAttempts}`);
+        
+        setTimeout(() => {
+            connectWebSocket();
+        }, reconnectInterval);
+    }
+
+    function startPinging() {
+        pingInterval = setInterval(() => {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({ type: 'ping', timestamp: Date.now() }));
+            }
+        }, 25000);
+    }
+
+    function stopPinging() {
+        if (pingInterval) {
+            clearInterval(pingInterval);
+            pingInterval = null;
+        }
+    }
+
+    function showConnectionStatus(message, type = 'info') {
+        const existingStatus = document.getElementById('connectionStatus');
+        if (existingStatus) {
+            document.body.removeChild(existingStatus);
+        }
+
+        const statusDiv = document.createElement('div');
+        statusDiv.id = 'connectionStatus';
+        
+        let backgroundColor;
+        switch (type) {
+            case 'success': backgroundColor = 'rgba(46, 160, 67, 0.95)'; break;
+            case 'warning': backgroundColor = 'rgba(255, 193, 7, 0.95)'; break;
+            case 'error': backgroundColor = 'rgba(220, 53, 69, 0.95)'; break;
+            default: backgroundColor = 'rgba(74, 158, 255, 0.95)';
+        }
+
+        statusDiv.style.cssText = `
+            position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+            background: ${backgroundColor}; color: white; padding: 15px 25px;
+            border-radius: 10px; z-index: 1000; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); text-align: center; min-width: 300px;
+        `;
+        statusDiv.textContent = message;
+        document.body.appendChild(statusDiv);
+
+        if (type === 'success') {
+            setTimeout(() => {
+                const status = document.getElementById('connectionStatus');
+                if (status) document.body.removeChild(status);
+            }, 3000);
+        }
+    }
+
+
+
+    function updateSimpleStatus() {
+        const statusElement = document.getElementById('simpleStatus');
+        const participantCount = participants.size;
+        
+        if (isQuestionActive && participantCount > 0) {
+            const answeredCount = answeredParticipants.size;
+            const percentage = Math.round((answeredCount / participantCount) * 100);
+            
+            if (answeredCount === participantCount) {
+                statusElement.innerHTML = `✅ Všetci odpovedali (${participantCount})`;
+                statusElement.className = 'simple-status highlighted';
+            } else {
+                statusElement.innerHTML = `⏳ ${answeredCount}/${participantCount} odpovedali (${percentage}%)`;
+                statusElement.className = 'simple-status';
+            }
+        } else {
+            if (participantCount === 0) {
+                statusElement.innerHTML = `👥 Čakám na účastníkov...`;
+            } else {
+                statusElement.innerHTML = `👥 Účastníci: ${participantCount}`;
+            }
+            statusElement.className = 'simple-status';
+        }
+    }
+
+    function displaySlide(slide) {
+        const presentationDiv = document.getElementById('presentation');
+        const optionsDiv = document.getElementById('options');
+        const nextButton = document.getElementById('nextButton');
+
+        // Clear any existing timer
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        presentationDiv.innerHTML = '';
+        optionsDiv.innerHTML = '';
+
+        if (slide.type === 'title') {
+            presentationDiv.innerHTML = `<h2>${slide.content}</h2>`;
+            nextButton.style.display = 'block';
+            nextButton.textContent = quizStarted ? 'Next Slide' : 'Start Quiz';
+        } else if (slide.type === 'question') {
+            // Reset answered participants for new question
+            answeredParticipants.clear();
+            isQuestionActive = true;
+            correctAnswerShown = false; // Reset for new question
+            updateSimpleStatus();
+            
+            let questionHTML = `<h2>${slide.question}</h2>`;
+            
+            // Add timer if question has time limit and correct answer is not already shown
+            if (slide.time_limit && !slide.showCorrectAnswer && !correctAnswerShown) {
+                timeLeft = slide.time_limit;
+                questionHTML += `<div class="timer-container">
+                    <div id="timer" class="timer">${timeLeft}s</div>
+                </div>`;
+                
+                // Start countdown for host display
+                timer = setInterval(() => {
+                    timeLeft--;
+                    const timerElement = document.getElementById('timer');
+                    if (timerElement) {
+                        timerElement.textContent = `${timeLeft}s`;
+                        
+                        // Visual feedback for time running out
+                        if (timeLeft <= 5) {
+                            timerElement.className = 'timer danger';
+                        } else if (timeLeft <= 10) {
+                            timerElement.className = 'timer warning';
+                        }
+                        
+                        // Send timer update to all clients
+                        if (socket && socket.readyState === WebSocket.OPEN) {
+                            socket.send(JSON.stringify({
+                                type: 'host_timer_update',
+                                timeLeft: timeLeft
+                            }));
+                        }
+                        
+                        if (timeLeft <= 0) {
+                            clearInterval(timer);
+                            timer = null;
+                            correctAnswerShown = true; // Mark that answer was shown
+                            
+                            // Show time expired message
+                            timerElement.textContent = `⏰ Čas vypršal!`;
+                            timerElement.className = 'timer expired';
+                            
+                            // Show correct answer directly on host interface
+                            showCorrectAnswerOnHost(slide);
+                            
+                            // Tell all clients to show correct answer
+                            if (socket && socket.readyState === WebSocket.OPEN) {
+                                socket.send(JSON.stringify({
+                                    type: 'admin_show_correct_answer'
+                                }));
+                            }
+                        }
+                    }
+                }, 1000);
+            }
+            
+            // Add image if present
+            if (slide.mediaInfo && slide.mediaInfo.hasImage && slide.mediaInfo.imageValid) {
+                questionHTML += `<div class="media-container">
+                    <img src="${slide.image}" alt="Question Image" class="question-image" style="max-width: 400px; max-height: 300px; border-radius: 10px; margin: 20px 0;">
+                </div>`;
+            }
+            
+            // Add audio if present
+            if (slide.mediaInfo && slide.mediaInfo.hasAudio && slide.mediaInfo.audioValid) {
+                questionHTML += `<div class="media-container">
+                    <audio controls style="width: 100%; max-width: 400px; margin: 20px 0;">
+                        <source src="${slide.audio}" type="audio/mpeg">
+                        <source src="${slide.audio}" type="audio/wav">
+                        <source src="${slide.audio}" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    ${slide.audio_duration ? `<p style="font-size: 14px; color: #ccc;">Duration: ${slide.audio_duration} seconds</p>` : ''}
+                </div>`;
+            }
+            
+            presentationDiv.innerHTML = questionHTML;
+            
+            if ((slide.question_type === 'multiple_choice' || slide.question_type === 'image' || slide.question_type === 'audio') && slide.options?.length > 0) {
+                let optionsHTML = '<div id="options" style="display: grid;">';
+                slide.options.forEach(option => {
+                    optionsHTML += `<button class="host-option-button highlighted" disabled>${option}</button>`;
+                });
+                optionsHTML += '</div>';
+                presentationDiv.innerHTML += optionsHTML;
+            } else if (slide.question_type === 'text' || slide.question_type === 'image_text') {
+                presentationDiv.innerHTML += `<div class="text-answer-info" style="margin: 20px 0; padding: 10px; background-color: #4a4a4a; border-radius: 10px;">
+                    <p style="color: #ccc;">Participants will enter text answers</p>
+                </div>`;
+            }
+            
+            // If correct answer should be shown, display timer as expired and show answer
+            if (slide.showCorrectAnswer && slide.time_limit) {
+                correctAnswerShown = true; // Mark that answer was shown
+                const timerElement = document.getElementById('timer');
+                if (timerElement) {
+                    timerElement.textContent = `⏰ Čas vypršal!`;
+                    timerElement.className = 'timer expired';
+                }
+                // Show correct answer on host
+                showCorrectAnswerOnHost(slide);
+            }
+            
+            nextButton.style.display = 'block';
+            nextButton.textContent = 'Next Slide';
+        } else if (slide.type === 'check_answers') {
+            isQuestionActive = false;
+            updateSimpleStatus();
+            displayCheckAnswers(slide.answers, slide.questions);
+        } else if (slide.type === 'results') {
+            isQuestionActive = false;
+            updateSimpleStatus();
+            displayResults(slide.results);
+        } else {
+            // For any other slide types, show the original next button
+            isQuestionActive = false;
+            updateSimpleStatus();
+            nextButton.style.display = 'block';
+            nextButton.textContent = 'Next Slide';
+        }
+    }
+
+    function displayResults(results) {
+        // Zoraď výsledky podľa skóre (zostupne)
+        const sortedResults = [...results].sort((a, b) => b.score - a.score);
+        
+        let resultsTable = `<h2>Výsledky</h2><table><thead><tr><th>Poradie</th><th>Tím</th><th>Skóre</th></tr></thead><tbody>`;
+        sortedResults.forEach((result, index) => {
+            resultsTable += `<tr><td>${index + 1}.</td><td>${result.name}</td><td><strong>${result.score}</strong></td></tr>`;
+        });
+        resultsTable += `</tbody></table>`;
+        
+        document.getElementById('presentation').innerHTML = resultsTable;
+        
+        // Show original Next button
+        document.getElementById('nextButton').style.display = 'block';
+        document.getElementById('nextButton').textContent = 'Next Slide';
+    }
+
+    function displayCheckAnswers(answers, questionSlides) {
+        let content = `<h2>Check Answers</h2><div class="check-answers-section">`;
+        if (!answers || !questionSlides) {
+            content += '<p>No data available.</p></div>';
+            document.getElementById('presentation').innerHTML = content;
+            document.getElementById('nextButton').style.display = 'block';
+            document.getElementById('nextButton').textContent = 'Next Slide';
+            return;
+        }
+
+        questionSlides.forEach((question, index) => {
+            // Use originalIndex from server if available, otherwise calculate it
+            const originalIndex = question.originalIndex !== undefined 
+                ? question.originalIndex 
+                : questions.findIndex(q => q.question === question.question && q.type === 'question');
+            
+            content += `<div class="answer-item">
+                <p><strong>${question.question}</strong></p>
+                <p style="font-size: 14px; color: #4CAF50; margin: 5px 0;">Correct: ${question.correct_answer}</p>`;
+            
+            for (const clientName in answers) {
+                if (clientName !== "Host") {
+                    const answerObj = answers[clientName][originalIndex] || {};
+                    let displayAnswer = answerObj.answer || 'No answer provided.';
+                    const isCorrect = displayAnswer === question.correct_answer;
+                    const answerClass = isCorrect ? 'correct-answer' : 'incorrect-answer';
+                    
+                    content += `<div class="${answerClass}" style="margin: 8px 0; padding: 8px; border-radius: 5px; background-color: #4a4a4a;">
+                        <span style="font-weight: bold;">${clientName}:</span> ${displayAnswer}
+                        <input type="checkbox" id="${clientName}-${originalIndex}" ${isCorrect ? 'checked' : ''} 
+                               onchange="updateAnswer('${clientName}', ${originalIndex}, this.checked)"
+                               style="margin-left: 10px;">
+                    </div>`;
+                }
+            }
+            content += `</div>`;
+        });
+        content += `</div>`;
+        
+        document.getElementById('presentation').innerHTML = content;
+        
+        // Show original Next button 
+        document.getElementById('nextButton').style.display = 'block';
+        document.getElementById('nextButton').textContent = 'Next Slide';
+    }
+
+    function updateAnswer(clientName, questionIndex, isCorrect) {
+        console.log('updateAnswer called:', { clientName, questionIndex, isCorrect });
+        console.log('Socket state:', socket ? socket.readyState : 'null');
+        
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({
+                type: 'update-answer',
+                clientName,
+                questionIndex,
+                isCorrect
+            }));
+            console.log('Update answer message sent');
+        } else {
+            console.error('WebSocket not connected, cannot send update');
+        }
+    }
+
+    document.getElementById('nextButton').onclick = () => {
+        console.log('Start Quiz button clicked');
+        let endpoint = quizStarted ? '/next-slide' : '/start-quiz';
+        console.log('Calling endpoint:', endpoint);
+        
+        fetch(endpoint)
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data.success && !quizStarted) {
+                    quizStarted = true;
+                    document.getElementById('nextButton').textContent = 'Next Slide';
+                    console.log('Quiz started successfully');
+                } else if (!data.success) {
+                    console.error('Error from server:', data.error);
+                    alert('Error: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                alert('Connection error: ' + error.message);
+            });
+    };
+
+    // Admin Menu Functions
+    const adminToggle = document.getElementById('adminToggle');
+    const adminDropdown = document.getElementById('adminDropdown');
+    
+    adminToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        adminDropdown.classList.toggle('show');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', () => {
+        adminDropdown.classList.remove('show');
+    });
+    
+    // Prevent dropdown from closing when clicking inside
+    adminDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+
+    // Admin Functions
+    let confirmAction = null; // Store current confirm action
+    
+    window.closeModal = function(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+        adminDropdown.classList.remove('show');
+    };
+    
+    window.showModal = function(modalId) {
+        document.getElementById(modalId).classList.add('show');
+    };
+    
+    window.showInfo = function(title, message) {
+        document.getElementById('infoTitle').textContent = title;
+        document.getElementById('infoMessage').textContent = message;
+        showModal('infoModal');
+    };
+    
+    window.showConfirm = function(title, message, action) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmAction = action;
+        showModal('confirmModal');
+    };
+    
+    window.executeConfirmAction = function() {
+        if (confirmAction) {
+            confirmAction();
+            confirmAction = null;
+        }
+        closeModal('confirmModal');
+    };
+    
+    window.jumpToSlide = function() {
+        if (questions.length > 0) {
+            // Populate dropdown with slides
+            const dropdown = document.getElementById('slideSelectDropdown');
+            dropdown.innerHTML = '';
+            
+            questions.forEach((slide, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                
+                if (slide.type === 'question') {
+                    const questionText = slide.question.length > 50 ? 
+                        slide.question.substring(0, 50) + '...' : slide.question;
+                    option.textContent = `${index + 1}. ❓ ${questionText}`;
+                } else if (slide.type === 'check_answers') {
+                    option.textContent = `${index + 1}. ✅ Vyhodnotenie odpovedí`;
+                } else if (slide.type === 'results') {
+                    option.textContent = `${index + 1}. 📊 Výsledky`;
+                } else {
+                    option.textContent = `${index + 1}. 📄 ${slide.title || 'Slide'}`;
+                }
+                
+                dropdown.appendChild(option);
+            });
+            
+            showModal('jumpSlideModal');
+        } else {
+            showInfo('Chyba', 'Kvíz ešte nie je načítaný!');
+        }
+        adminDropdown.classList.remove('show');
+    };
+    
+    window.confirmJumpToSlide = function() {
+        const selectedIndex = parseInt(document.getElementById('slideSelectDropdown').value);
+        
+        if (selectedIndex >= 0 && selectedIndex < questions.length) {
+            fetch('/api/jump-slide', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slideIndex: selectedIndex })
+            }).then(() => {
+                closeModal('jumpSlideModal');
+            }).catch(err => {
+                console.error('Chyba pri skoku na slide:', err);
+            });
+        }
+    };
+    
+    window.goBackSlide = function() {
+        fetch('/api/previous-slide', {
+            method: 'POST'
+        }).then(() => {
+            // Success - no popup
+        }).catch(err => {
+            console.error('Chyba pri návrate:', err);
+        });
+        adminDropdown.classList.remove('show');
+    };
+    
+    window.repeatQuestion = function() {
+        fetch('/api/repeat-question', {
+            method: 'POST'
+        }).then(() => {
+            // Reset local answered participants
+            answeredParticipants.clear();
+            updateSimpleStatus();
+        }).catch(err => {
+            console.error('Chyba pri opakovaní otázky:', err);
+        });
+        adminDropdown.classList.remove('show');
+    };
+
+    window.showCorrectAnswerToClients = function() {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: 'admin_show_correct_answer' }));
+        }
+        adminDropdown.classList.remove('show');
+    };
+    
+    window.showParticipants = function() {
+        const participantsList = document.getElementById('participantsList');
+        if (participants.size === 0) {
+            participantsList.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.6);">Žiadni účastníci</p>';
+        } else {
+            let html = '';
+            participants.forEach(name => {
+                const isAnswered = answeredParticipants.has(name);
+                html += `
+                    <div class="participant-item">
+                        <span class="participant-name">${name}</span>
+                        <span class="participant-status">${isAnswered ? '✅ Odpovedal' : '⏳ Čaká'}</span>
+                    </div>
+                `;
+            });
+            participantsList.innerHTML = html;
+        }
+        showModal('participantsModal');
+        adminDropdown.classList.remove('show');
+    };
+    
+    window.resetQuiz = function() {
+        showConfirm('🔄 Reset kvízu', 'Naozaj chceš resetovať celý kvíz? Všetky odpovede budú vymazané!', () => {
+            fetch('/api/reset-quiz', {
+                method: 'POST'
+            }).then(() => {
+                // Reset local state
+                quizStarted = false;
+                answeredParticipants.clear();
+                isQuestionActive = false;
+                
+                // Reset UI
+                document.getElementById('presentation').innerHTML = '<h2>Quiz Ready</h2>';
+                document.getElementById('options').innerHTML = '';
+                nextButton.textContent = 'Start Quiz';
+                nextButton.style.display = 'block';
+                
+                updateSimpleStatus();
+            }).catch(err => {
+                console.error('Chyba pri resetovaní:', err);
+            });
+        });
+        adminDropdown.classList.remove('show');
+    };
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(event) {
+        // Arrow right or Space for Next Slide
+        if (event.key === 'ArrowRight' || event.key === ' ') {
+            event.preventDefault();
+            const nextButton = document.getElementById('nextButton');
+            if (nextButton && nextButton.style.display !== 'none') {
+                nextButton.click();
+            }
+        }
+        
+        // Arrow left for Previous Slide (admin function)
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            goBackSlide();
+        }
+        
+        // R key for Repeat Question
+        if (event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            repeatQuestion();
+        }
+        
+        // Escape key to close admin menu
+        if (event.key === 'Escape') {
+            const adminDropdown = document.getElementById('adminDropdown');
+            adminDropdown.classList.remove('show');
+        }
+    });
+
+    // Function to show correct answer directly on host interface
+    function showCorrectAnswerOnHost(slide) {
+        if (slide.question_type === 'multiple_choice' || slide.question_type === 'image' || slide.question_type === 'audio') {
+            // Highlight correct answer button in green
+            const buttons = document.querySelectorAll('.host-option-button');
+            buttons.forEach(button => {
+                if (button.textContent === slide.correct_answer) {
+                    button.style.backgroundColor = '#22c55e';
+                    button.style.color = 'white';
+                    button.style.border = '2px solid #16a34a';
+                    button.style.fontWeight = 'bold';
+                }
+            });
+        } else if (slide.question_type === 'text' || slide.question_type === 'image_text') {
+            // Show correct answer in the center where text input was
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = `
+                <div style="
+                    text-align: center;
+                    padding: 20px;
+                    background: rgba(34, 197, 94, 0.1);
+                    border: 2px solid #22c55e;
+                    border-radius: 10px;
+                    margin: 20px 0;
+                ">
+                    <h3 style="color: #22c55e; margin: 0 0 10px 0;">Správna odpoveď:</h3>
+                    <p style="
+                        color: #ffffff;
+                        font-size: 18px;
+                        font-weight: 600;
+                        margin: 0;
+                        word-wrap: break-word;
+                    ">${slide.correct_answer}</p>
+                </div>
+            `;
+            optionsDiv.className = ''; // Make sure it's visible
+        }
+    }
+
+    // Function to show correct answer popup
+    function showCorrectAnswerPopup(correctAnswer) {
+        if (correctAnswer) {
+            document.getElementById('correctAnswerText').textContent = correctAnswer;
+            document.getElementById('correctAnswerModal').style.display = 'flex';
+        }
+    }
+
+    // Make functions global for onclick handlers
+    window.updateAnswer = updateAnswer;
+    window.showCorrectAnswerPopup = showCorrectAnswerPopup;
+    window.showCorrectAnswerOnHost = showCorrectAnswerOnHost;
+
+    // Handle page visibility changes
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && socket && socket.readyState !== WebSocket.OPEN) {
+            console.log('Host page became visible, checking connection...');
+            setTimeout(() => {
+                if (socket.readyState !== WebSocket.OPEN) {
+                    console.log('Host connection not restored, attempting reconnect...');
+                    reconnectWebSocket();
+                }
+            }, 1000);
+        }
+    });
+
+    // Handle page before unload
+    window.addEventListener('beforeunload', () => {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.close(1000, 'Page unload');
+        }
+        stopPinging();
+    });
+});
+</script>
+</body>
+</html>
