@@ -1,0 +1,33 @@
+# Záloha pre prípad, že na serveri nemôže byť Docker.
+# Potrebuje Node 22.5+ a projekt v /home/<user>/kviz.
+#
+#   sudo cp deploy/kviz.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/kviz.service     # uprav User a cesty
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now kviz
+
+[Unit]
+Description=Kviz
+After=network.target
+
+[Service]
+Type=simple
+User=fhalimovic
+WorkingDirectory=/home/fhalimovic/kviz
+EnvironmentFile=/home/fhalimovic/kviz/.env
+Environment=NODE_ENV=production
+Environment=QUIZ_DATA_DIR=/home/fhalimovic/kviz-data
+Environment=PORT=3000
+Environment=QUIZ_NO_TUNNEL=1
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+# Appka potrebuje zapisovať len do dátového priečinka.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/home/fhalimovic/kviz-data
+
+[Install]
+WantedBy=multi-user.target

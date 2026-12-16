@@ -1,0 +1,12 @@
+# Nothing here belongs in the image: it is either rebuilt, local state, or huge.
+node_modules
+npm-debug.log*
+.git
+.idea
+.vscode
+data
+uploads
+*.bat
+.env
+.env.*
+!.env.example

@@ -1,0 +1,65 @@
+services:
+  quiz:
+    build: .
+    image: kviz:latest
+    container_name: kviz
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Inside the container the app always listens here; QUIZ_PORT below only
+      # decides which port on the host maps to it.
+      PORT: 3000
+      HOST: 0.0.0.0
+      QUIZ_DATA_DIR: /data
+    ports:
+      # QUIZ_BIND=127.0.0.1 skryje appku pred internetom - používa sa, keď pred
+      # ňou beží Caddy alebo Cloudflare tunel.
+      - "${QUIZ_BIND:-0.0.0.0}:${QUIZ_PORT:-3000}:3000"
+    volumes:
+      # The database and everything uploaded from the editor. This is the only
+      # state that must survive a redeploy.
+      - quiz-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/theme"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Spúšťa sa len s profilom "proxy" (COMPOSE_PROFILES=proxy v .env), teda až
+  # keď je doména nasmerovaná na server. Certifikát si vybaví sám.
+  caddy:
+    image: caddy:2-alpine
+    container_name: kviz-caddy
+    profiles: ["proxy"]
+    restart: unless-stopped
+    depends_on:
+      - quiz
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      QUIZ_UPSTREAM: quiz:3000
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Cloudflare tunel: server sa sám pripojí k Cloudflare a tá mu posiela
+  # návštevníkov tým istým spojením. Netreba otvárať žiadny port dnu.
+  # Spúšťa sa profilom "tunnel" (COMPOSE_PROFILES=tunnel v .env).
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: kviz-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      - quiz
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN:-}
+
+volumes:
+  quiz-data:
+  caddy-data:
+  caddy-config:

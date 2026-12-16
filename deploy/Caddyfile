@@ -1,0 +1,33 @@
+# Jeden súbor pre obe situácie; rozhoduje SITE_ADDRESS v .env:
+#
+#   SITE_ADDRESS=kvizy-u-esport.online           -> HTTPS, certifikát si Caddy
+#                                                   vybaví sám (treba otvorený
+#                                                   port 80 aj 443 z internetu)
+#   SITE_ADDRESS=http://kvizy-u-esport.online    -> len HTTP, bez certifikátu
+#
+# WebSocket netreba riešiť zvlášť, Caddy prepíše Upgrade sám.
+
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# Nahratý obrázok chodí ako JSON, default limit by ho odrezal.
+	request_body {
+		max_size 60MB
+	}
+
+	reverse_proxy {$QUIZ_UPSTREAM} {
+		# Kvíz drží spojenie otvorené celý večer.
+		transport http {
+			read_timeout 1h
+			write_timeout 1h
+		}
+	}
+
+	log {
+		output stdout
+	}
+}
