@@ -1,11 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 const config = require('../config/config');
+const Logger = require('../utils/Logger');
 
 class MediaService {
     constructor() {
         this.mediaBaseUrl = '/media';
-        this.supportedImageFormats = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
+        this.supportedImageFormats = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.avif'];
         this.supportedAudioFormats = ['.mp3', '.wav', '.ogg', '.m4a'];
     }
 
@@ -15,8 +16,26 @@ class MediaService {
      * @returns {boolean}
      */
     validateMediaFile(mediaPath) {
-        const fullPath = path.join(config.files.frontend, mediaPath);
-        return fs.existsSync(fullPath);
+        if (!mediaPath) return false;
+
+        // Remote assets are validated by the browser at request time.
+        if (/^https?:\/\//i.test(mediaPath)) {
+            return true;
+        }
+
+        const normalizedPath = mediaPath.replace(/\\/g, '/').replace(/^\//, '');
+        const candidates = [
+            path.resolve(config.files.frontend, normalizedPath),
+            path.resolve(normalizedPath)
+        ];
+
+        // Anything added from the editor lives in the data directory, which is
+        // somewhere else entirely on a server.
+        if (normalizedPath.startsWith('uploads/')) {
+            candidates.push(path.resolve(config.files.uploads, normalizedPath.slice('uploads/'.length)));
+        }
+
+        return candidates.some(candidate => fs.existsSync(candidate));
     }
 
     /**
@@ -62,61 +81,8 @@ class MediaService {
     }
 
     /**
-     * Creates sample media files for testing
-     */
-    createSampleFiles() {
-        // Create sample image placeholder
-        const sampleImagePath = path.join(config.files.frontend, 'media', 'images', 'sample-animal.jpg');
-        const sampleScenePath = path.join(config.files.frontend, 'media', 'images', 'sample-scene.jpg');
-        
-        if (!fs.existsSync(sampleImagePath)) {
-            // Create a simple SVG as placeholder
-            const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-                <rect width="400" height="300" fill="#f0f0f0" stroke="#ccc" stroke-width="2"/>
-                <text x="200" y="150" text-anchor="middle" font-family="Arial" font-size="24" fill="#666">
-                    Sample Animal Image
-                </text>
-                <text x="200" y="180" text-anchor="middle" font-family="Arial" font-size="16" fill="#999">
-                    Replace with actual image
-                </text>
-            </svg>`;
-            
-            fs.writeFileSync(sampleImagePath.replace('.jpg', '.svg'), svgContent);
-        }
-
-        if (!fs.existsSync(sampleScenePath)) {
-            const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-                <rect width="400" height="300" fill="#ff7f00" stroke="#ccc" stroke-width="2"/>
-                <circle cx="80" cy="80" r="50" fill="#ffff00"/>
-                <rect x="0" y="200" width="400" height="100" fill="#4169e1"/>
-                <text x="200" y="250" text-anchor="middle" font-family="Arial" font-size="18" fill="white">
-                    Sample Scene (Sunset)
-                </text>
-            </svg>`;
-            
-            fs.writeFileSync(sampleScenePath.replace('.jpg', '.svg'), svgContent);
-        }
-
-        // Create audio placeholder info
-        const audioInfoPath = path.join(config.files.frontend, 'media', 'audio', 'README.txt');
-        if (!fs.existsSync(audioInfoPath)) {
-            fs.writeFileSync(audioInfoPath, `Audio Files Folder
-===================
-
-Place your audio files here:
-- sample-song.mp3
-- other-audio-files.mp3
-
-Supported formats: ${this.supportedAudioFormats.join(', ')}
-
-For testing, you can use online audio samples or create your own.
-`);
-        }
-    }
-
-    /**
-     * Gets all available media files
-     * @returns {Object} - Object with images and audio arrays
+     * Everything the editor can offer: the pictures and sounds shipped with the
+     * project, plus whatever has been uploaded into the data directory.
      */
     getAvailableMedia() {
         const mediaFiles = {
@@ -124,33 +90,36 @@ For testing, you can use online audio samples or create your own.
             audio: []
         };
 
+        const collect = (dir, urlPrefix, extensions, target) => {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const urlPath = urlPrefix ? `${urlPrefix}/${entry.name}` : entry.name;
+                if (entry.isDirectory()) {
+                    collect(path.join(dir, entry.name), urlPath, extensions, target);
+                } else if (extensions.includes(path.extname(entry.name).toLowerCase())) {
+                    target.push(urlPath);
+                }
+            }
+        };
+
         try {
-            const imagesDir = path.join(config.files.frontend, 'media', 'images');
-            const audioDir = path.join(config.files.frontend, 'media', 'audio');
+            collect(path.join(config.files.frontend, 'media', 'images'), 'media/images',
+                this.supportedImageFormats, mediaFiles.images);
+            collect(path.join(config.files.frontend, 'media', 'audio'), 'media/audio',
+                this.supportedAudioFormats, mediaFiles.audio);
+            collect('img', 'img', this.supportedImageFormats, mediaFiles.images);
+            collect(config.files.uploads, 'uploads', this.supportedImageFormats, mediaFiles.images);
+            collect(config.files.uploads, 'uploads', this.supportedAudioFormats, mediaFiles.audio);
 
-            if (fs.existsSync(imagesDir)) {
-                mediaFiles.images = fs.readdirSync(imagesDir)
-                    .filter(file => this.supportedImageFormats.includes(path.extname(file).toLowerCase()))
-                    .map(file => `media/images/${file}`);
-            }
-
-            if (fs.existsSync(audioDir)) {
-                mediaFiles.audio = fs.readdirSync(audioDir)
-                    .filter(file => this.supportedAudioFormats.includes(path.extname(file).toLowerCase()))
-                    .map(file => `media/audio/${file}`);
-            }
+            mediaFiles.images.sort();
+            mediaFiles.audio.sort();
         } catch (error) {
-            console.error('Error reading media directories:', error);
+            Logger.error('Error reading media directories:', error.message);
         }
 
         return mediaFiles;
     }
 
-    /**
-     * Validates all media files in questions
-     * @param {Array} questions - Array of question objects
-     * @returns {Array} - Array of validation results
-     */
     validateAllQuestionMedia(questions) {
         return questions
             .filter(q => q.type === 'question')

@@ -1,24 +1,28 @@
+const Logger = require('../utils/Logger');
+
+/**
+ * Translates socket traffic into QuizService calls.
+ *
+ * The handler never counts anything itself: after any change it asks the service
+ * to broadcast a fresh status snapshot, which is what the host screen renders.
+ * That is what keeps "3/5 odpovedali" honest across refreshes and reconnects.
+ */
 class WebSocketHandler {
-    constructor(quizService) {
+    constructor(quizService, tunnelService = null, auth = null) {
         this.quizService = quizService;
+        this.tunnelService = tunnelService;
+        this.auth = auth;
+        // How long a disconnected player may take to come back before the host is
+        // told they left - covers a page refresh or a short network blip.
+        this.leaveGracePeriodMs = 4000;
     }
 
     handleConnection(ws) {
-        console.log('Participant connected');
-        
-        // Initialize connection properties
         ws.isAlive = true;
         ws.lastPing = Date.now();
 
-        ws.on('message', (message) => {
-            this.handleMessage(ws, message);
-        });
-
-        ws.on('close', () => {
-            this.handleDisconnection(ws);
-        });
-
-        // Handle pong responses to keep connection alive
+        ws.on('message', (message) => this.handleMessage(ws, message));
+        ws.on('close', () => this.handleDisconnection(ws));
         ws.on('pong', () => {
             ws.isAlive = true;
             ws.lastPing = Date.now();
@@ -26,239 +30,346 @@ class WebSocketHandler {
     }
 
     handleMessage(ws, message) {
+        let data;
         try {
-            const data = JSON.parse(message);
-
-            switch (data.type) {
-                case 'join':
-                    this.handleJoin(ws, data);
-                    break;
-                case 'answer':
-                    this.handleAnswer(ws, data);
-                    break;
-                case 'update-answer':
-                    this.handleUpdateAnswer(ws, data);
-                    break;
-                case 'admin_jump_slide':
-                    this.handleNextSlide(ws, data);
-                    break;
-                case 'admin_previous_slide':
-                    this.handlePreviousSlide(ws, data);
-                    break;
-                case 'admin_repeat_question':
-                    this.handleRepeatQuestion(ws, data);
-                    break;
-                case 'admin_reset_quiz':
-                    this.handleResetQuiz(ws, data);
-                    break;
-                case 'admin_export_results':
-                    this.handleExportResults(ws, data);
-                    break;
-                case 'admin_show_correct_answer':
-                    this.handleShowCorrectAnswer(ws, data);
-                    break;
-                case 'client_timeout_show_answer':
-                    this.handleClientTimeoutShowAnswer(ws, data);
-                    break;
-                case 'host_timer_update':
-                    this.handleHostTimerUpdate(ws, data);
-                    break;
-
-                case 'ping':
-                    this.handlePing(ws, data);
-                    break;
-                default:
-                    console.log('Unknown message type:', data.type);
-            }
+            data = JSON.parse(message);
         } catch (error) {
-            console.error('Error parsing message:', error);
+            Logger.error('Unparseable message:', error.message);
+            return;
+        }
+
+        const handlers = {
+            join: () => this.handleJoin(ws, data),
+            answer: () => this.handleAnswer(ws, data),
+            'update-answer': () => this.handleUpdateAnswer(ws, data),
+            admin_jump_slide: () => this.hostOnly(ws, () => {
+                if (data.targetIndex !== undefined) {
+                    this.quizService.jumpToSlide(Number(data.targetIndex));
+                } else {
+                    this.quizService.nextSlide();
+                }
+            }),
+            admin_previous_slide: () => this.hostOnly(ws, () => this.quizService.previousSlide()),
+            admin_repeat_question: () => this.hostOnly(ws, () => this.quizService.repeatQuestion()),
+            admin_reset_quiz: () => this.hostOnly(ws, () => this.quizService.resetQuiz()),
+            admin_new_game: () => this.hostOnly(ws, () => this.quizService.newGame()),
+            admin_show_correct_answer: () => this.hostOnly(ws, () => this.quizService.showCorrectAnswer()),
+            admin_kick_player: () => this.hostOnly(ws, () => this.handleKickPlayer(data)),
+            admin_show_join: () => this.hostOnly(ws, () => this.quizService.showJoinOnStage(data.show)),
+            // The sound comes out of the machine driving the projector, so the
+            // control panel asks that screen to play rather than playing itself.
+            admin_media: () => this.hostOnly(ws, () => {
+                this.quizService.stageHosts().forEach(client =>
+                    this.quizService.send(client, { type: 'media_command', action: data.action }));
+            }),
+            media_state: () => this.hostOnly(ws, () => {
+                this.quizService.hostClients()
+                    .filter(client => this.quizService.isControl(client))
+                    .forEach(client => this.quizService.send(client, {
+                        type: 'media_state',
+                        playing: !!data.playing,
+                        position: data.position || 0,
+                        duration: data.duration || 0
+                    }));
+            }),
+            request_slide_answers: () => this.hostOnly(ws, () => {
+                const slideIndex = Number(data.slideIndex);
+                if (!Number.isInteger(slideIndex)) return;
+                this.quizService.send(ws, {
+                    type: 'slide_answers',
+                    slideIndex,
+                    answers: this.quizService.listSlideAnswers(slideIndex)
+                });
+            }),
+            host_timer_update: () => this.hostOnly(ws, () => this.handleHostTimerUpdate(data)),
+            request_state: () => this.handleRequestState(ws),
+            ping: () => this.handlePing(ws)
+        };
+
+        const handler = handlers[data.type];
+        if (handler) {
+            handler();
+        } else {
+            Logger.warn(`Unknown message type: ${data.type}`);
         }
     }
+
+    hostOnly(ws, action) {
+        if (ws.role !== 'host') {
+            Logger.warn(`Rejected host-only command from ${ws.name || 'unknown'}`);
+            return;
+        }
+        action();
+    }
+
+    // -------------------------------------------------------------------- join
 
     handleJoin(ws, data) {
-        console.log(`${data.name} has joined with role: ${data.role}`);
-        ws.name = data.name;
-        ws.role = data.role;
+        const name = typeof data.name === 'string' ? data.name.trim().slice(0, 40) : '';
+        if (!name) {
+            this.quizService.send(ws, { type: 'join_rejected', reason: 'name_required', message: 'Zadaj svoje meno.' });
+            return;
+        }
 
-        if (data.role === 'host') {
-            this.quizService.setHost(ws);
-        } else {
-            // Check if this participant is returning with existing answers
-            const existingAnswers = this.quizService.loadAnswers();
-            const isReturningParticipant = existingAnswers[data.name] && existingAnswers[data.name].length > 0;
-            
-            // Notify host about participant joining (with status if returning)
-            if (this.quizService.host) {
-                this.quizService.host.send(JSON.stringify({
-                    type: 'participant_joined',
-                    name: data.name,
-                    isReturning: isReturningParticipant
-                }));
+        ws.name = name;
+        ws.role = data.role === 'host' ? 'host' : 'client';
+        // Two host screens are supported: the projector and the host's own control
+        // panel. The view decides what each one is allowed to see.
+        ws.view = ws.role === 'host' && data.view === 'control' ? 'control' : 'stage';
+
+        // Claiming the host role takes a session, read from the cookie at the
+        // upgrade, and that account must own the live game (or be an admin).
+        // Without this, anyone who can reach the server could drive the quiz.
+        if (ws.role === 'host' && this.auth) {
+            if (!ws.user) {
+                return this.rejectHost(ws, 'auth_required', 'Obrazovka hostiteľa vyžaduje prihlásenie.', name);
             }
-            
-            if (isReturningParticipant) {
-                console.log(`${data.name} is returning with existing answers`);
-                // Send existing answers to the returning participant
-                ws.send(JSON.stringify({
-                    type: 'restore_session',
-                    answers: existingAnswers[data.name],
-                    message: 'Vitaj späť! Tvoje predchádzajúce odpovede boli obnovené.'
-                }));
+            if (!this.auth.canAccess(ws.user, this.quizService.gameOwnerId)) {
+                return this.rejectHost(ws, 'not_your_game',
+                    'Práve beží kvíz iného používateľa.', `${name} (${ws.user.username})`);
             }
-            
-            if (!this.quizService.quizInProgress) {
-                ws.send(JSON.stringify({
-                    type: 'slide',
-                    content: { type: 'title', content: 'Waiting for host to start...' }
-                }));
-            } else {
-                ws.send(JSON.stringify({
-                    type: 'slide',
-                    content: this.quizService.getCurrentSlide()
-                }));
+            // The host is a real account, so show its name rather than "Host".
+            ws.name = ws.user.username;
+        }
+
+        if (ws.role === 'client') {
+            const rejection = this.validatePin(data.pin);
+            if (rejection) {
+                this.quizService.send(ws, rejection);
+                return;
             }
         }
 
+        // A refresh can leave the previous socket hanging for a few seconds. Drop it
+        // now so it cannot emit a stale "left" event afterwards.
+        this.closeStaleConnections(ws);
         this.quizService.addClient(ws);
-        console.log(`Total clients connected: ${this.quizService.clients.length}`);
-    }
+        Logger.info(`${name} joined as ${ws.role} (${this.quizService.clients.length} sockets)`);
 
-    handleAnswer(ws, data) {
-        if (ws !== this.quizService.host && ws.role !== 'host') {
-            console.log(`${ws.name} answered: ${data.answer} at index ${this.quizService.currentSlideIndex}`);
-            this.quizService.saveAnswer(ws.name, this.quizService.currentSlideIndex, data.answer);
-            this.quizService.answeredClients.add(ws.name); // Track that this client answered
-            console.log(`Answer saved for ${ws.name}: ${data.answer}`);
-            
-            // Notify host about answer received
-            if (this.quizService.host) {
-                this.quizService.host.send(JSON.stringify({
-                    type: 'answer_received',
-                    name: ws.name,
-                    answer: data.answer
-                }));
+        if (ws.role === 'host') {
+            this.quizService.setHost(ws);
+            // Rebuilds the entire host UI, so an F5 never falls back to slide 1.
+            this.quizService.send(ws, {
+                type: 'host_state',
+                state: this.quizService.getHostState({ view: ws.view })
+            });
+            if (this.tunnelService) {
+                this.quizService.send(ws, { type: 'tunnel_status', tunnel: this.tunnelService.getStatus() });
             }
         } else {
-            console.log(`Answer rejected for ${ws.name} - is host`);
+            this.sendPlayerWelcome(ws, name);
+        }
+
+        // One authoritative snapshot for everyone, including the new arrival.
+        this.quizService.broadcastStatus();
+    }
+
+    rejectHost(ws, reason, message, who) {
+        Logger.warn(`Rejected host join (${reason}) from ${who}`);
+        this.quizService.send(ws, { type: 'join_rejected', reason, message });
+        try {
+            ws.close(4003, reason);
+        } catch (error) {
+            // Already closing.
         }
     }
 
-    handleUpdateAnswer(ws, data) {
-        if (ws === this.quizService.host) {
-            const { clientName, questionIndex, isCorrect } = data;
-            this.quizService.updateAnswer(clientName, questionIndex, isCorrect);
+    validatePin(pin) {
+        const expected = this.quizService.pin;
+        const given = pin === undefined || pin === null ? '' : String(pin).trim();
+
+        if (!given) {
+            return { type: 'join_rejected', reason: 'pin_required', message: 'Zadaj kód hry z obrazovky.' };
         }
+        if (given !== String(expected)) {
+            return { type: 'join_rejected', reason: 'pin_invalid', message: 'Nesprávny kód hry.' };
+        }
+        return null;
     }
 
-    // Admin Functions
-    handleNextSlide(ws, data) {
-        if (ws.role === 'host') {
-            if (data.targetIndex !== undefined) {
-                // Jump to specific slide
-                this.quizService.jumpToSlide(data.targetIndex);
-            } else {
-                // Regular next slide
-                this.quizService.nextSlide();
-            }
-            console.log('Admin: Next slide command executed');
-        }
-    }
+    sendPlayerWelcome(ws, name) {
+        const answers = this.quizService.loadAnswers();
+        const mine = answers[name] || [];
+        const hasHistory = mine.some(entry => entry && entry.answer);
 
-    handlePreviousSlide(ws, data) {
-        if (ws.role === 'host') {
-            this.quizService.previousSlide();
-            console.log('Admin: Previous slide command executed');
-        }
-    }
+        this.quizService.send(ws, {
+            type: 'joined',
+            name,
+            pin: this.quizService.pin,
+            quizName: this.quizService.quiz.name
+        });
 
-    handleRepeatQuestion(ws, data) {
-        if (ws.role === 'host') {
-            this.quizService.repeatQuestion();
-            console.log('Admin: Question repeated');
+        if (hasHistory) {
+            Logger.info(`${name} is returning with existing answers`);
+            this.quizService.send(ws, {
+                type: 'restore_session',
+                answers: mine,
+                currentSlideIndex: this.quizService.currentSlideIndex,
+                currentAnswer: mine[this.quizService.currentSlideIndex] || null,
+                message: 'Vitaj späť! Tvoje predchádzajúce odpovede boli obnovené.'
+            });
         }
-    }
 
-    handleResetQuiz(ws, data) {
-        if (ws.role === 'host') {
-            this.quizService.resetQuiz();
-            console.log('Admin: Quiz reset');
-        }
-    }
-
-    handleExportResults(ws, data) {
-        if (ws.role === 'host') {
-            const results = this.quizService.exportResults();
-            console.log('Admin: Results exported:', results);
-        }
-    }
-
-    handleShowCorrectAnswer(ws, data) {
-        if (ws.role === 'host') {
-            this.quizService.showCorrectAnswer();
-            console.log('Admin: Show correct answer command executed');
-        }
-    }
-
-    handleClientTimeoutShowAnswer(ws, data) {
-        if (ws.role !== 'host' && this.quizService.host) {
-            // Forward to host so they can show correct answer too
-            try {
-                this.quizService.host.send(JSON.stringify({
-                    type: 'show_correct_answer_on_host',
-                    slideData: data.slideData
-                }));
-                console.log('Forwarded show correct answer to host');
-            } catch (error) {
-                console.error('Error forwarding to host:', error);
-            }
-        }
-    }
-
-    handleHostTimerUpdate(ws, data) {
-        if (ws.role === 'host') {
-            // Send timer update to all clients (not host)
-            this.quizService.clients.forEach(client => {
-                if (client.role !== 'host') {
-                    try {
-                        client.send(JSON.stringify({
-                            type: 'timer_update',
-                            timeLeft: data.timeLeft
-                        }));
-                    } catch (error) {
-                        console.error('Error sending timer update to client:', error);
-                    }
-                }
+        if (!this.quizService.quizInProgress) {
+            this.quizService.send(ws, {
+                type: 'slide',
+                content: { type: 'title', content: 'Čakáme na hostiteľa...', lobby: true }
+            });
+        } else {
+            this.quizService.send(ws, {
+                type: 'slide',
+                content: this.quizService.getCurrentSlidePayload()
             });
         }
     }
 
+    /**
+     * Closes any older socket for the same name, role and view. The view matters:
+     * the projector and the control panel both join as the same host account, and
+     * neither may kick the other off.
+     */
+    closeStaleConnections(ws) {
+        this.quizService.clients
+            .filter(client => client !== ws && client.name === ws.name
+                && client.role === ws.role && client.view === ws.view)
+            .forEach(stale => {
+                Logger.info(`Closing stale connection for ${stale.name} (${stale.role})`);
+                stale.isStale = true;
+                this.quizService.removeClient(stale);
+                try {
+                    stale.close(4000, 'Replaced by a newer connection');
+                } catch (error) {
+                    try {
+                        stale.terminate();
+                    } catch (terminateError) {
+                        // Socket is already gone.
+                    }
+                }
+            });
+    }
 
+    // ----------------------------------------------------------------- answers
 
-    handlePing(ws, data) {
-        // Respond to ping with pong
-        try {
-            ws.send(JSON.stringify({ type: 'pong', timestamp: Date.now() }));
-            ws.isAlive = true;
-            ws.lastPing = Date.now();
-        } catch (error) {
-            console.error('Error sending pong:', error);
+    handleAnswer(ws, data) {
+        if (ws.role === 'host' || ws === this.quizService.host) {
+            Logger.warn('Answer from the host rejected');
+            return;
         }
+        if (!this.quizService.quizInProgress) return;
+        if (this.quizService.answerRevealed) {
+            this.quizService.send(ws, { type: 'answer_rejected', reason: 'revealed' });
+            return;
+        }
+
+        const slideIndex = this.quizService.currentSlideIndex;
+        this.quizService.saveAnswer(ws.name, slideIndex, data.answer);
+        this.quizService.send(ws, { type: 'answer_ack', slideIndex, answer: data.answer });
+        this.quizService.broadcastStatus();
+    }
+
+    handleUpdateAnswer(ws, data) {
+        this.hostOnly(ws, () => {
+            const { clientName, questionIndex, isCorrect } = data;
+            this.quizService.updateAnswer(clientName, Number(questionIndex), !!isCorrect);
+        });
+    }
+
+    handleKickPlayer(data) {
+        const name = data.name;
+        if (!name) return;
+
+        this.quizService.clients
+            .filter(client => client.role !== 'host' && client.name === name)
+            .forEach(client => {
+                client.isStale = true;
+                this.quizService.send(client, { type: 'kicked', message: 'Hostiteľ ťa odpojil z hry.' });
+                this.quizService.removeClient(client);
+                try {
+                    client.close(4001, 'Removed by host');
+                } catch (error) {
+                    // Already gone.
+                }
+            });
+
+        this.quizService.db.removePlayer(this.quizService.game.id, name);
+        Logger.info(`Host removed player ${name}`);
+        this.quizService.broadcastStatus();
+    }
+
+    // ------------------------------------------------------------------ timers
+
+    /**
+     * The projector owns the countdown and pushes it out, so the phones and the
+     * host's control panel all show the same number. Only the stage screen runs a
+     * clock; mirroring it everywhere else keeps the two monitors in step.
+     */
+    handleHostTimerUpdate(data) {
+        this.quizService.clients
+            .filter(client => client.role !== 'host' || this.quizService.isControl(client))
+            .forEach(client => this.quizService.send(client, {
+                type: 'timer_update',
+                timeLeft: data.timeLeft
+            }));
+    }
+
+    handlePing(ws) {
+        ws.isAlive = true;
+        ws.lastPing = Date.now();
+        this.quizService.send(ws, { type: 'pong', timestamp: Date.now() });
+    }
+
+    // ------------------------------------------------------------------- state
+
+    handleRequestState(ws) {
+        if (ws.role === 'host') {
+            this.quizService.send(ws, {
+                type: 'host_state',
+                state: this.quizService.getHostState({ view: ws.view })
+            });
+            if (this.tunnelService) {
+                this.quizService.send(ws, { type: 'tunnel_status', tunnel: this.tunnelService.getStatus() });
+            }
+            return;
+        }
+
+        this.quizService.send(ws, {
+            type: 'slide',
+            content: this.quizService.quizInProgress
+                ? this.quizService.slidePayloadFor(ws)
+                : { type: 'title', content: 'Čakáme na hostiteľa...', lobby: true }
+        });
     }
 
     handleDisconnection(ws) {
-        const wasHost = ws.role === 'host';
-        const name = ws.name || 'Unknown';
-        
-        this.quizService.removeClient(ws);
-        console.log(`${name} disconnected`);
-        
-        // Notify host about participant leaving (if the disconnecting user is not the host)
-        if (!wasHost && this.quizService.host && ws.name) {
-            this.quizService.host.send(JSON.stringify({
-                type: 'participant_left',
-                name: ws.name
-            }));
+        if (ws.isStale) {
+            // Already replaced by a newer connection during a refresh.
+            return;
         }
+
+        const wasHost = ws.role === 'host';
+        this.quizService.removeClient(ws);
+        Logger.info(`${ws.name || 'unknown'} disconnected`);
+
+        if (wasHost || !ws.name) {
+            this.quizService.broadcastStatus();
+            return;
+        }
+
+        // Give a refreshing browser a moment to come back, otherwise every F5 looks
+        // like a player dropping out.
+        setTimeout(() => {
+            const reconnected = this.quizService.clients.some(
+                client => client.name === ws.name && client.role === ws.role && client.readyState === 1
+            );
+            if (reconnected) {
+                Logger.info(`${ws.name} reconnected - not reporting as left`);
+                return;
+            }
+            this.quizService.broadcastStatus();
+        }, this.leaveGracePeriodMs);
+
+        // Mark them offline straight away; the snapshot carries the online flag.
+        this.quizService.broadcastStatus();
     }
 }
 
