@@ -1,0 +1,99 @@
+[
+  {
+    "type": "title",
+    "content": "GENERAL QUIZ - Round 1"
+  },
+
+  {
+    "type": "question",
+    "question": "Sample multiple choice question?",
+    "question_type": "multiple_choice",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correct_answer": "Option B",
+    "time_limit": 15,
+    "explanation": "Optional explanation shown when answer is revealed."
+  },
+
+  {
+    "type": "question",
+    "question": "Sample text question?",
+    "question_type": "text",
+    "correct_answer": "Sample text answer",
+    "time_limit": 20,
+    "explanation": "Optional explanation for open text question."
+  },
+
+  {
+    "type": "question",
+    "question": "What is shown in the image?",
+    "question_type": "image",
+    "options": ["Cat", "Dog", "Bird", "Fish"],
+    "correct_answer": "Cat",
+    "time_limit": 20,
+    "image": "media/images/sample-animal.jpg",
+    "explanation": "Optional explanation for image multiple choice."
+  },
+
+  {
+    "type": "question",
+    "question": "Identify this sound",
+    "question_type": "audio",
+    "options": ["Piano", "Guitar", "Violin", "Drums"],
+    "correct_answer": "Guitar",
+    "time_limit": 25,
+    "audio": "media/audio/sample-song.mp3",
+    "audio_duration": 30,
+    "explanation": "Optional explanation for audio multiple choice."
+  },
+
+  {
+    "type": "question",
+    "question": "Name the place in the image",
+    "question_type": "image_text",
+    "correct_answer": "Paris",
+    "time_limit": 25,
+    "image": "media/images/sample-scene.jpg",
+    "explanation": "Optional explanation for image + text answer."
+  },
+    {
+    "type": "question",
+    "question": "Kto je tento Pokémon podľa obrysu?",
+    "question_type": "silhouette_image",
+    "options": ["Bulbasaur", "Ivysaur", "Oddish", "Bellsprout"],
+    "correct_answer": "Bulbasaur",
+    "image": "img/pokemon/round1/1.png",
+    "reveal_image": "https://assets.pokemon.com/assets/cms2/img/pokedex/full/001.png",
+    "time_limit": 25
+  },
+
+  {
+    "type": "check_answers",
+    "content": "Check answers for this round",
+    "scope": "round"
+  },
+
+  {
+    "type": "title",
+    "content": "GENERAL QUIZ - Round 2"
+  },
+
+  {
+    "type": "question",
+    "question": "Another round question",
+    "question_type": "multiple_choice",
+    "options": ["1", "2", "3", "4"],
+    "correct_answer": "3",
+    "time_limit": 15
+  },
+
+  {
+    "type": "check_answers",
+    "content": "Final answer review",
+    "scope": "final"
+  },
+
+  {
+    "type": "results",
+    "content": "Final results"
+  }
+]

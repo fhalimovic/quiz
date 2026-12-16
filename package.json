@@ -1,17 +1,19 @@
 {
   "name": "quiz",
-  "version": "1.0.0",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Kahoot-style kvízová aplikácia - host, hráči, editor kvízov",
+  "private": true,
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "set NODE_ENV=development&& node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "dependencies": {
     "express": "^4.21.2",
+    "qrcode-svg": "^1.1.0",
     "ws": "^8.18.1"
   }
 }

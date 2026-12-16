@@ -1,29 +1,17 @@
-# Node modules
 node_modules/
 
-# Environment variables
+# Nastavenia s heslami.
 .env
-.env.local
+.env.*
+!.env.example
 
-# Logs
-logs
-*.log
-npm-debug.log*
+# Dáta: databáza, nahraté súbory, exporty. Všetko žije v data/.
+data/
+*.db
+*.db-shm
+*.db-wal
+quiz_results_*.json
 
-# IDE
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Build files
-dist/
-build/
-
-# Temporary files
-*.tmp
-temp/
+*.log

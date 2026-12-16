@@ -1,0 +1,3691 @@
+{
+  "Smurfs": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "Uruk",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Franklin D. Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Khafre",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1815",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "Lindisfarne",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Šerm",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Brazília",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Atény",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "16 × 8 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "Tokyo",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Los Angeles Lakers",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "82",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "7",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "6",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Bacardi",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "The New York Times",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Clash of Clans",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "Bolívia",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Nordkapp",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Francúzsko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Sudán",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "Kanada",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Nový Zéland",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Kazachstan",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andrianjaka",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "48,8566° N, 2,3522° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "James Newton Howard",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1981",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Bambi",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Masrani Global",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Toy Story",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Deti lesa",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "115",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "2",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "5148",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "No answer provided.",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "5050",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "ln",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "1",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,718",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "No answer provided.",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Beyoncé",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Machine Gun Kelly",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Thriller",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "Live Aid",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1992",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Phil Collins",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "No answer provided.",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "28",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "5",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "5",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Jozef Tiso",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "7",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Spišský hrad",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 211 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "Lomnický štít",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Demänovská jaskyňa slobody",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "453",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "51 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Super Mario",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Frostmourne",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Lost Heaven",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "Balas",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "9",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Defort",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Pizza Hut",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Mafia",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "7235508",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "No answer provided.",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "Fnatic",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po dedovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "motherlode",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Nič sa nestane",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "17",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "Ace of Spades",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Quake",
+      "correct_answer": "Quake"
+    }
+  ],
+  "Vševediaci": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "Uruk",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Franklin D. Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Djoser",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1848",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "Lindisfarne",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Golf",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Uruguaj",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Olympia",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "18 × 10 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "Malboure",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Los Angeles Lakers",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "82",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "7",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "6",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Lincoln",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Pagani",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Clash of Clans",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "Bolívia",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Knivskjellodden",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Bangladesh",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "Čile",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Nový Zéland",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Mongolsko",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andrianjaka",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "48,8566° N, 2,3522° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "James Newton Howard",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1974",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Snehulienka a sedem trpaslíkov",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Lockwood Foundation",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Toy Story",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Deti lesa",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Eleven",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "328",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "22",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "1758",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "No answer provided.",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "No answer provided.",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "ln",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "Pi/2",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,718",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "1990",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Taylor Swift",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Machine Gun Kelly",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Thriller",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "Live Aid",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1996",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Elton John",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "E.R.A.",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "42",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "6",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Jozef Tiso",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "8",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Devín",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 711 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "Gerlachovský štít",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Demänovská jaskyňa slobody",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "6",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Nie",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "41 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Tomb Raider",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Thunderfury",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Lost Heaven",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "Grove Street Families",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "8",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Defort",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Taco Bell",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Mafia",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "52048",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "Stelat",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "Fnatic",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po strýkovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "klapaucius",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Nič sa nestane",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "7",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "Thorn",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Doom",
+      "correct_answer": "Quake"
+    }
+  ],
+  "Kolektivna nevedomost": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "Babylon",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Franklin D. Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Khufu",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1815",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "Lindisfarne",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Tenis",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Taliansko",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Rím",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "18 × 10 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "nove mesto",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Los Angeles Lakers",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "73",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "7",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "11",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Bacardi",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Clash of Clans",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "guatemala",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Knivskjellodden",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Niger",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "peru",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Nový Zéland",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Uzbekistan",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andriamasinavalona",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "49,2300° N, 18,7630° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "Howard Shore",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1986",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Snehulienka a sedem trpaslíkov",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Masrani Global",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Toy Story",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Deti lesa",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "435",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "5",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "15926",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "540",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "No answer provided.",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "ln",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "0",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,718",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "No answer provided.",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Jay-Z",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Machine Gun Kelly",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Thriller",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "Live Aid",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1994",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Randy Newman",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "ulica",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "28",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "21",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "gustav husak",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "8",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Devín",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 711 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "lomincke pleso",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Demänovská jaskyňa slobody",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "13",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "36 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Mortal Kombat",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Willy Wombat",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Frostmourne",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Lost Heaven",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "No answer provided.",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "9",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Douglas",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Pizza Hut",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Bulánci",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "7451005",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "strike",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "Taipei Assassins",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po strýkovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "motherlode",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Zablúdi a útek sa predĺži",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "16",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "Hawkmoon",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Quake",
+      "correct_answer": "Quake"
+    }
+  ],
+  "Kuratenka": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "Persepolis",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Franklin D. Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Djoser",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1782",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "York",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Tenis",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Argentína",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Atény",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "18 × 10 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "Bratislava ",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Los Angeles Lakers",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "79",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "8",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "7",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Lincoln",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Bacardi",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "The New York Times",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Royal kingdom ",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "Bolívia",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Knivskjellodden",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Uganda",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "Amerika ",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Japonsko",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Kirgizsko",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andriamasinavalona",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "49,2300° N, 18,7630° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "Hans Zimmer",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1987",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Snehulienka a sedem trpaslíkov",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Lockwood Foundation",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Shrek",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Vládcovia Valyrie",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "328",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "No answer provided.",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "159",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "360°",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "No answer provided.",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "ln",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "1",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "3,8",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "1990",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Taylor Swift",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "No answer provided.",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Thriller",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1992",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Hans Zimmer",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "No answer provided.",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "53",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "5",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Jozef Tiso",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "6",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Oravský hrad",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 711 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "Lomnický štít ",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Domica",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "28",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "41 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Tomb Raider",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Thunderfury",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "New Bordeaux",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "No answer provided.",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "14",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Douglas",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Pizza Hut",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Mafia",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "No answer provided.",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "0958105445",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "Book",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "T1",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po strýkovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "kaching",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Nič sa nestane",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "6",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "Hawkmoon",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Wolfenstein 3D",
+      "correct_answer": "Quake"
+    }
+  ],
+  "Kirkovci": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "Babylon",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Harry S. Truman",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Khafre",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1746",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "Lindisfarne",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Šerm",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Brazília",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Atény",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "18 × 9 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "Budapešť ",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Los Angeles Lakers",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "82",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "6",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "6",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Templársky štít ",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Zara",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Covid",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "The New York Times",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Clash of Clans",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "Bolívia",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Nordkapp",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Arabia ",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "Austrália",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Nový Zéland",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Mongolsko",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andriamasinavalona",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "40,7128° N, 74,0060° W",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "Patrick Doyle",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1986",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Fantasia",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Biosyn",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Shrek",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Deti lesa",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "328",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "No answer provided.",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "3,14586",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "500",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "400",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "ln",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "1",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,3",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "1990",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Beyoncé",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Fortnite ",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Bad",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "Frickovica",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1996",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Elton John",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "Kontrafakt",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "28",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "5",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "5",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Jozef Tiso",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "6",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Devín",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 711 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "Krivan",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Domica",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "63",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "36 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Super Mario",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Ashbringer",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Lost Heaven",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "Green gang",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "9",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Defort",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Taco Bell",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Bulánci",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "647291",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "Game",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "T1",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po dedovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "kaching",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Zablúdi a útek sa predĺži",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "Hawkmoon",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Quake",
+      "correct_answer": "Quake"
+    }
+  ],
+  "CDP": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "No answer provided.",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Theodore Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operácia Overlord",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Khufu",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1886",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "Dover",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Tenis",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Brazília",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Atény",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "16 × 8 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "bahrain",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Golden State Warriors",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "82",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "7",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "5",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Lincoln",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Bacardi",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "burton",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "The New York Times",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "clash royale",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "surinam",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Nordkapp",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "saudská arabia",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "rusko",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Japonsko",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "No answer provided.",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Ranavalona I.",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "49,2300° N, 18,7630° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "Hans Zimmer",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1987",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Fantasia",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "Lockwood Foundation",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Shrek",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "Deti lesa",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "328",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "1",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "3,14587",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "720",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "9578",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "No answer provided.",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "1",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,1",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "No answer provided.",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "No answer provided.",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Jay-Z",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Machine Gun Kelly",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Dangerous",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1996",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Elton John",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "E.R.A.",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "28",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "6",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "9",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Šuster",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "9",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Spišský hrad",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 211 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "lomnicky štít ",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Demänovská jaskyňa slobody",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "211",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "36 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Tomb Raider",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Frostmourne",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Lost Heaven",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "Grove Street Families",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "9",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Defort",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Pizza Hut",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Bulánci",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "7748022",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "shiw",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "Fnatic",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po strýkovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "kaching",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Narazí do steny",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "8",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "The Last Word",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Wolfenstein 3D",
+      "correct_answer": "Quake"
+    }
+  ],
+  "Šo Abo Šo": [
+    null,
+    {
+      "question": "Ishtar Gate bola vstupom do ktorého starovekého mesta?",
+      "answer": "No answer provided.",
+      "correct_answer": "Babylon"
+    },
+    {
+      "question": "Kto bol prezidentom USA na začiatku druhej svetovej vojny (september 1939)?",
+      "answer": "Franklin D. Roosevelt",
+      "correct_answer": "Franklin D. Roosevelt"
+    },
+    {
+      "question": "Ktorá krajina ako prvá používala papierové peniaze?",
+      "answer": "Čína",
+      "correct_answer": "Čína"
+    },
+    {
+      "question": "Kedy bola podpísaná Deklarácia nezávislosti USA?",
+      "answer": "4. júla 1776",
+      "correct_answer": "2. augusta 1776"
+    },
+    {
+      "question": "Aký bol krycí názov nemeckej invázie do Sovietskeho zväzu v druhej svetovej vojne?",
+      "answer": "Operation Barbarossa",
+      "correct_answer": "Operation Barbarossa"
+    },
+    {
+      "question": "Veľká pyramída v Gíze bola postavená ako hrobka ktorého faraóna?",
+      "answer": "Khufu",
+      "correct_answer": "Khufu"
+    },
+    {
+      "question": "Ktorý slovenský vynálezca zostrojil prvý vrtuľník?",
+      "answer": "No answer provided.",
+      "correct_answer": "Ján Bahýľ"
+    },
+    {
+      "question": "V ktorom roku bol Napoleon porazený pri Waterloo?",
+      "answer": "1781",
+      "correct_answer": "1815"
+    },
+    {
+      "question": "Ktoré miesto vo Veľkej Británii napadli Vikingovia ako prvé?",
+      "answer": "York",
+      "correct_answer": "Lindisfarne"
+    },
+    {
+      "question": "Ako sa volal byzantský cisár, ktorý vyslal na naše územie Konštantína a Metoda?",
+      "answer": "No answer provided.",
+      "correct_answer": "Michal III."
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "V ktorom športe sa používa výraz „love\" ako skóre?",
+      "answer": "Šerm",
+      "correct_answer": "Tenis"
+    },
+    {
+      "question": "Ktorá krajina vyhrala prvé majstrovstvá sveta vo futbale v roku 1930?",
+      "answer": "Uruguaj",
+      "correct_answer": "Uruguaj"
+    },
+    {
+      "question": "V ktorom meste sa v roku 1896 konali prvé letné olympijské hry?",
+      "answer": "Rím",
+      "correct_answer": "Atény"
+    },
+    {
+      "question": "Ktorý hráč drží rekord v počte strelených gólov za kariéru v základnej časti NHL?",
+      "answer": "No answer provided.",
+      "correct_answer": "Alexander Ovečkin"
+    },
+    {
+      "question": "Aké rozmery má volejbalové ihrisko?",
+      "answer": "16 × 8 m",
+      "correct_answer": "18 × 9 m"
+    },
+    {
+      "question": "V akom meste sa v sezóne 2026 prvýkrát jazdila nová trať F1?",
+      "answer": "Bejing",
+      "correct_answer": "Madrid"
+    },
+    {
+      "question": "Ktorý tím vyhral najviac titulov v NBA?",
+      "answer": "Chicago Bulls",
+      "correct_answer": "Boston Celtics"
+    },
+    {
+      "question": "Koľko víťazstiev na PGA Tour získal Tiger Woods za kariéru?",
+      "answer": "82",
+      "correct_answer": "82"
+    },
+    {
+      "question": "Koľko zlatých medailí získal Michael Phelps na olympijských hrách v roku 2008?",
+      "answer": "7",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Koľkokrát získal Peter Sagan zelený dres na Tour de France?",
+      "answer": "5",
+      "correct_answer": "7"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "CBS"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Chrysler ",
+      "correct_answer": "Lincoln"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Nissan",
+      "correct_answer": "Nissan"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Bacardi"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Visa",
+      "correct_answer": "Visa"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Toblerone",
+      "correct_answer": "Toblerone"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Skype",
+      "correct_answer": "Skype"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Burger King",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "No answer provided.",
+      "correct_answer": "The New York Times"
+    },
+    {
+      "question": "Aká značka je na obrázku?",
+      "answer": "Clash of Clans",
+      "correct_answer": "Clash of Clans"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý štát okrem Paraguaja nemá v Južnej Amerike prístup k moru?",
+      "answer": "Peru",
+      "correct_answer": "Bolívia"
+    },
+    {
+      "question": "Aký je najsevernejší bod kontinentálnej pevniny Európy (ležiaci na pevnine, nie na ostrove)?",
+      "answer": "Knivskjellodden",
+      "correct_answer": "Kinnarodden"
+    },
+    {
+      "question": "Ktorý európsky štát má takmer navlas rovnakú vlajku ako Čad?",
+      "answer": "Rumunsko",
+      "correct_answer": "Rumunsko"
+    },
+    {
+      "question": "Ktorý štát na svete má najvyšší počet časových pásiem?",
+      "answer": "Rusko",
+      "correct_answer": "Francúzsko"
+    },
+    {
+      "question": "Akej krajine patrila táto vlajka do roku 2011?",
+      "answer": "Karibske ostrovy",
+      "correct_answer": "Líbya"
+    },
+    {
+      "question": "Ktorá krajina má najdlhšie pobrežie na svete?",
+      "answer": "Rusko ",
+      "correct_answer": "Kanada"
+    },
+    {
+      "question": "Spoznaj krajinu podľa obrysu.",
+      "answer": "Nový Zéland",
+      "correct_answer": "Nový Zéland"
+    },
+    {
+      "question": "Ktorý štát má hlavné mesto Ulanbátar?",
+      "answer": "Mongolsko",
+      "correct_answer": "Mongolsko"
+    },
+    {
+      "question": "Ako sa volal prvý kráľ Madagaskaru?",
+      "answer": "Andrianjaka",
+      "correct_answer": "Radama I."
+    },
+    {
+      "question": "Aké sú geografické súradnice baru FM13 v Žiline (Vlčince 3885, 010 08)?",
+      "answer": "49,2300° N, 18,7630° E",
+      "correct_answer": "49,2300° N, 18,7630° E"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Kto zložil hudbu k filmovej trilógii Pán prsteňov?",
+      "answer": "Patrick Doyle",
+      "correct_answer": "Howard Shore"
+    },
+    {
+      "question": "V ktorom roku vyšiel prvý film Star Wars?",
+      "answer": "1988",
+      "correct_answer": "1977"
+    },
+    {
+      "question": "Aký bol prvý celovečerný animovaný film štúdia Disney?",
+      "answer": "Bambi",
+      "correct_answer": "Snehulienka a sedem trpaslíkov"
+    },
+    {
+      "question": "Ako sa volá fiktívna spoločnosť, ktorá vytvorila park v Jurskom parku?",
+      "answer": "InGen",
+      "correct_answer": "InGen"
+    },
+    {
+      "question": "Ako sa volal prvý animovaný film, ktorý získal Oscara za najlepší animovaný film?",
+      "answer": "Toy Story",
+      "correct_answer": "Shrek"
+    },
+    {
+      "question": "Aké miesto je na obrázku?",
+      "answer": "Azkaban",
+      "correct_answer": "Azkaban"
+    },
+    {
+      "question": "Ako sa volala sieť reštaurácií v seriáli Breaking Bad?",
+      "answer": "Los Pollos Hermanos",
+      "correct_answer": "Los Pollos Hermanos"
+    },
+    {
+      "question": "Kto bol zodpovedný za stvorenie Night Kinga?",
+      "answer": "No answer provided.",
+      "correct_answer": "Deti lesa"
+    },
+    {
+      "question": "Kto sa ako prvý dostal do Upside Down v Stranger Things?",
+      "answer": "Will Byers",
+      "correct_answer": "Will Byers"
+    },
+    {
+      "question": "Koľko epizód má seriál Priatelia?",
+      "answer": "328",
+      "correct_answer": "236"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Aké číslo je zároveň dvojnásobkom súčtu cifier, z ktorých sa skladá?",
+      "answer": "48",
+      "correct_answer": "18"
+    },
+    {
+      "question": "Napíš nasledujúcich 5 cifier čísla π po 3,14…",
+      "answer": "676767",
+      "correct_answer": "15926"
+    },
+    {
+      "question": "Aký je súčet vonkajších uhlov v trojuholníku?",
+      "answer": "900",
+      "correct_answer": "360°"
+    },
+    {
+      "question": "Aký je súčet čísel od 1 do 100?",
+      "answer": "1640",
+      "correct_answer": "5050"
+    },
+    {
+      "question": "Ako sa zapisuje prirodzený logaritmus?",
+      "answer": "log",
+      "correct_answer": "ln"
+    },
+    {
+      "question": "Koľko je sin 90°?",
+      "answer": "1",
+      "correct_answer": "1"
+    },
+    {
+      "question": "Koľko hrán má kocka?",
+      "answer": "12",
+      "correct_answer": "12"
+    },
+    {
+      "question": "Aká je hodnota Eulerovho čísla?",
+      "answer": "2,81",
+      "correct_answer": "2,718"
+    },
+    {
+      "question": "Aká je hodnota rímskeho čísla MCMXC?",
+      "answer": "1990",
+      "correct_answer": "1990"
+    },
+    {
+      "question": "Ktoré sú 3 najmenšie celé čísla, ktoré dokážu tvoriť pravouhlý trojuholník?",
+      "answer": "3, 4, 5",
+      "correct_answer": "3, 4, 5"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorý interpret vyhral najviac ocenení Grammy?",
+      "answer": "Taylor Swift",
+      "correct_answer": "Beyoncé"
+    },
+    {
+      "question": "S kým viedol Eminem v roku 2018 beef, ktorý vyvrcholil piesňou „Killshot\"?",
+      "answer": "Machine Gun Kelly",
+      "correct_answer": "Machine Gun Kelly"
+    },
+    {
+      "question": "Ktorý album Michaela Jacksona sa predal najviac?",
+      "answer": "Thriller",
+      "correct_answer": "Thriller"
+    },
+    {
+      "question": "Na ktorom benefičnom koncerte v roku 1985 vystúpili Queen so setom, ktorý mnohí považujú za najlepšie vystúpenie v histórii rocku?",
+      "answer": "No answer provided.",
+      "correct_answer": "Live Aid"
+    },
+    {
+      "question": "V ktorom roku vznikla kapela Horkýže Slíže?",
+      "answer": "1994",
+      "correct_answer": "1992"
+    },
+    {
+      "question": "Kto je autorom piesne „You've Got a Friend in Me\" z filmu Toy Story?",
+      "answer": "Elton John",
+      "correct_answer": "Randy Newman"
+    },
+    {
+      "question": "Ako sa volal prvý album skupiny Kontrafakt (KF)?",
+      "answer": "E.R.A.",
+      "correct_answer": "E.R.A."
+    },
+    {
+      "question": "V ktorom roku zomrel Ozzy Osbourne?",
+      "answer": "2025",
+      "correct_answer": "2025"
+    },
+    {
+      "question": "Koľko Zlatých slávikov vyhral Karel Gott?",
+      "answer": "28",
+      "correct_answer": "42"
+    },
+    {
+      "question": "Koľko členov má nemecká skupina Rammstein?",
+      "answer": "5",
+      "correct_answer": "6"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Koľko miest na Slovensku začína na písmeno G?",
+      "answer": "5",
+      "correct_answer": "5"
+    },
+    {
+      "question": "Kto bol prvý prezident Slovenského štátu?",
+      "answer": "Jozef Tiso",
+      "correct_answer": "Jozef Tiso"
+    },
+    {
+      "question": "Koľko národných parkov je na Slovensku?",
+      "answer": "6",
+      "correct_answer": "9"
+    },
+    {
+      "question": "Ktorý hrad/zámok na Slovensku má podľa písomných záznamov najstaršiu zmienku?",
+      "answer": "Oravský hrad",
+      "correct_answer": "Spišský hrad"
+    },
+    {
+      "question": "Aká je výška Gerlachovského štítu v stopách?",
+      "answer": "8 711 ft",
+      "correct_answer": "8 711 ft"
+    },
+    {
+      "question": "Aký bol najvyšší vrch Slovenska predtým, než objavili Gerlachovský štít?",
+      "answer": "Lomnicky štít ",
+      "correct_answer": "Gerlachovský štít"
+    },
+    {
+      "question": "Ktorá je najdlhšia jaskyňa na Slovensku?",
+      "answer": "Belianska jaskyňa",
+      "correct_answer": "Demänovská jaskyňa slobody"
+    },
+    {
+      "question": "Koľko lokalít UNESCO má Slovensko?",
+      "answer": "52",
+      "correct_answer": "8"
+    },
+    {
+      "question": "Je Bratislava jediné hlavné mesto na svete, ktoré hraničí s 2 štátmi?",
+      "answer": "Áno",
+      "correct_answer": "Áno"
+    },
+    {
+      "question": "Koľko percent Slovenska zaberajú lesy?",
+      "answer": "36 %",
+      "correct_answer": "41 %"
+    },
+    null,
+    null,
+    null,
+    {
+      "question": "Ktorá hra dostala ako prvá filmovú adaptáciu?",
+      "answer": "Tomb Raider",
+      "correct_answer": "Super Mario"
+    },
+    {
+      "question": "Ako sa pôvodne mala volať postava Crash Bandicoot?",
+      "answer": "Dingo Dynamo",
+      "correct_answer": "Willy Wombat"
+    },
+    {
+      "question": "Ako sa volal meč Kráľa lichov?",
+      "answer": "Ashbringer",
+      "correct_answer": "Frostmourne"
+    },
+    {
+      "question": "V akom meste sa odohráva dej hry Mafia 1?",
+      "answer": "Empire Bay",
+      "correct_answer": "Lost Heaven"
+    },
+    {
+      "question": "Ako sa volal gang v GTA SA, ktorý sa obliekal do zelenej farby?",
+      "answer": "msk zilina",
+      "correct_answer": "Grove Street Families"
+    },
+    {
+      "question": "Koľko národov má svoje tanky v hre WoT?",
+      "answer": "14",
+      "correct_answer": "11"
+    },
+    {
+      "question": "Aké bolo priezvisko radistu v hre Vietcong?",
+      "answer": "Rosefield",
+      "correct_answer": "Defort"
+    },
+    {
+      "question": "Reštaurácie ktorého reťazca nájdeme v hre NFS Most Wanted?",
+      "answer": "Taco Bell",
+      "correct_answer": "Burger King"
+    },
+    {
+      "question": "Z akej hry pochádza hláška „Kto sa vlečie, neutečie\"?",
+      "answer": "Bulánci",
+      "correct_answer": "Bulánci"
+    },
+    {
+      "question": "Aké je meno hlavnej postavy v RDR2?",
+      "answer": "Arthur Morgan",
+      "correct_answer": "Arthur Morgan"
+    },
+    {
+      "question": "Aký je kód bomby v hre CS?",
+      "answer": "64278",
+      "correct_answer": "7355608"
+    },
+    {
+      "question": "Aký pojem spája sériu AC a CS?",
+      "answer": "Hra",
+      "correct_answer": "Mirage"
+    },
+    {
+      "question": "Ktorý tím vyhral prvé LoL World Championship (2011)?",
+      "answer": "Fnatic",
+      "correct_answer": "Fnatic"
+    },
+    {
+      "question": "Po kom hlavná postava Stardew Valley zdedí farmu?",
+      "answer": "Po dedovi",
+      "correct_answer": "Po dedovi"
+    },
+    {
+      "question": "Aký cheat kód v The Sims pridá 50 000 simoleonov?",
+      "answer": "rosebud",
+      "correct_answer": "motherlode"
+    },
+    {
+      "question": "Čo sa stane, keď si pri prvej lúpeži v GTA V vyberiete najlacnejšieho šoféra?",
+      "answer": "Zablúdi a útek sa predĺži",
+      "correct_answer": "Narazí do steny"
+    },
+    {
+      "question": "Koľko diamantov je potrebných na full diamond armor (Minecraft)?",
+      "answer": "No answer provided.",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Koľko hlavných dielov série Call of Duty vyšlo?",
+      "answer": "4",
+      "correct_answer": "24"
+    },
+    {
+      "question": "Ako sa volala zbraň Cayde-6 (Destiny)?",
+      "answer": "The Last Word",
+      "correct_answer": "Ace of Spades"
+    },
+    {
+      "question": "Ktorá hra z roku 1996 ako prvá používala plne 3D engine v reálnom čase?",
+      "answer": "Doom",
+      "correct_answer": "Quake"
+    }
+  ]
+}

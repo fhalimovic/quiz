@@ -1,0 +1,764 @@
+[
+  {
+    "type": "title",
+    "content": "1. KOLO - TAJIMNÁ KOMNATA"
+  },
+  {
+    "type": "question",
+    "question": "Do akej lekárne sa premiestnil Dano z Pedrovho domu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Lekáreň na urologické ťažkosti",
+      "Lekáreň na tráviace problémy",
+      "Lekáreň na srdcovo cievne choroby"
+    ],
+    "correct_answer": "Lekáreň na srdcovo cievne choroby",
+    "time_limit": 20,
+    "question_number": 1
+  },
+  {
+    "type": "question",
+    "question": "Koľko chromozómov má Paťo Sinek?",
+    "question_type": "text",
+    "correct_answer": "61",
+    "time_limit": 15,
+    "question_number": 2
+  },
+  {
+    "type": "question",
+    "question": "Aké lieky užíval Dano na črevné problémy?",
+    "question_type": "multiple_choice",
+    "options": [
+      "StopGas 3000",
+      "Stopwind 3000",
+      "Stopwind 2000",
+      "WindAway Plus"
+    ],
+    "correct_answer": "Stopwind 2000",
+    "time_limit": 20,
+    "question_number": 3
+  },
+  {
+    "type": "question",
+    "question": "S akým postihnutím vyhral profesor Poslučný Stanley Cup?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Ochrnutý",
+      "So zlomenými nohami",
+      "Bez obličiek",
+      "Na trojkolke"
+    ],
+    "correct_answer": "Ochrnutý",
+    "time_limit": 20,
+    "question_number": 4
+  },
+  {
+    "type": "question",
+    "question": "Kto bol novým terčom posmechu na slovných prestrelkách?",
+    "question_type": "text",
+    "correct_answer": "Stano",
+    "time_limit": 20,
+    "question_number": 5
+  },
+  {
+    "type": "question",
+    "question": "Ktorá z týchto nadávok nebola pridaná Ľudom Kolmanom na slovné prestrelky?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Kripeľ",
+      "Prasa",
+      "Lajoš",
+      "Škulo"
+    ],
+    "correct_answer": "Prasa",
+    "time_limit": 20,
+    "question_number": 6
+  },
+  {
+    "type": "question",
+    "question": "Aké knihy daroval profesor Pipík Danovi Drevovi?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Astrológia pre začiatočníkov",
+      "Zverolekárstvo v praxi",
+      "Posuvné meradlá",
+      "Hybnosť telies"
+    ],
+    "correct_answer": "Hybnosť telies",
+    "time_limit": 20,
+    "question_number": 7
+  },
+  {
+    "type": "question",
+    "question": "Koľko rumu vypili Dano s Pedrom predtým, ako narazili do steny na nástupišti?",
+    "question_type": "text",
+    "correct_answer": "3 dcl",
+    "time_limit": 25,
+    "question_number": 8,
+    "accepted_answers": [
+      "Jeden pohárik trojdecový"
+    ]
+  },
+  {
+    "type": "question",
+    "question": "Akú pesničku si spieval Peder v aute?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Hej Slováci",
+      "Pod horou",
+      "Kopala studienku",
+      "Na kráľovej holi"
+    ],
+    "correct_answer": "Pod horou",
+    "time_limit": 20,
+    "question_number": 9
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volala vŕba, do ktorej Dano s Pedrom nabúrali autom?",
+    "question_type": "text",
+    "correct_answer": "Stará vŕba Kovačevičova",
+    "time_limit": 25,
+    "question_number": 10
+  },
+  {
+    "type": "question",
+    "question": "Prečo na nich vŕba zaútočila?",
+    "question_type": "text",
+    "correct_answer": "Neučili sa geografiu",
+    "time_limit": 25,
+    "question_number": 11
+  },
+  {
+    "type": "question",
+    "question": "Kto má IQ pod 50?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Peder",
+      "Dano",
+      "Bubák",
+      "Ctibor"
+    ],
+    "correct_answer": "Bubák",
+    "time_limit": 20,
+    "question_number": 12
+  },
+  {
+    "type": "question",
+    "question": "Raz sa Einsteina pýtali: \"Pán Einstein, koľko je 2 a 2?\" A on odpovedal:",
+    "question_type": "text",
+    "correct_answer": "V mojom prípade 5",
+    "time_limit": 25,
+    "question_number": 13
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volala mačka Ambróziho, ktorú Dano našiel mŕtvu?",
+    "question_type": "text",
+    "correct_answer": "Elenka",
+    "time_limit": 25,
+    "question_number": 14
+  },
+  {
+    "type": "question",
+    "question": "Akú počítačovú hru hráva Ľudo Kolman?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Smite",
+      "Divoké kmene",
+      "Travian",
+      "Grepolis"
+    ],
+    "correct_answer": "Travian",
+    "time_limit": 20,
+    "question_number": 15
+  },
+  {
+    "type": "question",
+    "question": "Kto prišiel Dana Dreva zavolať, aby prišiel na Rokfort?",
+    "question_type": "text",
+    "correct_answer": "Škret Janko",
+    "time_limit": 25,
+    "question_number": 16,
+    "accepted_answers": [
+      "Janko Šprt"
+    ]
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá choroba, ktorá spôsobovala, že sa Kim menila na robota?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Cyberitis",
+      "Androiditída",
+      "Robonóza",
+      "Ilorexia"
+    ],
+    "correct_answer": "Ilorexia",
+    "time_limit": 20,
+    "question_number": 17
+  },
+  {
+    "type": "question",
+    "question": "Ktorá profesorka milovala Pedra?",
+    "question_type": "text",
+    "correct_answer": "Mogeranča",
+    "time_limit": 25,
+    "question_number": 18
+  },
+  {
+    "type": "question",
+    "question": "Aký drink dostal Dano na vyliečenie ruky?",
+    "question_type": "text",
+    "correct_answer": "Spremie",
+    "time_limit": 25,
+    "question_number": 19
+  },
+  {
+    "type": "question",
+    "question": "Koho stretol Dano Drevo v tajomnej komnate?",
+    "question_type": "text",
+    "correct_answer": "Diskomiňo",
+    "time_limit": 25,
+    "question_number": 20
+  },
+  {
+    "type": "question",
+    "question": "Čím bol Ctibor natretý ako potrava pre Paťa Sineka?",
+    "question_type": "text",
+    "correct_answer": "Syrovou omáčkou",
+    "time_limit": 25,
+    "question_number": 21
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie - 1. kolo",
+    "scope": "round"
+  },
+  {
+    "type": "results",
+    "content": "Priebežné výsledky po 1. kole"
+  },
+  {
+    "type": "title",
+    "content": "2. KOLO - TURNAJ MEKYHO ŽBIRKU"
+  },
+  {
+    "type": "question",
+    "question": "Kde vykonávala Kim brigádnické práce?",
+    "question_type": "multiple_choice",
+    "options": [
+      "v Kremnici",
+      "v Hrochoti",
+      "v Hrabovišti",
+      "v Komárne"
+    ],
+    "correct_answer": "v Hrochoti",
+    "time_limit": 20,
+    "question_number": 22
+  },
+  {
+    "type": "question",
+    "question": "Ako dlho trvala operácia Kim?",
+    "question_type": "multiple_choice",
+    "options": [
+      "320h",
+      "260h",
+      "150h",
+      "80h"
+    ],
+    "correct_answer": "260h",
+    "time_limit": 20,
+    "question_number": 23
+  },
+  {
+    "type": "question",
+    "question": "V akom meste mal Meky Žbirka nehodu?",
+    "question_type": "text",
+    "correct_answer": "Patince",
+    "time_limit": 25,
+    "question_number": 24
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volal pomocník Mekyho Žbirku, ktorý navrhol turnaj na Rokforte?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Ľudo Kolman",
+      "Ištváň Farkaš",
+      "Maroš",
+      "Jerguš Gombit"
+    ],
+    "correct_answer": "Jerguš Gombit",
+    "time_limit": 20,
+    "question_number": 25
+  },
+  {
+    "type": "question",
+    "question": "Čím chcela Kim zabiť Pedra potom, ako ju nazval obludou?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Topánkou",
+      "Popolníkom",
+      "Obuškom",
+      "Metlou"
+    ],
+    "correct_answer": "Popolníkom",
+    "time_limit": 20,
+    "question_number": 26
+  },
+  {
+    "type": "question",
+    "question": "V akom stane býval Dano s ostatnými na majstrovstvách sveta vo vajcohodoch?",
+    "question_type": "text",
+    "correct_answer": "Stan lásky",
+    "time_limit": 25,
+    "question_number": 27
+  },
+  {
+    "type": "question",
+    "question": "Kto mal tanečné vystúpenie na majstrovstvách sveta vo vajcohodoch?",
+    "question_type": "text",
+    "correct_answer": "Otroci z Pobrežia Slonoviny",
+    "time_limit": 25,
+    "question_number": 28
+  },
+  {
+    "type": "question",
+    "question": "Aké tímy proti sebe nastúpili?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Maďarsko a Írsko",
+      "Maďarsko a Poľsko",
+      "Francúzsko a Írsko",
+      "Poľsko a Francúzsko"
+    ],
+    "correct_answer": "Maďarsko a Írsko",
+    "time_limit": 20,
+    "question_number": 29
+  },
+  {
+    "type": "question",
+    "question": "Po akom meste behal Braňo Mojsej nahý, keď utiekol z protialkoholického liečenia?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Patince",
+      "Trenčín",
+      "Topoľčany",
+      "Košice"
+    ],
+    "correct_answer": "Košice",
+    "time_limit": 20,
+    "question_number": 30
+  },
+  {
+    "type": "question",
+    "question": "Kto viedol tím Maďarov na majstrovstvách sveta vo vajcohodoch?",
+    "question_type": "text",
+    "correct_answer": "Chvostnatý Gábor",
+    "time_limit": 25,
+    "question_number": 31
+  },
+  {
+    "type": "question",
+    "question": "Koľko kolečiek okolo školy zabehol Ambrózi?",
+    "question_type": "text",
+    "correct_answer": "2",
+    "time_limit": 25,
+    "question_number": 32
+  },
+  {
+    "type": "question",
+    "question": "Čo presvedčilo Starého Jana, aby bol turnaj Mekyho Žbirku na Rokforte?",
+    "question_type": "text",
+    "correct_answer": "Fotka nahého Petra Naďa bez parochne",
+    "time_limit": 25,
+    "question_number": 33
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volala pasáčka hygienických kuriev z Francúzska?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Lady Francine de Septik",
+      "Madam Brigite de Fekali",
+      "Contessa Babette du Kanal",
+      "Madam Georgette de Latrini"
+    ],
+    "correct_answer": "Madam Brigite de Fekali",
+    "time_limit": 20,
+    "question_number": 34
+  },
+  {
+    "type": "question",
+    "question": "Na akú školu chodil Gábor?",
+    "question_type": "text",
+    "correct_answer": "Odborné učilište v Strede nad Bodrogom",
+    "time_limit": 25,
+    "question_number": 35
+  },
+  {
+    "type": "question",
+    "question": "Čo zdržalo Jozefa Šlotu pri príchode na Rokfort?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Prehánky",
+      "Rosničky",
+      "Maďari",
+      "Černosi"
+    ],
+    "correct_answer": "Maďari",
+    "time_limit": 20,
+    "question_number": 36
+  },
+  {
+    "type": "question",
+    "question": "Čo odhalil rozsiahly prieskum Sovietskeho zväzu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Ryšaví ľudia nemajú dušu",
+      "Medvede preferujú chôdzu po dvoch",
+      "Vesmír patrí Sovietom",
+      "Sovietsky sneh padá disciplinovanejšie"
+    ],
+    "correct_answer": "Ryšaví ľudia nemajú dušu",
+    "time_limit": 20,
+    "question_number": 37
+  },
+  {
+    "type": "question",
+    "question": "Koľko Slovákov postrieľali Maďari počas Černovskej tragédie?",
+    "question_type": "text",
+    "correct_answer": "Vyše 1500",
+    "time_limit": 25,
+    "question_number": 38,
+    "accepted_answers": [
+      "1500"
+    ]
+  },
+  {
+    "type": "question",
+    "question": "Doplň vetu: \"Zleteli orly z Tatry, tiahnu na ondatry\"",
+    "question_type": "text",
+    "correct_answer": "Jebem hrob Kleopatry",
+    "time_limit": 25,
+    "question_number": 39
+  },
+  {
+    "type": "question",
+    "question": "Aké zaklínadlo použil Jozef Šlota na zväčšenie pavúka?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Táslerova hlava",
+      "Mečiarova hlava",
+      "Dzurindova noha",
+      "Jožko Vajda"
+    ],
+    "correct_answer": "Mečiarova hlava",
+    "time_limit": 20,
+    "question_number": 40
+  },
+  {
+    "type": "question",
+    "question": "Aké boli 2 zákerné kúzla?",
+    "question_type": "text",
+    "correct_answer": "Tortúra, Jožko Vajda",
+    "time_limit": 25,
+    "question_number": 41
+  },
+  {
+    "type": "question",
+    "question": "Ako sa snažil Peder odstrániť kurie oko? (3 možnosti)",
+    "question_type": "text",
+    "correct_answer": "Šrobovák, karbobrúska, plynový sporák",
+    "time_limit": 40,
+    "question_number": 42,
+    "explanation": "Pôvodne otázka na výber viacerých možností naraz - hráč môže napísať čo i len jednu a hostiteľ to v Vyhodnotení uzná ručne."
+  },
+  {
+    "type": "question",
+    "question": "Prečo sa Dano zapojil do turnaja?",
+    "question_type": "text",
+    "correct_answer": "Chcel knihu Zavárame na chalupe",
+    "time_limit": 25,
+    "question_number": 43
+  },
+  {
+    "type": "question",
+    "question": "Doplň vetu: \"Ctibor, to je veľká škrata\"",
+    "question_type": "text",
+    "correct_answer": "Zajeb si vlastného brata",
+    "time_limit": 25,
+    "question_number": 44
+  },
+  {
+    "type": "question",
+    "question": "Kto bol hlavným koordinátorom turnaja?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Vasiľ",
+      "Starý Jano",
+      "Meky Žbirka",
+      "Ištváň Farkaš"
+    ],
+    "correct_answer": "Vasiľ",
+    "time_limit": 20,
+    "question_number": 45
+  },
+  {
+    "type": "question",
+    "question": "Ako potrestali Dana za účasť v turnaji?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Rande s Ctiborom",
+      "Každé ráno budíček nahrávkou Mekyho Žbirku",
+      "Povinná recitácia slohovky o výhodách socialistického plánovania",
+      "Oholením prebytočného pohlavného ochlpenia"
+    ],
+    "correct_answer": "Oholením prebytočného pohlavného ochlpenia",
+    "time_limit": 20,
+    "question_number": 46
+  },
+  {
+    "type": "question",
+    "question": "Kto prišiel vyspovedať súťažiacich pre Notabene denník?",
+    "question_type": "text",
+    "correct_answer": "Vajcomíra Gombitová",
+    "time_limit": 25,
+    "question_number": 47
+  },
+  {
+    "type": "question",
+    "question": "Odkiaľ boli dodávatelia čierneho uhlia Sírius Black?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Komárno",
+      "Maďarsko",
+      "Poľsko",
+      "Afrika"
+    ],
+    "correct_answer": "Poľsko",
+    "time_limit": 20,
+    "question_number": 48
+  },
+  {
+    "type": "question",
+    "question": "Kto sa zjavil Danovi v krbe?",
+    "question_type": "text",
+    "correct_answer": "Robo Kazík",
+    "time_limit": 25,
+    "question_number": 49
+  },
+  {
+    "type": "question",
+    "question": "Čo používal profesor Poslušný ako prípravok na vlasy?",
+    "question_type": "text",
+    "correct_answer": "Pot z kazašských prsných svíň",
+    "time_limit": 30,
+    "question_number": 50
+  },
+  {
+    "type": "question",
+    "question": "Aký príbuzenecký vzťah mali Paťo Sinek a Rastislav Sinek?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Bratia",
+      "Bratranci",
+      "Otec a syn",
+      "Žiaden"
+    ],
+    "correct_answer": "Bratranci",
+    "time_limit": 20,
+    "question_number": 51
+  },
+  {
+    "type": "question",
+    "question": "Aký bol slogan na odznakoch Šaňa Feketeho?",
+    "question_type": "text",
+    "correct_answer": "Radšej čierneho cigáňa jak fajčiť kokot od rána",
+    "time_limit": 25,
+    "question_number": 52
+  },
+  {
+    "type": "question",
+    "question": "Na aké zviera premenil Jozef Šlota Stana?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Skunk",
+      "Fretka",
+      "Lasica",
+      "Kuna"
+    ],
+    "correct_answer": "Fretka",
+    "time_limit": 20,
+    "question_number": 53
+  },
+  {
+    "type": "question",
+    "question": "Kto nazval Jozefa Šlotu \"špinavý ogrgeľ\"?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Milan Lasica",
+      "Starý Jano",
+      "Mogeranča",
+      "profesorka Mc. Mlynarčíková"
+    ],
+    "correct_answer": "profesorka Mc. Mlynarčíková",
+    "time_limit": 20,
+    "question_number": 54
+  },
+  {
+    "type": "question",
+    "question": "Čo rád robí Dano vo voľnom čase?",
+    "question_type": "text",
+    "correct_answer": "Odpisuje vodomery",
+    "time_limit": 25,
+    "question_number": 55
+  },
+  {
+    "type": "question",
+    "question": "Koľko stavila Kim na Danovu smrť?",
+    "question_type": "multiple_choice",
+    "options": [
+      "15€",
+      "20€",
+      "40€",
+      "5€"
+    ],
+    "correct_answer": "15€",
+    "time_limit": 20,
+    "question_number": 56
+  },
+  {
+    "type": "question",
+    "question": "V akom meste sa nachádza second-hand Gizela?",
+    "question_type": "text",
+    "correct_answer": "Komárno",
+    "time_limit": 25,
+    "question_number": 57
+  },
+  {
+    "type": "question",
+    "question": "Kto daboval Rastislava Sineka?",
+    "question_type": "text",
+    "correct_answer": "Meliško",
+    "time_limit": 25,
+    "question_number": 58
+  },
+  {
+    "type": "question",
+    "question": "Koľko rokov má Rastislav Sinek?",
+    "question_type": "text",
+    "correct_answer": "62",
+    "time_limit": 25,
+    "question_number": 59
+  },
+  {
+    "type": "question",
+    "question": "Aká pesnička začala hrať, keď Dano otvoril vajce?",
+    "question_type": "text",
+    "correct_answer": "Justin Bieber: Baby",
+    "time_limit": 25,
+    "question_number": 60,
+    "accepted_answers": [
+      "Baby"
+    ]
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá Pedrov dvojník?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Dneper",
+      "Adam",
+      "Erik",
+      "Miro"
+    ],
+    "correct_answer": "Dneper",
+    "time_limit": 20,
+    "question_number": 61
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volali cigánky, ktoré Dano pozval na ples?",
+    "question_type": "text",
+    "correct_answer": "Esmeralda a Winnetou",
+    "time_limit": 25,
+    "question_number": 62
+  },
+  {
+    "type": "question",
+    "question": "Prečo pozval Gábor Kim na ples?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Mal rád kone",
+      "Páčila sa mu",
+      "Myslel si, že Kim je muž",
+      "Prehral stávku"
+    ],
+    "correct_answer": "Myslel si, že Kim je muž",
+    "time_limit": 20,
+    "question_number": 63
+  },
+  {
+    "type": "question",
+    "question": "Akú bylinku odporučil Meky Žbirka súťažiacim na zlepšenie pleti?",
+    "question_type": "text",
+    "correct_answer": "Harmanček",
+    "time_limit": 25,
+    "question_number": 64
+  },
+  {
+    "type": "question",
+    "question": "V akom rybníku prebiehalo druhé kolo turnaja?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Popradskom",
+      "Žilinskom",
+      "Košickom",
+      "Ipeľskom"
+    ],
+    "correct_answer": "Ipeľskom",
+    "time_limit": 20,
+    "question_number": 65
+  },
+  {
+    "type": "question",
+    "question": "Čo použil Dano, aby vydržal nedýchať pod vodou?",
+    "question_type": "text",
+    "correct_answer": "Marihuanu",
+    "time_limit": 25,
+    "question_number": 66
+  },
+  {
+    "type": "question",
+    "question": "Kto odmontoval Marike Gombitovej brzdy z auta, a preto mala nehodu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Meky Žbirka",
+      "Starý Jano",
+      "Jerguš Gombit",
+      "Diskomiňo"
+    ],
+    "correct_answer": "Jerguš Gombit",
+    "time_limit": 20,
+    "question_number": 67
+  },
+  {
+    "type": "question",
+    "question": "Na aké meno sa premenovala Kim, keď sa z nej stal chlapec?",
+    "question_type": "text",
+    "correct_answer": "Štefan",
+    "time_limit": 25,
+    "question_number": 68
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie - 2. kolo",
+    "scope": "final"
+  },
+  {
+    "type": "results",
+    "content": "CELKOVÉ VÝSLEDKY"
+  }
+]

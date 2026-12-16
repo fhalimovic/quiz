@@ -1,0 +1,1060 @@
+[
+  {
+    "type": "title",
+    "content": "1. VLNA – VŠEOBECNÉ VEDOMOSTI"
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá tábor z Piatka trinásteho?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Camp Redwood",
+      "Sleepaway Camp",
+      "Camp Crystal Lake",
+      "Žiadna z možností"
+    ],
+    "correct_answer": "Camp Crystal Lake",
+    "time_limit": 20,
+    "question_number": 1
+  },
+  {
+    "type": "question",
+    "question": "Prečo sa objavila postava Helen Shivers v I Know What You Did Last Summer (2025)?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Prežila prvý film",
+      "Stala sa duchom",
+      "Sen",
+      "Nevrátila sa"
+    ],
+    "correct_answer": "Sen",
+    "time_limit": 20,
+    "question_number": 2
+  },
+  {
+    "type": "question",
+    "question": "Koľko hlavných GhostFace zabijakov sa objavilo v celej filmovej sérii Scream?",
+    "question_type": "multiple_choice",
+    "options": [
+      "10",
+      "12",
+      "15",
+      "9"
+    ],
+    "correct_answer": "15",
+    "time_limit": 20,
+    "question_number": 3
+  },
+  {
+    "type": "question",
+    "question": "Ktorý z týchto titulov nie je podľa knihy Stephena Kinga?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Cujo",
+      "Doctor Sleep",
+      "Misery",
+      "AHS: Delicate"
+    ],
+    "correct_answer": "AHS: Delicate",
+    "time_limit": 20,
+    "question_number": 4
+  },
+  {
+    "type": "question",
+    "question": "Názov hotela, v ktorom sa odohráva The Shining?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Hotel Overwatch",
+      "Oregon Hotel",
+      "OVERlook Hotel",
+      "Hotel Cortez"
+    ],
+    "correct_answer": "OVERlook Hotel",
+    "time_limit": 20,
+    "question_number": 5
+  },
+  {
+    "type": "question",
+    "question": "Vo filme The Purge je na 24 hodín dovolený každý kriminálny čin. Ako často tento deň nastane?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Raz za rok",
+      "Raz za 10 rokov",
+      "Raz za 5 rokov",
+      "Raz za 100 rokov"
+    ],
+    "correct_answer": "Raz za rok",
+    "time_limit": 20,
+    "question_number": 6
+  },
+  {
+    "type": "question",
+    "question": "Ako sa pravým menom volá originálny vrah vo filmovej sérii SAW, ktorý sa prezýva Jigsaw?",
+    "question_type": "multiple_choice",
+    "options": [
+      "David Tapp",
+      "John Kramer",
+      "Amanda Young",
+      "Nikto nevie"
+    ],
+    "correct_answer": "John Kramer",
+    "time_limit": 20,
+    "question_number": 7
+  },
+  {
+    "type": "question",
+    "question": "Akú zvieraciu krv poliali Carrie vo filme Carrie počas maturitného plesu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "slepačiu",
+      "kravskú",
+      "prasačiu",
+      "Nikto nevie"
+    ],
+    "correct_answer": "prasačiu",
+    "time_limit": 20,
+    "question_number": 8
+  },
+  {
+    "type": "question",
+    "question": "Ktorý film použil popis „Vo vesmíre ťa nikto nebude počuť kričať“?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Predator",
+      "Alien",
+      "Arrival",
+      "Sputnik"
+    ],
+    "correct_answer": "Alien",
+    "time_limit": 20,
+    "question_number": 9
+  },
+  {
+    "type": "question",
+    "question": "Koľko ľudí zabije Jason Voorhees v prvom Friday the 13th?",
+    "question_type": "multiple_choice",
+    "options": [
+      "5",
+      "4",
+      "0",
+      "7"
+    ],
+    "correct_answer": "0",
+    "time_limit": 20,
+    "question_number": 10
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá fiktívne mestečko, ktoré je hlavným dejiskom hororu IT?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Woodsboro",
+      "Haddonfield",
+      "Derry",
+      "Amityville"
+    ],
+    "correct_answer": "Derry",
+    "time_limit": 20,
+    "question_number": 11
+  },
+  {
+    "type": "question",
+    "question": "Ktorý režisér natočil nadčasový čiernobiely psychologický horor Psycho (1960) a preslávil sa legendárnou scénou vraždy v sprche?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Stanley Kubrick",
+      "Alfred Hitchcock",
+      "John Carpenter",
+      "Wes Craven"
+    ],
+    "correct_answer": "Alfred Hitchcock",
+    "time_limit": 20,
+    "question_number": 12
+  },
+  {
+    "type": "question",
+    "question": "Ktorá z nasledujúcich postáv z ikonických hororov NIČ NEHOVORÍ (je úplne nemá počas celého filmu)?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Freddy Krueger (Nočná mora v Elm Street)",
+      "Pennywise (IT)",
+      "Michael Myers (Halloween)",
+      "Chucky (Detská hra)"
+    ],
+    "correct_answer": "Michael Myers (Halloween)",
+    "time_limit": 20,
+    "question_number": 13
+  },
+  {
+    "type": "question",
+    "question": "Antologický seriál American Horror Story priniesol v každej sérii iný príbeh. Ako sa volala jeho historicky prvá séria (z roku 2011) zasadená do strašidelného domu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Asylum",
+      "Coven",
+      "Murder House",
+      "Freak Show"
+    ],
+    "correct_answer": "Murder House",
+    "time_limit": 20,
+    "question_number": 14
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie – 1. vlna",
+    "scope": "round"
+  },
+  {
+    "type": "results",
+    "content": "Priebežné výsledky po 1. vlne"
+  },
+  {
+    "type": "title",
+    "content": "2. VLNA – SPOZNAJ POSTAVU"
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/1.jpeg",
+    "options": [
+      "Pamela Voorhees",
+      "Tatum Evans",
+      "Sidney Prescott",
+      "Helen Shivers"
+    ],
+    "correct_answer": "Pamela Voorhees",
+    "time_limit": 25,
+    "question_number": 15
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/2.jpeg",
+    "options": [
+      "Norman Bates",
+      "Josef",
+      "Jack Torrance",
+      "Gabriel"
+    ],
+    "correct_answer": "Josef",
+    "time_limit": 25,
+    "question_number": 16
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/3.jpeg",
+    "options": [
+      "Annie Wilkes",
+      "Maureen Prescott",
+      "Lorraine Warren",
+      "Julie James"
+    ],
+    "correct_answer": "Annie Wilkes",
+    "time_limit": 25,
+    "question_number": 17
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/4.jpeg",
+    "options": [
+      "Amy Herman",
+      "Megan Stewart",
+      "Violet Harmon",
+      "Brenda Meeks"
+    ],
+    "correct_answer": "Megan Stewart",
+    "time_limit": 25,
+    "question_number": 18
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/5.jpeg",
+    "options": [
+      "Kris Fowles",
+      "Brooke Thompson",
+      "Amanda Young",
+      "Sally Hardesty"
+    ],
+    "correct_answer": "Amanda Young",
+    "time_limit": 25,
+    "question_number": 19
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/6.jpeg",
+    "options": [
+      "Tara Carpenter",
+      "Sam Carpenter",
+      "Gale Weathers",
+      "Jill Roberts"
+    ],
+    "correct_answer": "Sam Carpenter",
+    "time_limit": 25,
+    "question_number": 20
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/7.jpeg",
+    "options": [
+      "Jason Voorhees",
+      "Leatherface",
+      "Freddy Krueger",
+      "Pinhead"
+    ],
+    "correct_answer": "Freddy Krueger",
+    "time_limit": 25,
+    "question_number": 21
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/8.png",
+    "options": [
+      "Ghostface",
+      "The Collector",
+      "Jigsaw",
+      "Slender Man"
+    ],
+    "correct_answer": "Ghostface",
+    "time_limit": 25,
+    "question_number": 22
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/9.png",
+    "options": [
+      "Ellen Ripley",
+      "Laurie Strode",
+      "Sidney Prescott",
+      "Julie James"
+    ],
+    "correct_answer": "Sidney Prescott",
+    "time_limit": 25,
+    "question_number": 23
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/10.png",
+    "options": [
+      "Murko",
+      "Garfield",
+      "Jonesy",
+      "nemá meno"
+    ],
+    "correct_answer": "Jonesy",
+    "time_limit": 25,
+    "question_number": 24
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/11.jpeg",
+    "options": [
+      "Ted a Laura Warren",
+      "Ed a Lorraine Warren",
+      "Ben a Vivien Harmon",
+      "ani jedna z možností"
+    ],
+    "correct_answer": "Ed a Lorraine Warren",
+    "time_limit": 25,
+    "question_number": 25
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/12.jpeg",
+    "options": [
+      "Grace",
+      "Sarah",
+      "Claire Redfield",
+      "Nikki"
+    ],
+    "correct_answer": "Nikki",
+    "time_limit": 25,
+    "question_number": 26
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/13.png",
+    "options": [
+      "Stu Macher",
+      "Roman Bridger",
+      "Billy Loomis",
+      "Charlie Walker"
+    ],
+    "correct_answer": "Billy Loomis",
+    "time_limit": 25,
+    "question_number": 27
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/14.png",
+    "options": [
+      "Jason Voorhees",
+      "Michael Myers",
+      "Bloodyface",
+      "Leatherface"
+    ],
+    "correct_answer": "Leatherface",
+    "time_limit": 25,
+    "question_number": 28
+  },
+  {
+    "type": "question",
+    "question": "Kto je táto postava?",
+    "question_type": "image",
+    "image": "img/horror/15.png",
+    "options": [
+      "Jack Torrance",
+      "Psycho",
+      "Beetlejuice",
+      "Leatherface"
+    ],
+    "correct_answer": "Beetlejuice",
+    "time_limit": 25,
+    "question_number": 29
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie – 2. vlna",
+    "scope": "round"
+  },
+  {
+    "type": "results",
+    "content": "Priebežné výsledky po 2. vlne"
+  },
+  {
+    "type": "title",
+    "content": "3. VLNA – BEHIND THE SCENES"
+  },
+  {
+    "type": "question",
+    "question": "Ktorý známy švédsky herec stvárnil grófa Orloka v remaku Nosferatu (2024)?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Alexander Skarsgård",
+      "Stellan Skarsgård",
+      "Bill Skarsgård",
+      "Mads Mikkelsen"
+    ],
+    "correct_answer": "Bill Skarsgård",
+    "time_limit": 20,
+    "question_number": 30
+  },
+  {
+    "type": "question",
+    "question": "Kto vlastne fyzicky odohral väčšinu scén v obrovskom kostýme Votrelca (Xenomorfa) v pôvodnom filme Votrelec (1979)?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Profesionálny akrobat a striptér z Londýna",
+      "nigérijský študent dizajnu",
+      "Samotný režisér Ridley Scott",
+      "Trpasličí herci v špeciálnom kostýme"
+    ],
+    "correct_answer": "nigérijský študent dizajnu",
+    "time_limit": 20,
+    "question_number": 31
+  },
+  {
+    "type": "question",
+    "question": "Ako vo filme Halloween (1978) zvukári naimitovali zvuky prebodnutia ľudského tela?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Jablká a tekvice",
+      "Hlávky kapusty a vodné melóny",
+      "Surové bravčové stehná",
+      "Hrubé bochníky chleba"
+    ],
+    "correct_answer": "Hlávky kapusty a vodné melóny",
+    "time_limit": 20,
+    "question_number": 32
+  },
+  {
+    "type": "question",
+    "question": "Čo použil štáb na vytvorenie krvi vo filme Psycho (1960) od Alfreda Hitchcocka?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Červenú farbu na steny",
+      "Čokoládový sirup",
+      "Kukuričný sirup",
+      "Zvieraciu krv"
+    ],
+    "correct_answer": "Čokoládový sirup",
+    "time_limit": 20,
+    "question_number": 33
+  },
+  {
+    "type": "question",
+    "question": "Vo filme Poltergeist (1982) použili v bazénovej scéne reálne ľudské kostry.",
+    "question_type": "multiple_choice",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct_answer": "Pravda",
+    "time_limit": 15,
+    "question_number": 34
+  },
+  {
+    "type": "question",
+    "question": "Aký bol pôvodný názov pre film Scream?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Ghostface Killer",
+      "Scary Movie",
+      "Killer on Phone",
+      "Slasher"
+    ],
+    "correct_answer": "Scary Movie",
+    "time_limit": 20,
+    "question_number": 35
+  },
+  {
+    "type": "question",
+    "question": "Aké zvuky použili zvukári pri tvorbe prenikavého škriekania Votrelca v prvom filme?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Škriekanie netopierov a psov",
+      "Zvuk brzdiacich vlakov",
+      "Mix zvukov husí, ošípaných a syčania vretenice",
+      "Upravený ľudský plač"
+    ],
+    "correct_answer": "Mix zvukov husí, ošípaných a syčania vretenice",
+    "time_limit": 20,
+    "question_number": 36
+  },
+  {
+    "type": "question",
+    "question": "Ikonická biela maska Michaela Myersa v Halloweene (1978) je v skutočnosti lacná maska nastriekaná na bielo. Ktorého hrdinu pôvodne predstavovala?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Spocka zo Star Treku",
+      "Kapitána Kirka zo Star Treku",
+      "Lukea Skywalkera zo Star Wars",
+      "Doctora Who"
+    ],
+    "correct_answer": "Kapitána Kirka zo Star Treku",
+    "time_limit": 20,
+    "question_number": 37
+  },
+  {
+    "type": "question",
+    "question": "Počas natáčania filmu Exorcist (1976) sa povolal kňaz, aby požehnal štáb, lebo sa počas natáčania diali nevysvetliteľné udalosti.",
+    "question_type": "multiple_choice",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct_answer": "Pravda",
+    "time_limit": 15,
+    "question_number": 38
+  },
+  {
+    "type": "question",
+    "question": "Vo filme The Shining (1980) koľkokrát režisér Stanley Kubrick nechal herečku Wendy opakovať legendárnu scénu s bejzbalovou pálkou na schodoch?",
+    "question_type": "multiple_choice",
+    "options": [
+      "25-krát",
+      "50-krát",
+      "127-krát",
+      "300-krát"
+    ],
+    "correct_answer": "127-krát",
+    "time_limit": 20,
+    "question_number": 39
+  },
+  {
+    "type": "question",
+    "question": "Pri natáčaní filmu V zajatí démonov (The Conjuring, 2013) dochádzalo na pľaci k divným javom. Aká nečakaná udalosť šokovala celý štáb pri rozhovore so skutočnou rodinou Perronových?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Na kamerách sa objavili modré tiene",
+      "Počas návštevy rodiny sa zdvihol náhly prudký vietor, ktorý obklopil iba ich, zatiaľ čo neďaleké stromy sa ani nepohli",
+      "Všetky hodiny v štúdiu sa zastavili o 3:07 ráno",
+      "Vyhorela celá zvuková aparatúra"
+    ],
+    "correct_answer": "Počas návštevy rodiny sa zdvihol náhly prudký vietor, ktorý obklopil iba ich, zatiaľ čo neďaleké stromy sa ani nepohli",
+    "time_limit": 25,
+    "question_number": 40
+  },
+  {
+    "type": "question",
+    "question": "Ako producenti filmu IT (2017) zariadili, aby kamarátske vzťahy medzi deťmi pôsobili autenticky?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Vybrali deti z rovnakej školskej triedy",
+      "Vyhlásili skupinový konkurz, kde prišli skupiny kamarátov",
+      "Poslali deti spolu na cyklistický tábor",
+      "Producenti donútili rodičov, aby sa deti schádzali"
+    ],
+    "correct_answer": "Poslali deti spolu na cyklistický tábor",
+    "time_limit": 20,
+    "question_number": 41
+  },
+  {
+    "type": "question",
+    "question": "Propagačný tím filmu Blair Witch vyvesil plagáty hercov ako nezvestné osoby a ani sa neobjavili na premiére filmu, aby film pôsobil realistickejšie.",
+    "question_type": "multiple_choice",
+    "options": [
+      "Pravda",
+      "Nepravda"
+    ],
+    "correct_answer": "Pravda",
+    "time_limit": 15,
+    "question_number": 42
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie – 3. vlna",
+    "scope": "round"
+  },
+  {
+    "type": "results",
+    "content": "Priebežné výsledky po 3. vlne"
+  },
+  {
+    "type": "title",
+    "content": "4. VLNA – SPOZNAJ FILM PODĽA PREDMETU"
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/16.jpeg",
+    "options": [
+      "Midsommar",
+      "Ritual",
+      "American Horror Story",
+      "Blair Witch"
+    ],
+    "correct_answer": "Blair Witch",
+    "time_limit": 25,
+    "question_number": 43
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/17.jpeg",
+    "options": [
+      "Nightmare on Elm Street",
+      "HellRaiser",
+      "Void",
+      "Saw"
+    ],
+    "correct_answer": "HellRaiser",
+    "time_limit": 25,
+    "question_number": 44
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/18.jpeg",
+    "options": [
+      "Wishmaker",
+      "The Possession",
+      "Oculus",
+      "Obsession"
+    ],
+    "correct_answer": "Obsession",
+    "time_limit": 25,
+    "question_number": 45
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/19.jpeg",
+    "options": [
+      "Alien",
+      "Predator",
+      "Conjuring",
+      "Ghostbusters"
+    ],
+    "correct_answer": "Alien",
+    "time_limit": 25,
+    "question_number": 46
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/20.jpeg",
+    "options": [
+      "The Ruins",
+      "Ritual",
+      "Conjuring",
+      "Weapons"
+    ],
+    "correct_answer": "Weapons",
+    "time_limit": 25,
+    "question_number": 47
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/21.jpeg",
+    "options": [
+      "IT",
+      "The House on Haunted Hill",
+      "Widow’s Bay",
+      "Below"
+    ],
+    "correct_answer": "IT",
+    "time_limit": 25,
+    "question_number": 48
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/22.jpeg",
+    "options": [
+      "V/H/S",
+      "REC",
+      "The Ring",
+      "Ready or Not"
+    ],
+    "correct_answer": "The Ring",
+    "time_limit": 25,
+    "question_number": 49
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/23.png",
+    "options": [
+      "Nightmare on Elm Street",
+      "Evil Dead",
+      "Cabin in the Woods",
+      "Cabin Fever"
+    ],
+    "correct_answer": "Evil Dead",
+    "time_limit": 25,
+    "question_number": 50
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/24.jpeg",
+    "options": [
+      "Friday the 13th",
+      "Backrooms",
+      "Texas Chainsaw Massacre",
+      "Shards"
+    ],
+    "correct_answer": "Friday the 13th",
+    "time_limit": 25,
+    "question_number": 51
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/25.jpeg",
+    "options": [
+      "The Nun",
+      "Paranormal Activity",
+      "Conjuring",
+      "Crystal Lake"
+    ],
+    "correct_answer": "Conjuring",
+    "time_limit": 25,
+    "question_number": 52
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/26.jpeg",
+    "options": [
+      "Mist",
+      "Children of the Corn",
+      "Conjuring",
+      "The Shining"
+    ],
+    "correct_answer": "The Shining",
+    "time_limit": 25,
+    "question_number": 53
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/27.jpeg",
+    "options": [
+      "The Ring",
+      "When a Stranger Calls",
+      "Exorcist",
+      "Black Phone"
+    ],
+    "correct_answer": "Black Phone",
+    "time_limit": 25,
+    "question_number": 54
+  },
+  {
+    "type": "question",
+    "question": "Z ktorého filmu je tento predmet?",
+    "question_type": "image",
+    "image": "img/horror/28.jpeg",
+    "options": [
+      "Saw",
+      "I Know What You Did Last Summer",
+      "Scream",
+      "Black Phone"
+    ],
+    "correct_answer": "Saw",
+    "time_limit": 25,
+    "question_number": 55
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie – 4. vlna",
+    "scope": "round"
+  },
+  {
+    "type": "results",
+    "content": "Priebežné výsledky po 4. vlne"
+  },
+  {
+    "type": "title",
+    "content": "5. VLNA – HOROROVÝ MIX"
+  },
+  {
+    "type": "question",
+    "question": "V pôvodnom románe a filme Pet Sematary (1989) tragicky zomrie pod kolesami kamióna syn Gage. Ako to bolo v remaku z roku 2019?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Pod kamiónom zomrie ich pes Church",
+      "Zomrie staršia sestra Ellie",
+      "Pod kamiónom zomrie samotná matka Rachel",
+      "Žiadnu"
+    ],
+    "correct_answer": "Zomrie staršia sestra Ellie",
+    "time_limit": 20,
+    "question_number": 56
+  },
+  {
+    "type": "question",
+    "question": "Ktorý slávny režisér zrežíroval sci-fi hororovú klasiku Votrelec (Alien)?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Ridley Scott",
+      "Steven Spielberg",
+      "John Carpenter",
+      "David Cronenberg"
+    ],
+    "correct_answer": "Ridley Scott",
+    "time_limit": 20,
+    "question_number": 57
+  },
+  {
+    "type": "question",
+    "question": "Čo majú spoločné tieto filmy: Substance, Together, The Thing?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Režiséra",
+      "Podžáner – Body horror",
+      "Herecký cast",
+      "Vyhrali Oscara"
+    ],
+    "correct_answer": "Podžáner – Body horror",
+    "time_limit": 20,
+    "question_number": 58
+  },
+  {
+    "type": "question",
+    "question": "Akej profesii sa pred svojou smrťou venoval Freddy Krueger v remaku z roku 2010 na rozdiel od nejasnejšieho pozadia v origináli z roku 1984?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Bol to miestny lekár",
+      "Bol to stredoškolský učiteľ chémie",
+      "Bol to policajný dôstojník",
+      "Bol to školský záhradník / údržbár v škôlke"
+    ],
+    "correct_answer": "Bol to školský záhradník / údržbár v škôlke",
+    "time_limit": 20,
+    "question_number": 59
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá partnerka Chuckyho?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Annabelle",
+      "M3GAN",
+      "Tiffany Valentine",
+      "Žiadna nie je"
+    ],
+    "correct_answer": "Tiffany Valentine",
+    "time_limit": 20,
+    "question_number": 60
+  },
+  {
+    "type": "question",
+    "question": "Vo filme The Shining bola centrom paranormálnych javov izba číslo 237. Aké číslo mala izba v knihe?",
+    "question_type": "multiple_choice",
+    "options": [
+      "217",
+      "rovnaká 237",
+      "666",
+      "013"
+    ],
+    "correct_answer": "217",
+    "time_limit": 20,
+    "question_number": 61
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volá predmet na obrázku?",
+    "question_type": "image",
+    "image": "img/horror/29.jpeg",
+    "options": [
+      "Tarotová doska",
+      "Ouija doska",
+      "Kyvadlová tabuľka",
+      "Runová matrica"
+    ],
+    "correct_answer": "Ouija doska",
+    "time_limit": 20,
+    "question_number": 62
+  },
+  {
+    "type": "question",
+    "question": "Ako sa volala Samara Morgan v originálnej japonskej verzii filmu The Ring?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Kayako Saeki",
+      "Sadako Yamamura",
+      "Toshio Saeki",
+      "Tomie Kawakami"
+    ],
+    "correct_answer": "Sadako Yamamura",
+    "time_limit": 20,
+    "question_number": 63
+  },
+  {
+    "type": "question",
+    "question": "Ktorý režisér šokoval svet v roku 2009 kontroverzným a bizarným hororom The Human Centipede?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Lars von Trier",
+      "Tom Six",
+      "Eli Roth",
+      "Ari Aster"
+    ],
+    "correct_answer": "Tom Six",
+    "time_limit": 20,
+    "question_number": 64
+  },
+  {
+    "type": "question",
+    "question": "Vyber film, ktorý NESPADÁ pod žáner found-footage horor.",
+    "question_type": "multiple_choice",
+    "options": [
+      "Blair Witch",
+      "Cloverfield",
+      "Rec",
+      "Obsession"
+    ],
+    "correct_answer": "Obsession",
+    "time_limit": 20,
+    "question_number": 65
+  },
+  {
+    "type": "question",
+    "question": "Ktorý slasher film bol po vydaní v roku 1974 zakázaný z dôvodu veľkého množstva násilia?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Halloween",
+      "Texas Chain Saw Massacre",
+      "Psycho",
+      "Friday the 13th"
+    ],
+    "correct_answer": "Texas Chain Saw Massacre",
+    "time_limit": 20,
+    "question_number": 66
+  },
+  {
+    "type": "question",
+    "question": "Kedy a koho považujeme/nazývame Scream Queen?",
+    "question_type": "multiple_choice",
+    "options": [
+      "posledné prežívšie dievča vo filme",
+      "herečka, ktorá je vo filme nahá",
+      "herečka, ktorá často hrá v hororových filmoch",
+      "prvú zavraždenú ženu vo filme"
+    ],
+    "correct_answer": "herečka, ktorá často hrá v hororových filmoch",
+    "time_limit": 20,
+    "question_number": 67
+  },
+  {
+    "type": "question",
+    "question": "Ktorá popová hviezda sa objavila v 5. sérii American Horror Story?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Kim Kardashian",
+      "Stevie Nicks",
+      "Rihanna",
+      "Lady Gaga"
+    ],
+    "correct_answer": "Lady Gaga",
+    "time_limit": 20,
+    "question_number": 68
+  },
+  {
+    "type": "question",
+    "question": "BONUS: Ktorú Final Girl označili sledovatelia Gamackého instagramu za najlepšiu?",
+    "question_type": "multiple_choice",
+    "options": [
+      "Sidney Prescott",
+      "Laurie Strode",
+      "Ellen Ripley",
+      "Grace De Lomas"
+    ],
+    "correct_answer": "Ellen Ripley",
+    "time_limit": 20,
+    "question_number": 69
+  },
+  {
+    "type": "check_answers",
+    "content": "Vyhodnotenie – 5. vlna",
+    "scope": "round"
+  },
+  {
+    "type": "title",
+    "content": "A VÍŤAZOM SA STÁVA…"
+  },
+  {
+    "type": "results",
+    "content": "CELKOVÉ VÝSLEDKY"
+  }
+]
