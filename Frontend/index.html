@@ -1,17 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Selection</title>
+    <title>Kvíz</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="container">
-    <h1>Welcome to the Quiz</h1>
-    <p>Choose your role:</p>
-    <button class="index-button" onclick="location.href='host.html?role=host'">I am the Host</button>
-    <button class="index-button" onclick="location.href='client.html?role=participant'">I am a Participant</button>
+<div class="center-screen">
+    <div class="join-card">
+        <h1>Kvíz</h1>
+        <p class="sub" id="pinLine">Načítavam...</p>
+
+        <div class="join-form">
+            <a class="btn primary large" href="/client.html">Som hráč</a>
+            <a class="btn" href="/host.html">Projektor</a>
+            <a class="btn" href="/control.html">Ovládanie kvízu</a>
+            <a class="btn ghost" href="/admin">Editor kvízov</a>
+        </div>
+    </div>
 </div>
+
+<script>
+    // The live game code, so this page doubles as a quick landing page.
+    fetch('/api/join-info')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('pinLine').textContent = `${data.quizName} · kód hry ${data.pin}`;
+        })
+        .catch(() => {
+            document.getElementById('pinLine').textContent = 'Kvíz beží.';
+        });
+</script>
 </body>
 </html>

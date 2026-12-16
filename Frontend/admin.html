@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz - editor</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+
+<!-- Login -->
+<div class="admin-shell login-wrap" id="loginView" style="display: none;">
+    <div class="card">
+        <h2>Editor kvízov</h2>
+        <div class="field">
+            <label for="username">Meno</label>
+            <input type="text" id="username" autocomplete="username" autocapitalize="none">
+        </div>
+        <div class="field">
+            <label for="password">Heslo</label>
+            <input type="password" id="password" autocomplete="current-password">
+        </div>
+        <div class="btn-row">
+            <button class="btn primary" id="loginButton">Prihlásiť sa</button>
+            <a class="btn ghost" href="/host.html">← Na hostiteľa</a>
+        </div>
+        <div class="problems" id="loginError"></div>
+    </div>
+</div>
+
+<div class="admin-modal" id="describeModal">
+    <div class="admin-modal-content" style="max-width: 460px;">
+        <button class="close-btn" id="describeClose">&times;</button>
+        <h3>Popis kvízu</h3>
+        <div class="field">
+            <label for="quizDescription">Krátky popis</label>
+            <input type="text" id="quizDescription" placeholder="napr. 2 kolá, 68 otázok">
+        </div>
+        <div class="btn-row right" style="margin-top: 16px;">
+            <button class="btn primary" id="describeDone">Hotovo</button>
+        </div>
+    </div>
+</div>
+
+<!-- Sharing a quiz with other accounts -->
+<div class="admin-modal" id="shareModal">
+    <div class="admin-modal-content" style="max-width: 620px;">
+        <button class="close-btn" id="shareCloseButton">&times;</button>
+        <h3>Sprístupniť: <span id="shareQuizName"></span></h3>
+
+        <div id="shareList" style="margin-bottom: 18px;"></div>
+
+        <div class="field-row" style="align-items: flex-end;">
+            <div class="field">
+                <label for="sharePerson">Používateľ</label>
+                <select id="sharePerson"></select>
+            </div>
+            <div class="field">
+                <label for="shareLevel">Čo môže</label>
+                <select id="shareLevel">
+                    <option value="run">Len spustiť</option>
+                    <option value="edit">Spustiť aj upravovať</option>
+                </select>
+            </div>
+            <div class="field" style="flex: 0 0 auto;">
+                <button class="btn primary" id="shareAddButton">Sprístupniť</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- App -->
+<div class="admin-shell" id="appView" style="display: none;">
+    <div class="admin-topbar">
+        <h1>Kvízy</h1>
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="quizzes">Prehľad</button>
+            <button class="admin-tab" data-tab="editor">Editor</button>
+            <button class="admin-tab" data-tab="look">Vzhľad</button>
+            <button class="admin-tab" data-tab="history">História</button>
+            <button class="admin-tab" data-tab="users" id="usersTab" style="display: none;">Účty</button>
+        </div>
+        <span class="grow"></span>
+        <div class="menu" id="accountMenu">
+            <button class="btn ghost small" id="accountToggle"><span id="whoami">účet</span></button>
+            <div class="menu__panel" id="accountPanel">
+                <div class="menu__group">
+                    <div class="menu__label">Obrazovky</div>
+                    <button class="menu__item" data-go="/host.html">Projektor</button>
+                    <button class="menu__item" data-go="/control.html">Ovládanie kvízu</button>
+                </div>
+                <div class="menu__group">
+                    <div class="menu__label">Účet</div>
+                    <button class="menu__item danger" id="logoutButton">Odhlásiť sa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quizzes -->
+    <div class="admin-panel active" id="panel-quizzes">
+        <div class="card">
+            <div class="card-head">
+                <h3>Kvízy</h3>
+                <div class="btn-row">
+                    <button class="btn primary" id="newQuizButton">+ Nový kvíz</button>
+                    <button class="btn" id="importButton">Importovať súbor</button>
+                    <input type="file" id="importFile" accept=".json,application/json" style="display: none;">
+                </div>
+            </div>
+            <div class="rows" id="quizList"></div>
+        </div>
+
+        <details class="form-group">
+            <summary>Import z textu<span class="tag">vložiť JSON priamo</span></summary>
+            <div class="form-group__body">
+                <div class="field">
+                    <label for="importText">JSON</label>
+                    <textarea id="importText" placeholder='[ { "type": "title", "content": "1. KOLO" } ]'></textarea>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="importName">Názov nového kvízu</label>
+                        <input type="text" id="importName" placeholder="Importovaný kvíz">
+                    </div>
+                    <div class="field" style="flex: 0 0 auto; justify-content: flex-end;">
+                        <button class="btn primary" id="importTextButton">Importovať</button>
+                    </div>
+                </div>
+                <div class="problems" id="importProblems"></div>
+            </div>
+        </details>
+    </div>
+
+    <!-- Editor -->
+    <div class="admin-panel" id="panel-editor">
+        <!-- Sticky: saving never means scrolling back to the top. -->
+        <div class="editor-bar" id="editorBar">
+            <input type="text" id="quizName" class="quiz-title grow" placeholder="Názov kvízu">
+            <span class="hint" id="editorMeta"></span>
+            <button class="btn primary" id="saveQuizButton">Uložiť</button>
+            <div class="menu" id="toolsMenu">
+                <button class="btn ghost" id="toolsToggle">Nástroje</button>
+                <div class="menu__panel" id="toolsPanel">
+                    <div class="menu__group">
+                        <div class="menu__label">Kvíz</div>
+                        <button class="menu__item" data-tool="validate">Skontrolovať chyby</button>
+                        <button class="menu__item" data-tool="describe">Upraviť popis</button>
+                        <button class="menu__item" data-tool="export">Stiahnuť ako JSON</button>
+                    </div>
+                    <div class="menu__group">
+                        <div class="menu__label">Zamiešať</div>
+                        <button class="menu__item" data-tool="shuffle-round">Otázky v tomto kole</button>
+                        <button class="menu__item" data-tool="shuffle-all">Otázky v celom kvíze</button>
+                        <button class="menu__item" data-tool="shuffle-options">Možnosti pri každej otázke</button>
+                    </div>
+                    <div class="menu__group">
+                        <div class="menu__label">Odpovede</div>
+                        <button class="menu__item" data-tool="accept">Prevziať „Uznaj aj" z vysvetlení</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="problems" id="quizProblems"></div>
+
+        <div class="editor-layout">
+            <div class="card">
+                <div class="card-head">
+                    <h3>Slidy</h3>
+                    <span class="hint">ťahaním zmeníš poradie</span>
+                </div>
+                <div class="slide-list" id="slideList"></div>
+                <div class="btn-row" style="margin-top: 12px;">
+                    <button class="btn small primary" data-add="question">+ Otázka</button>
+                    <button class="btn small" data-add="title">+ Titul</button>
+                    <button class="btn small" data-add="check_answers">+ Vyhodnotenie</button>
+                    <button class="btn small" data-add="results">+ Výsledky</button>
+                </div>
+            </div>
+
+            <div class="card" id="slideEditor">
+                <p class="hint">Vyber slide zo zoznamu alebo pridaj nový.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appearance -->
+    <div class="admin-panel" id="panel-look">
+        <div class="editor-bar">
+            <span class="grow"><strong id="lookQuizName">Vzhľad kvízu</strong></span>
+            <span class="hint" id="lookMeta"></span>
+            <button class="btn ghost" id="lookResetButton">Vrátiť predvolené</button>
+            <button class="btn primary" id="lookSaveButton">Uložiť vzhľad</button>
+        </div>
+        <div class="theme-grid">
+            <div class="card stack" id="lookControls"></div>
+            <div class="card">
+                <div class="card-head">
+                    <h3>Náhľad</h3>
+                    <span class="hint">takto to uvidia hráči a projektor</span>
+                </div>
+                <div class="theme-preview" id="lookPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users -->
+    <div class="admin-panel" id="panel-users">
+        <div class="card">
+            <h3>Nový používateľ</h3>
+            <div class="field-row">
+                <div class="field">
+                    <label for="newUserName">Meno</label>
+                    <input type="text" id="newUserName" autocapitalize="none" placeholder="napr. filip">
+                </div>
+                <div class="field">
+                    <label for="newUserPassword">Heslo</label>
+                    <input type="text" id="newUserPassword" placeholder="aspoň 4 znaky">
+                </div>
+                <div class="field">
+                    <label for="newUserRole">Rola</label>
+                    <select id="newUserRole">
+                        <option value="user">Používateľ</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn primary" id="createUserButton">Vytvoriť účet</button>
+            </div>
+            <div class="problems" id="userProblems"></div>
+        </div>
+
+        <div class="card">
+            <h3>Účty</h3>
+            <div id="userList"></div>
+        </div>
+    </div>
+
+    <!-- History -->
+    <div class="admin-panel" id="panel-history">
+        <div class="card">
+            <h3>Odohrané hry</h3>
+            <div id="historyList"></div>
+        </div>
+        <div class="card" id="historyDetail" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const state = {
+        user: null,          // the logged-in account
+        canSeeAll: false,    // admins see everyone's quizzes and history
+        quizzes: [],
+        people: [],          // accounts a quiz can be shared with
+        shareQuizId: null,   // quiz open in the sharing modal
+        activeQuizId: null,
+        quiz: null,          // the quiz open in the editor
+        selected: -1,        // index of the slide being edited
+        schema: null,
+        problems: { errors: [], warnings: [] },
+        dirty: false
+    };
+
+    // ---------------------------------------------------------------- helpers
+    function $(id) {
+        return document.getElementById(id);
+    }
+
+    /**
+     * Wires a handler only if the element is actually on the page.
+     *
+     * The whole editor runs from one script, so a plain `$('x').onclick = ...`
+     * on a button that was removed from the markup throws before boot() ever
+     * runs and the page comes up blank. This keeps a missing control harmless.
+     */
+    function on(id, event, handler) {
+        const element = $(id);
+        if (element) element[event] = handler;
+        return !!element;
+    }
+
+    function escapeHtml(value) {
+        return String(value === null || value === undefined ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toast(message, type = 'info') {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const div = document.createElement('div');
+        div.className = `toast ${type}`;
+        div.textContent = message;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3500);
+    }
+
+    async function api(path, options = {}) {
+        const response = await fetch(path, Object.assign({
+            headers: { 'Content-Type': 'application/json' }
+        }, options));
+
+        if (response.status === 401) {
+            showLogin();
+            throw new Error('Neprihlásený');
+        }
+
+        const text = await response.text();
+        let data = null;
+        if (text) {
+            try {
+                data = JSON.parse(text);
+            } catch (error) {
+                throw new Error('Server vrátil neplatnú odpoveď');
+            }
+        }
+        if (!response.ok) {
+            const error = new Error((data && (data.error || data.message)) || `HTTP ${response.status}`);
+            error.payload = data;
+            throw error;
+        }
+        return data;
+    }
+
+    function problemsHtml(errors = [], warnings = []) {
+        const row = (item, kind) => {
+            const where = item.index >= 0 ? `Slide ${item.index + 1}:` : 'Kvíz:';
+            return `<div class="problem ${kind}"><span class="where">${where}</span>${escapeHtml(item.message)}</div>`;
+        };
+        return [...errors.map(item => row(item, 'error')), ...warnings.map(item => row(item, 'warning'))].join('');
+    }
+
+    // ------------------------------------------------------------------ login
+    function showLogin() {
+        $('loginView').style.display = 'block';
+        $('appView').style.display = 'none';
+    }
+
+    function showApp() {
+        $('loginView').style.display = 'none';
+        $('appView').style.display = 'block';
+    }
+
+    on('loginButton', 'onclick', async () => {
+        $('loginError').innerHTML = '';
+        try {
+            const data = await api('/api/admin/login', {
+                method: 'POST',
+                body: JSON.stringify({
+                    username: $('username').value,
+                    password: $('password').value
+                })
+            });
+            if (data.success) {
+                $('password').value = '';
+                await boot();
+            }
+        } catch (error) {
+            $('loginError').innerHTML = `<div class="problem error">${escapeHtml(error.message)}</div>`;
+        }
+    });
+
+    ['username', 'password'].forEach(id => {
+        $(id).addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') $('loginButton').click();
+        });
+    });
+
+    on('passwordButton', 'onclick', async () => {
+        const currentPassword = prompt('Súčasné heslo:');
+        if (currentPassword === null) return;
+        const newPassword = prompt('Nové heslo (aspoň 4 znaky):');
+        if (!newPassword) return;
+
+        try {
+            await api('/api/admin/password', {
+                method: 'POST',
+                body: JSON.stringify({ currentPassword, newPassword })
+            });
+            toast('Heslo zmenené', 'success');
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    });
+
+    on('logoutButton', 'onclick', async () => {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        showLogin();
+    });
+
+    // ------------------------------------------------------------------- tabs
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.admin-tab').forEach(other => other.classList.remove('active'));
+            document.querySelectorAll('.admin-panel').forEach(panel => panel.classList.remove('active'));
+            tab.classList.add('active');
+            $(`panel-${tab.dataset.tab}`).classList.add('active');
+            if (tab.dataset.tab === 'history') loadHistory();
+            if (tab.dataset.tab === 'users') loadUsers();
+            if (tab.dataset.tab === 'look') renderLook();
+        };
+    });
+
+    function openTab(name) {
+        const tab = document.querySelector(`.admin-tab[data-tab="${name}"]`);
+        if (tab) tab.click();
+    }
+
+    // ---------------------------------------------------------------- quizzes
+    async function loadQuizzes() {
+        const data = await api('/api/admin/quizzes');
+        state.quizzes = data.quizzes;
+        state.activeQuizId = data.activeQuizId;
+        state.liveInProgress = !!data.quizInProgress;
+        state.canSeeAll = !!data.canSeeAll;
+        renderQuizzes();
+    }
+
+    // ----------------------------------------------------------------- shares
+    async function openShareModal(quizId) {
+        const quiz = state.quizzes.find(item => item.id === quizId);
+        state.shareQuizId = quizId;
+
+        try {
+            const [shares, people] = await Promise.all([
+                api(`/api/admin/quizzes/${quizId}/shares`),
+                api('/api/admin/people')
+            ]);
+            state.people = people.people;
+            $('shareQuizName').textContent = quiz ? quiz.name : `#${quizId}`;
+            renderShares(shares.shares, shares.ownerId);
+            $('shareModal').classList.add('show');
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function renderShares(shares, ownerId) {
+        const current = new Set(shares.map(share => share.user_id));
+
+        $('shareList').innerHTML = shares.length === 0
+            ? '<p class="hint">Zatiaľ nikomu sprístupnený.</p>'
+            : shares.map(share => `
+                <div class="quiz-row" style="padding: 10px 14px;">
+                    <div class="quiz-main">
+                        <div class="quiz-name" style="font-size: 1.05rem;">${escapeHtml(share.username)}</div>
+                        <div class="quiz-meta">${share.can_edit ? 'môže spustiť aj upravovať' : 'môže len spustiť'}</div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn small ghost" data-level="${share.user_id}" data-edit="${share.can_edit ? '0' : '1'}">
+                            ${share.can_edit ? 'Obmedziť na spustenie' : 'Povoliť úpravy'}
+                        </button>
+                        <button class="btn small danger" data-unshare="${share.user_id}">Odobrať</button>
+                    </div>
+                </div>
+            `).join('');
+
+        // Only people who do not already have it, and never the owner.
+        const options = state.people
+            .filter(person => !current.has(person.id) && person.id !== ownerId)
+            .map(person => `<option value="${person.id}">${escapeHtml(person.username)}</option>`)
+            .join('');
+
+        $('sharePerson').innerHTML = options || '<option value="">(nikto ďalší)</option>';
+        $('shareAddButton').disabled = !options;
+
+        $('shareList').querySelectorAll('[data-unshare]').forEach(button => {
+            button.onclick = () => changeShare('DELETE', button.dataset.unshare);
+        });
+        $('shareList').querySelectorAll('[data-level]').forEach(button => {
+            button.onclick = () => changeShare('POST', button.dataset.level, button.dataset.edit === '1');
+        });
+    }
+
+    async function changeShare(method, userId, canEdit) {
+        const quizId = state.shareQuizId;
+        try {
+            const data = method === 'DELETE'
+                ? await api(`/api/admin/quizzes/${quizId}/shares/${userId}`, { method: 'DELETE' })
+                : await api(`/api/admin/quizzes/${quizId}/shares`, {
+                    method: 'POST', body: JSON.stringify({ userId: Number(userId), canEdit })
+                });
+            const quiz = state.quizzes.find(item => item.id === quizId);
+            renderShares(data.shares, quiz ? quiz.owner_id : null);
+            await loadQuizzes();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    on('shareAddButton', 'onclick', () => {
+        const userId = $('sharePerson').value;
+        if (!userId) return;
+        changeShare('POST', userId, $('shareLevel').value === 'edit');
+    });
+
+    on('shareCloseButton', 'onclick', () => $('shareModal').classList.remove('show'));
+
+    // ------------------------------------------------------------------ users
+    async function loadUsers() {
+        try {
+            const data = await api('/api/admin/users');
+            const list = $('userList');
+
+            list.innerHTML = data.users.map(user => {
+                const isMe = user.id === data.me;
+                return `
+                    <div class="quiz-row">
+                        <div class="quiz-main">
+                            <div class="quiz-name">${escapeHtml(user.username)}${isMe ? '<span class="badge">TY</span>' : ''}</div>
+                            <div class="quiz-meta">${user.role === 'admin' ? 'admin' : 'používateľ'} · ${user.quiz_count} kvízov · od ${new Date(user.created_at).toLocaleDateString('sk-SK')}</div>
+                        </div>
+                        <div class="btn-row">
+                            <button class="btn small ghost" data-pw="${user.id}">Zmeniť heslo</button>
+                            <button class="btn small ghost" data-role="${user.id}" data-next="${user.role === 'admin' ? 'user' : 'admin'}">
+                                ${user.role === 'admin' ? 'Spraviť používateľom' : 'Spraviť adminom'}
+                            </button>
+                            ${isMe ? '' : `<button class="btn small danger" data-deluser="${user.id}">Zmazať</button>`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            list.querySelectorAll('[data-pw]').forEach(button => {
+                button.onclick = async () => {
+                    const password = prompt('Nové heslo pre tento účet (aspoň 4 znaky):');
+                    if (!password) return;
+                    try {
+                        await api(`/api/admin/users/${button.dataset.pw}/password`, {
+                            method: 'POST', body: JSON.stringify({ password })
+                        });
+                        toast('Heslo nastavené', 'success');
+                    } catch (error) {
+                        toast(error.message, 'error');
+                    }
+                };
+            });
+
+            list.querySelectorAll('[data-role]').forEach(button => {
+                button.onclick = async () => {
+                    try {
+                        await api(`/api/admin/users/${button.dataset.role}/role`, {
+                            method: 'POST', body: JSON.stringify({ role: button.dataset.next })
+                        });
+                        toast('Rola zmenená', 'success');
+                        loadUsers();
+                    } catch (error) {
+                        toast(error.message, 'error');
+                    }
+                };
+            });
+
+            list.querySelectorAll('[data-deluser]').forEach(button => {
+                button.onclick = async () => {
+                    if (!confirm('Zmazať tento účet?')) return;
+                    try {
+                        await api(`/api/admin/users/${button.dataset.deluser}`, { method: 'DELETE' });
+                        toast('Účet zmazaný', 'success');
+                        loadUsers();
+                    } catch (error) {
+                        toast(error.message, 'error');
+                    }
+                };
+            });
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    on('createUserButton', 'onclick', async () => {
+        $('userProblems').innerHTML = '';
+        try {
+            await api('/api/admin/users', {
+                method: 'POST',
+                body: JSON.stringify({
+                    username: $('newUserName').value,
+                    password: $('newUserPassword').value,
+                    role: $('newUserRole').value
+                })
+            });
+            toast('Účet vytvorený', 'success');
+            $('newUserName').value = '';
+            $('newUserPassword').value = '';
+            loadUsers();
+        } catch (error) {
+            $('userProblems').innerHTML = `<div class="problem error">${escapeHtml(error.message)}</div>`;
+        }
+    });
+
+    function renderQuizzes() {
+        const list = $('quizList');
+        if (state.quizzes.length === 0) {
+            list.innerHTML = '<p class="hint">Žiadne kvízy. Vytvor nový alebo importuj JSON.</p>';
+            return;
+        }
+
+        list.innerHTML = state.quizzes.map(quiz => {
+            const isActive = quiz.id === state.activeQuizId;
+            const isMine = quiz.owner_id === state.user.id;
+            // The owner is worth naming whenever the quiz is not simply yours.
+            const owner = (state.canSeeAll || quiz.sharedWithMe)
+                ? ` · ${escapeHtml(quiz.owner_name || 'bez vlastníka')}`
+                : '';
+            // Owner and admin manage the quiz; a share only grants what it says.
+            const canManage = isMine || state.canSeeAll;
+            const canEdit = canManage || quiz.shareCanEdit;
+
+            const badges = (isActive ? '<span class="badge">AKTÍVNY</span>' : '')
+                + (quiz.sharedWithMe
+                    ? `<span class="badge" style="background:rgba(74,158,255,0.25);color:#9ecbff">${quiz.shareCanEdit ? 'ZDIEĽANÝ – ÚPRAVY' : 'ZDIEĽANÝ – SPUSTENIE'}</span>`
+                    : '')
+                + (canManage && quiz.shareCount > 0
+                    ? `<span class="badge" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.7)">ZDIEĽANÝ ${quiz.shareCount}×</span>`
+                    : '');
+
+            return `
+                <div class="quiz-row ${isActive ? 'is-active' : ''}">
+                    <div class="quiz-main">
+                        <div class="quiz-name">${escapeHtml(quiz.name)}${badges}</div>
+                        <div class="quiz-meta">${quiz.slideCount} slidov · ${quiz.questionCount} otázok${owner}${quiz.description ? ' · ' + escapeHtml(quiz.description) : ''}</div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn small" data-edit="${quiz.id}">${canEdit ? 'Editovať' : 'Pozrieť'}</button>
+                        ${isActive ? '' : `<button class="btn small primary" data-activate="${quiz.id}">Aktivovať</button>`}
+                        ${canManage ? `<button class="btn small ghost" data-share="${quiz.id}">Sprístupniť</button>` : ''}
+                        <button class="btn small ghost" data-duplicate="${quiz.id}">Duplikovať</button>
+                        <a class="btn small ghost" href="/api/admin/quizzes/${quiz.id}/export">Export</a>
+                        ${canManage ? `<button class="btn small danger" data-delete="${quiz.id}">Zmazať</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        list.querySelectorAll('[data-share]').forEach(button => {
+            button.onclick = () => openShareModal(Number(button.dataset.share));
+        });
+
+        list.querySelectorAll('[data-edit]').forEach(button => {
+            button.onclick = () => openQuiz(Number(button.dataset.edit));
+        });
+        list.querySelectorAll('[data-activate]').forEach(button => {
+            button.onclick = () => activateQuiz(Number(button.dataset.activate));
+        });
+        list.querySelectorAll('[data-duplicate]').forEach(button => {
+            button.onclick = () => duplicateQuiz(Number(button.dataset.duplicate));
+        });
+        list.querySelectorAll('[data-delete]').forEach(button => {
+            button.onclick = () => deleteQuiz(Number(button.dataset.delete));
+        });
+    }
+
+    async function activateQuiz(id) {
+        try {
+            const data = await api('/api/admin/active-quiz', {
+                method: 'POST',
+                body: JSON.stringify({ quizId: id })
+            });
+            toast(`Aktívny kvíz: ${data.quiz.name} · kód hry ${data.pin}`, 'success');
+            await loadQuizzes();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function duplicateQuiz(id) {
+        try {
+            await api(`/api/admin/quizzes/${id}/duplicate`, { method: 'POST' });
+            toast('Kvíz zduplikovaný', 'success');
+            await loadQuizzes();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function deleteQuiz(id) {
+        const quiz = state.quizzes.find(item => item.id === id);
+        if (!confirm(`Zmazať kvíz "${quiz ? quiz.name : id}"? Toto sa nedá vrátiť.`)) return;
+        try {
+            await api(`/api/admin/quizzes/${id}`, { method: 'DELETE' });
+            toast('Kvíz zmazaný', 'success');
+            if (state.quiz && state.quiz.id === id) {
+                state.quiz = null;
+                state.selected = -1;
+            }
+            await loadQuizzes();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    on('newQuizButton', 'onclick', async () => {
+        const name = prompt('Názov nového kvízu:', 'Nový kvíz');
+        if (!name) return;
+        try {
+            const data = await api('/api/admin/quizzes', {
+                method: 'POST',
+                body: JSON.stringify({ name, slides: [{ type: 'title', content: name }] })
+            });
+            await loadQuizzes();
+            openQuiz(data.quiz.id);
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    });
+
+    // ----------------------------------------------------------------- import
+    on('importButton', 'onclick', () => $('importFile').click());
+
+    on('importFile', 'onchange', (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            $('importText').value = reader.result;
+            if (!$('importName').value) {
+                $('importName').value = file.name.replace(/\.json$/i, '');
+            }
+            toast(`Súbor ${file.name} načítaný - skontroluj a stlač Importovať`, 'info');
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    });
+
+    on('importTextButton', 'onclick', async () => {
+        const raw = $('importText').value.trim();
+        $('importProblems').innerHTML = '';
+        if (!raw) return toast('Vlož JSON alebo vyber súbor', 'error');
+
+        try {
+            const data = await api('/api/admin/quizzes/import', {
+                method: 'POST',
+                body: JSON.stringify({ json: raw, name: $('importName').value.trim() || undefined })
+            });
+            toast(`Importovaných ${data.slideCount} slidov`, 'success');
+            if (data.warnings && data.warnings.length) {
+                $('importProblems').innerHTML = problemsHtml([], data.warnings);
+            }
+            $('importText').value = '';
+            $('importName').value = '';
+            await loadQuizzes();
+            openQuiz(data.quiz.id);
+        } catch (error) {
+            const payload = error.payload || {};
+            $('importProblems').innerHTML =
+                `<div class="problem error">${escapeHtml(error.message)}</div>` +
+                problemsHtml(payload.errors || [], payload.warnings || []);
+            toast('Import sa nepodaril', 'error');
+        }
+    });
+
+    // ----------------------------------------------------------------- editor
+    async function openQuiz(id, { switchTab = true } = {}) {
+        try {
+            const quiz = await api(`/api/admin/quizzes/${id}`);
+            state.quiz = quiz;
+            state.selected = quiz.slides.length > 0 ? 0 : -1;
+            state.problems = { errors: [], warnings: [] };
+            state.dirty = false;
+            $('quizName').value = quiz.name;
+            $('quizDescription').value = quiz.description || '';
+            theme = null;
+            renderSlideList();
+            renderSlideEditor();
+            renderEditorMeta();
+            $('quizProblems').innerHTML = '';
+            if (switchTab) openTab('editor');
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function renderEditorMeta() {
+        if (!state.quiz) return;
+        const questions = state.quiz.slides.filter(slide => slide.type === 'question').length;
+        $('editorMeta').textContent =
+            `${state.quiz.slides.length} slidov · ${questions} otázok${state.dirty ? ' · neuložené zmeny' : ''}`;
+    }
+
+    function slideLabel(slide, index) {
+        if (slide.type === 'question') {
+            return slide.question || (slide.image ? '(obrázková otázka)' : '(bez textu)');
+        }
+        if (slide.type === 'check_answers') return `Vyhodnotenie (${slide.scope === 'final' ? 'celé' : 'kolo'})`;
+        if (slide.type === 'results') return 'Výsledky';
+        return `${slide.content || '(bez textu)'}`;
+    }
+
+    function errorIndexes() {
+        return new Set((state.problems.errors || []).map(item => item.index));
+    }
+
+    function renumberQuestions() {
+        if (!state.quiz) return;
+        const isRoundTitle = (slide) =>
+            slide && slide.type === 'title' && slide.content && /\b(kolo|vlna)\b/i.test(slide.content);
+        let n = 0;
+        state.quiz.slides.forEach(slide => {
+            if (isRoundTitle(slide)) n = 0;
+            else if (slide.type === 'question') slide.question_number = ++n;
+        });
+    }
+
+    function renderSlideList() {
+        const list = $('slideList');
+        if (!state.quiz) {
+            list.innerHTML = '';
+            return;
+        }
+        renumberQuestions();
+        const bad = errorIndexes();
+
+        list.innerHTML = state.quiz.slides.map((slide, index) => {
+            const kind = slide.type === 'question' ? 'question'
+                : slide.type === 'check_answers' ? 'check'
+                : slide.type === 'results' ? 'results' : 'title';
+            return `
+                <div class="slide-item kind-${kind} ${index === state.selected ? 'selected' : ''} ${bad.has(index) ? 'has-error' : ''}"
+                     draggable="true" data-index="${index}">
+                    <span class="num">${slide.type === 'question' ? slide.question_number : ''}</span>
+                    <span class="txt">${escapeHtml(slideLabel(slide, index))}</span>
+                </div>
+            `;
+        }).join('');
+
+        list.querySelectorAll('.slide-item').forEach(item => {
+            item.onclick = () => {
+                state.selected = Number(item.dataset.index);
+                renderSlideList();
+                renderSlideEditor();
+            };
+        });
+
+        wireDragAndDrop(list);
+    }
+
+    /**
+     * Reordering by dragging the row itself: a line shows where it will land.
+     * The arrow buttons in the slide form still work, for a precise nudge or a
+     * keyboard.
+     */
+    function wireDragAndDrop(list) {
+        let from = -1;
+
+        const clearMarks = () => list.querySelectorAll('.slide-item')
+            .forEach(item => item.classList.remove('drop-before', 'drop-after', 'dragging'));
+
+        list.querySelectorAll('.slide-item').forEach(item => {
+            item.addEventListener('dragstart', (event) => {
+                from = Number(item.dataset.index);
+                item.classList.add('dragging');
+                event.dataTransfer.effectAllowed = 'move';
+                // Firefox refuses to start a drag without payload.
+                event.dataTransfer.setData('text/plain', String(from));
+            });
+
+            item.addEventListener('dragend', clearMarks);
+
+            item.addEventListener('dragover', (event) => {
+                event.preventDefault();
+                const box = item.getBoundingClientRect();
+                const after = event.clientY > box.top + box.height / 2;
+                item.classList.toggle('drop-after', after);
+                item.classList.toggle('drop-before', !after);
+            });
+
+            item.addEventListener('dragleave', () => {
+                item.classList.remove('drop-before', 'drop-after');
+            });
+
+            item.addEventListener('drop', (event) => {
+                event.preventDefault();
+                const box = item.getBoundingClientRect();
+                const over = Number(item.dataset.index);
+                let to = event.clientY > box.top + box.height / 2 ? over + 1 : over;
+                if (from < to) to--;
+                clearMarks();
+                if (from < 0 || to === from) return;
+                moveSlide(from, to);
+                from = -1;
+            });
+        });
+    }
+
+    document.querySelectorAll('[data-add]').forEach(button => {
+        button.onclick = () => {
+            if (!state.quiz) return toast('Najprv otvor kvíz', 'error');
+            const type = button.dataset.add;
+            const blank = {
+                title: { type: 'title', content: 'Nový titul' },
+                question: {
+                    type: 'question', question: '', question_type: 'multiple_choice',
+                    options: ['', '', '', ''], correct_answer: '', time_limit: 20
+                },
+                check_answers: { type: 'check_answers', content: 'Vyhodnotenie odpovedí', scope: 'round' },
+                results: { type: 'results', content: 'Výsledky' }
+            }[type];
+
+            const at = state.selected >= 0 ? state.selected + 1 : state.quiz.slides.length;
+            state.quiz.slides.splice(at, 0, JSON.parse(JSON.stringify(blank)));
+            state.selected = at;
+            state.dirty = true;
+            renderSlideList();
+            renderSlideEditor();
+            renderEditorMeta();
+        };
+    });
+
+    function moveSlide(from, to) {
+        if (to < 0 || to >= state.quiz.slides.length) return;
+        const [slide] = state.quiz.slides.splice(from, 1);
+        state.quiz.slides.splice(to, 0, slide);
+        state.selected = to;
+        state.dirty = true;
+        renderSlideList();
+        renderSlideEditor();
+    }
+
+    function deleteSlide(index) {
+        if (!confirm(`Zmazať slide ${index + 1}?`)) return;
+        state.quiz.slides.splice(index, 1);
+        state.selected = Math.min(index, state.quiz.slides.length - 1);
+        state.dirty = true;
+        renderSlideList();
+        renderSlideEditor();
+        renderEditorMeta();
+    }
+
+    function currentSlide() {
+        if (!state.quiz || state.selected < 0) return null;
+        return state.quiz.slides[state.selected] || null;
+    }
+
+    function setField(key, value) {
+        const slide = currentSlide();
+        if (!slide) return;
+        if (value === '' || value === null || value === undefined) {
+            delete slide[key];
+        } else {
+            slide[key] = value;
+        }
+        state.dirty = true;
+        renderSlideList();
+        renderEditorMeta();
+    }
+
+    function questionTypeInfo(id) {
+        if (!state.schema) return null;
+        return state.schema.questionTypes.find(type => type.id === id) || null;
+    }
+
+    function renderSlideEditor() {
+        const container = $('slideEditor');
+        const slide = currentSlide();
+
+        if (!slide) {
+            container.innerHTML = '<p class="hint">Vyber slide zo zoznamu alebo pridaj nový.</p>';
+            return;
+        }
+
+        const nav = `
+            <div class="slide-nav">
+                <span class="where">Slide ${state.selected + 1} / ${state.quiz.slides.length}</span>
+                <button class="btn small ghost" id="moveUp" title="Posunúť vyššie">↑</button>
+                <button class="btn small ghost" id="moveDown" title="Posunúť nižšie">↓</button>
+                <button class="btn small ghost" id="dupSlide">Duplikovať</button>
+                <button class="btn small danger" id="delSlide">Zmazať</button>
+            </div>
+            <div class="field">
+                <label for="slideType">Typ slidu</label>
+                <select id="slideType">
+                    <option value="title">Titul / nadpis</option>
+                    <option value="question">Otázka</option>
+                    <option value="check_answers">Vyhodnotenie odpovedí</option>
+                    <option value="results">Výsledky</option>
+                </select>
+            </div>
+        `;
+
+        let body = '';
+
+        if (slide.type === 'title') {
+            body = `
+                <div class="field">
+                    <label for="f_content">Text</label>
+                    <input type="text" id="f_content" value="${escapeHtml(slide.content || '')}">
+                </div>
+            `;
+        } else if (slide.type === 'check_answers') {
+            body = `
+                <div class="field">
+                    <label for="f_content">Nadpis</label>
+                    <input type="text" id="f_content" value="${escapeHtml(slide.content || '')}">
+                </div>
+                <div class="field">
+                    <label for="f_scope">Rozsah</label>
+                    <select id="f_scope">
+                        <option value="round" ${slide.scope !== 'final' ? 'selected' : ''}>Len aktuálne kolo</option>
+                        <option value="final" ${slide.scope === 'final' ? 'selected' : ''}>Všetky otázky</option>
+                    </select>
+                </div>
+            `;
+        } else if (slide.type === 'results') {
+            body = `
+                <div class="field">
+                    <label for="f_content">Nadpis</label>
+                    <input type="text" id="f_content" value="${escapeHtml(slide.content || '')}">
+                </div>
+            `;
+        } else if (slide.type === 'question') {
+            body = renderQuestionFields(slide);
+        }
+
+        container.innerHTML = nav + body;
+        wireSlideEditor(slide);
+    }
+
+    /** One collapsible section of the slide form. */
+    function group(title, body, { open = true, tag = '' } = {}) {
+        return `
+            <details class="form-group" ${open ? 'open' : ''}>
+                <summary>${escapeHtml(title)}${tag ? `<span class="tag">${escapeHtml(tag)}</span>` : ''}</summary>
+                <div class="form-group__body">${body}</div>
+            </details>
+        `;
+    }
+
+    function renderQuestionFields(slide) {
+        const types = (state.schema ? state.schema.questionTypes : []).map(type =>
+            `<option value="${type.id}" ${slide.question_type === type.id ? 'selected' : ''}>${escapeHtml(type.label)}</option>`
+        ).join('');
+
+        const info = questionTypeInfo(slide.question_type);
+        const optionsAllowed = !info || info.optionsAllowed;
+        const needsImage = info && info.needsImage;
+        const needsAudio = info && info.needsAudio;
+        const hasOptions = Array.isArray(slide.options) && slide.options.length > 0;
+
+        let html = group('Otázka', `
+            <div class="field">
+                <label for="f_question">Text otázky</label>
+                <textarea id="f_question">${escapeHtml(slide.question || '')}</textarea>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="f_question_type">Typ otázky</label>
+                    <select id="f_question_type">${types}</select>
+                </div>
+                <div class="field" style="flex: 0 0 160px;">
+                    <label for="f_time_limit">Čas na odpoveď (s)</label>
+                    <input type="number" id="f_time_limit" min="0" value="${slide.time_limit || ''}"
+                           placeholder="bez limitu">
+                </div>
+            </div>
+        `);
+
+        let answers = '';
+
+        if (optionsAllowed) {
+            const lines = (slide.options || []).map((option, index) => `
+                <div class="option-line ${option && option === slide.correct_answer ? 'correct' : ''}">
+                    <input type="text" data-option="${index}" value="${escapeHtml(option)}" placeholder="Možnosť ${index + 1}">
+                    <label class="mark">
+                        <input type="radio" name="correctOption" data-correct="${index}"
+                               ${option && option === slide.correct_answer ? 'checked' : ''}> správna
+                    </label>
+                    <button class="btn small danger" data-removeoption="${index}">×</button>
+                </div>
+            `).join('');
+
+            answers += `
+                <div class="field">
+                    <label>Možnosti${info && info.needsOptions ? '' : ' (nepovinné)'}</label>
+                    <div class="option-editor">
+                        ${lines || '<p class="hint">Žiadne možnosti.</p>'}
+                    </div>
+                    <div class="btn-row" style="margin-top: 8px;">
+                        <button class="btn small" id="addOption">+ Možnosť</button>
+                        ${hasOptions ? '<button class="btn small ghost" id="shuffleOptions">Zamiešať</button>' : ''}
+                        ${hasOptions ? '<button class="btn small ghost" id="clearOptions">Zmazať všetky</button>' : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        answers += `
+            <div class="field">
+                <label for="f_correct_answer">Správna odpoveď</label>
+                <input type="text" id="f_correct_answer" value="${escapeHtml(slide.correct_answer || '')}">
+            </div>
+            <div class="field">
+                <label for="f_accepted">Uznávané odpovede navyše</label>
+                <input type="text" id="f_accepted" value="${escapeHtml((slide.accepted_answers || []).join(', '))}"
+                       placeholder="China, Čína">
+            </div>
+        `;
+
+        html += group('Odpovede', answers);
+
+        const wants = (key) => slide[key] !== undefined && slide[key] !== null;
+
+        let media = '';
+        if (needsImage || wants('image')) media += mediaField('f_image', 'Obrázok', slide.image, 'images');
+        if (slide.question_type === 'silhouette_image' || wants('reveal_image')) {
+            media += mediaField('f_reveal_image', 'Obrázok po odhalení', slide.reveal_image, 'images');
+        }
+        if (needsAudio || wants('audio')) {
+            media += mediaField('f_audio', 'Zvuk', slide.audio, 'audio');
+            media += `
+                <div class="field">
+                    <label for="f_audio_duration">Dĺžka zvuku (s)</label>
+                    <input type="number" id="f_audio_duration" min="0" value="${slide.audio_duration || ''}">
+                </div>
+            `;
+        }
+
+        const adders = [];
+        if (!needsImage && !wants('image')) adders.push('<button class="btn small ghost" id="addImage">+ Obrázok</button>');
+        if (!needsAudio && !wants('audio')) adders.push('<button class="btn small ghost" id="addAudio">+ Zvuk</button>');
+        if (adders.length) media += `<div class="btn-row">${adders.join('')}</div>`;
+
+        const hasMedia = wants('image') || wants('audio') || wants('reveal_image');
+        html += group('Médiá', media, { open: hasMedia, tag: hasMedia ? '' : 'prázdne' });
+
+        html += group('Detaily', `
+            <div class="field">
+                <label for="f_explanation">Vysvetlenie pri odhalení</label>
+                <textarea id="f_explanation">${escapeHtml(slide.explanation || '')}</textarea>
+            </div>
+        `, { open: !!slide.explanation, tag: slide.explanation ? '' : 'prázdne' });
+
+        return html;
+    }
+
+    function mediaField(id, label, value, kind) {
+        const files = state.schema ? (state.schema.media[kind] || []) : [];
+        const picker = kind === 'images'
+            ? `<div class="media-picker">${files.map(file => `
+                    <div class="media-thumb ${file === value ? 'selected' : ''}" data-pick="${escapeHtml(file)}" data-target="${id}">
+                        <img src="/${escapeHtml(file)}" alt="" loading="lazy">
+                        <div class="name" title="${escapeHtml(file)}">${escapeHtml(file.split('/').pop())}</div>
+                    </div>`).join('')}</div>`
+            : `<select data-audiopick="${id}">
+                    <option value="">- vyber -</option>
+                    ${files.map(file => `<option value="${escapeHtml(file)}" ${file === value ? 'selected' : ''}>${escapeHtml(file)}</option>`).join('')}
+               </select>`;
+
+        const accept = kind === 'images' ? 'image/*' : 'audio/*';
+
+        return `
+            <div class="field">
+                <label for="${id}">${label}</label>
+                <input type="text" id="${id}" value="${escapeHtml(value || '')}" placeholder="img/... alebo https://...">
+                <div class="dropzone" data-drop="${id}" data-kind="${kind}">
+                    <button class="btn small" data-upload="${id}">Nahrať súbor</button>
+                    <span class="hint">alebo sem presuň súbor</span>
+                    <input type="file" accept="${accept}" data-file="${id}" style="display: none;">
+                </div>
+                ${files.length ? picker : ''}
+            </div>
+        `;
+    }
+
+    /**
+     * Sends a picture or a sound to the server as a data URL, so no multipart
+     * handling is needed anywhere. The server decides what it really is.
+     */
+    async function uploadMedia(file, targetId) {
+        if (!file) return;
+        const zone = document.querySelector(`[data-drop="${targetId}"]`);
+        if (zone) zone.classList.add('is-busy');
+
+        try {
+            const data = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Súbor sa nepodarilo prečítať.'));
+                reader.readAsDataURL(file);
+            });
+
+            const result = await api('/api/admin/media', {
+                method: 'POST',
+                body: JSON.stringify({ name: file.name, data })
+            });
+
+            // The gallery is part of the schema the editor was handed at boot.
+            if (state.schema && result.media) state.schema.media = result.media;
+
+            const target = $(targetId);
+            if (target) {
+                target.value = result.path;
+                target.dispatchEvent(new Event('input'));
+            }
+            toast('Nahraté', 'success');
+            renderSlideEditor();
+        } catch (error) {
+            toast(error.message, 'error');
+            if (zone) zone.classList.remove('is-busy');
+        }
+    }
+
+    function wireSlideEditor(slide) {
+        $('moveUp').onclick = () => moveSlide(state.selected, state.selected - 1);
+        $('moveDown').onclick = () => moveSlide(state.selected, state.selected + 1);
+        $('delSlide').onclick = () => deleteSlide(state.selected);
+        $('dupSlide').onclick = () => {
+            state.quiz.slides.splice(state.selected + 1, 0, JSON.parse(JSON.stringify(slide)));
+            state.selected++;
+            state.dirty = true;
+            renderSlideList();
+            renderSlideEditor();
+            renderEditorMeta();
+        };
+
+        on('shuffleOptions', 'onclick', () => {
+            if (!shuffleOptionsOf(slide)) return;
+            state.dirty = true;
+            renderSlideEditor();
+            toast('Možnosti zamiešané', 'success');
+        });
+
+        const typeSelect = $('slideType');
+        typeSelect.value = slide.type;
+        typeSelect.onchange = () => {
+            const next = typeSelect.value;
+            const blank = {
+                title: { type: 'title', content: slide.content || slide.question || 'Nový titul' },
+                question: {
+                    type: 'question', question: slide.content || '', question_type: 'multiple_choice',
+                    options: ['', '', '', ''], correct_answer: '', time_limit: 20
+                },
+                check_answers: { type: 'check_answers', content: 'Vyhodnotenie odpovedí', scope: 'round' },
+                results: { type: 'results', content: 'Výsledky' }
+            }[next];
+            state.quiz.slides[state.selected] = blank;
+            state.dirty = true;
+            renderSlideList();
+            renderSlideEditor();
+            renderEditorMeta();
+        };
+
+        const bindText = (id, key) => {
+            const element = $(id);
+            if (element) element.oninput = () => setField(key, element.value);
+        };
+        const bindNumber = (id, key) => {
+            const element = $(id);
+            if (element) {
+                element.oninput = () => {
+                    const value = element.value === '' ? '' : Number(element.value);
+                    setField(key, value === '' || !Number.isFinite(value) || value <= 0 ? '' : value);
+                };
+            }
+        };
+
+        bindText('f_content', 'content');
+        bindText('f_question', 'question');
+        bindText('f_correct_answer', 'correct_answer');
+        bindText('f_explanation', 'explanation');
+        bindText('f_image', 'image');
+        bindText('f_reveal_image', 'reveal_image');
+        bindText('f_audio', 'audio');
+        bindNumber('f_time_limit', 'time_limit');
+        bindNumber('f_audio_duration', 'audio_duration');
+
+        const scope = $('f_scope');
+        if (scope) scope.onchange = () => setField('scope', scope.value);
+
+        const accepted = $('f_accepted');
+        if (accepted) {
+            accepted.oninput = () => {
+                const list = accepted.value.split(',').map(item => item.trim()).filter(Boolean);
+                setField('accepted_answers', list.length ? list : '');
+            };
+        }
+
+        const questionType = $('f_question_type');
+        if (questionType) {
+            questionType.onchange = () => {
+                slide.question_type = questionType.value;
+                const info = questionTypeInfo(slide.question_type);
+                if (info && info.needsOptions && (!slide.options || slide.options.length === 0)) {
+                    slide.options = ['', '', '', ''];
+                }
+                if (info && !info.optionsAllowed) delete slide.options;
+                state.dirty = true;
+                renderSlideList();
+                renderSlideEditor();
+            };
+        }
+
+        document.querySelectorAll('[data-option]').forEach(input => {
+            input.oninput = () => {
+                const index = Number(input.dataset.option);
+                const previous = slide.options[index];
+                slide.options[index] = input.value;
+                // Keep the correct answer pointing at the option it was set from.
+                if (previous && slide.correct_answer === previous) slide.correct_answer = input.value;
+                state.dirty = true;
+                renderSlideList();
+                renderEditorMeta();
+            };
+        });
+
+        document.querySelectorAll('[data-correct]').forEach(radio => {
+            radio.onchange = () => {
+                const index = Number(radio.dataset.correct);
+                slide.correct_answer = slide.options[index] || '';
+                state.dirty = true;
+                renderSlideEditor();
+            };
+        });
+
+        document.querySelectorAll('[data-removeoption]').forEach(button => {
+            button.onclick = () => {
+                const index = Number(button.dataset.removeoption);
+                const removed = slide.options[index];
+                slide.options.splice(index, 1);
+                if (slide.correct_answer === removed) slide.correct_answer = '';
+                state.dirty = true;
+                renderSlideEditor();
+                renderSlideList();
+            };
+        });
+
+        const addOption = $('addOption');
+        if (addOption) {
+            addOption.onclick = () => {
+                if (!Array.isArray(slide.options)) slide.options = [];
+                slide.options.push('');
+                state.dirty = true;
+                renderSlideEditor();
+            };
+        }
+
+        const clearOptions = $('clearOptions');
+        if (clearOptions) {
+            clearOptions.onclick = () => {
+                delete slide.options;
+                state.dirty = true;
+                renderSlideEditor();
+                renderSlideList();
+            };
+        }
+
+        const addImage = $('addImage');
+        if (addImage) {
+            addImage.onclick = () => {
+                slide.image = '';
+                renderSlideEditor();
+            };
+        }
+
+        const addAudio = $('addAudio');
+        if (addAudio) {
+            addAudio.onclick = () => {
+                slide.audio = '';
+                renderSlideEditor();
+            };
+        }
+
+        document.querySelectorAll('[data-pick]').forEach(thumb => {
+            thumb.onclick = () => {
+                const target = $(thumb.dataset.target);
+                if (!target) return;
+                target.value = thumb.dataset.pick;
+                target.dispatchEvent(new Event('input'));
+                renderSlideEditor();
+            };
+        });
+
+        document.querySelectorAll('[data-audiopick]').forEach(select => {
+            select.onchange = () => {
+                const target = $(select.dataset.audiopick);
+                if (!target) return;
+                target.value = select.value;
+                target.dispatchEvent(new Event('input'));
+            };
+        });
+
+        document.querySelectorAll('[data-upload]').forEach(button => {
+            button.onclick = () => document.querySelector(`[data-file="${button.dataset.upload}"]`).click();
+        });
+
+        document.querySelectorAll('[data-file]').forEach(input => {
+            input.onchange = () => uploadMedia(input.files[0], input.dataset.file);
+        });
+
+        document.querySelectorAll('[data-drop]').forEach(zone => {
+            zone.addEventListener('dragover', (event) => {
+                event.preventDefault();
+                zone.classList.add('is-over');
+            });
+            zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+            zone.addEventListener('drop', (event) => {
+                event.preventDefault();
+                zone.classList.remove('is-over');
+                const file = event.dataTransfer.files && event.dataTransfer.files[0];
+                if (file) uploadMedia(file, zone.dataset.drop);
+            });
+        });
+    }
+
+    on('quizName', 'oninput', () => {
+        if (state.quiz) {
+            state.quiz.name = $('quizName').value;
+            state.dirty = true;
+            renderEditorMeta();
+        }
+    });
+
+    on('quizDescription', 'oninput', () => {
+        if (state.quiz) {
+            state.quiz.description = $('quizDescription').value;
+            state.dirty = true;
+        }
+    });
+
+    async function validateCurrent() {
+        if (!state.quiz) return null;
+        const data = await api('/api/admin/quizzes/validate', {
+            method: 'POST',
+            body: JSON.stringify({ slides: state.quiz.slides })
+        });
+        state.problems = { errors: data.errors || [], warnings: data.warnings || [] };
+        $('quizProblems').innerHTML = data.valid && state.problems.warnings.length === 0
+            ? '<div class="problem warning" style="border-left-color:#4caf50;background:rgba(76,175,80,0.12)">Kvíz je v poriadku.</div>'
+            : problemsHtml(state.problems.errors, state.problems.warnings);
+        renderSlideList();
+        return data;
+    }
+
+    async function runValidate() {
+        try {
+            const data = await validateCurrent();
+            if (data) toast(data.valid ? 'Kvíz je v poriadku' : `${data.errors.length} chýb`, data.valid ? 'success' : 'error');
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    on('saveQuizButton', 'onclick', async () => {
+        if (!state.quiz) return;
+
+        // Answers are stored against slide positions, so reordering a quiz that
+        // is mid-game would hang old answers on new questions.
+        if (state.quiz.id === state.activeQuizId && state.liveInProgress
+            && !confirm('Tento kvíz práve beží. Zmena poradia slidov môže popliesť už zaznamenané odpovede. Uložiť?')) {
+            return;
+        }
+
+        try {
+            const data = await api(`/api/admin/quizzes/${state.quiz.id}`, {
+                method: 'PUT',
+                body: JSON.stringify({
+                    name: state.quiz.name,
+                    description: state.quiz.description,
+                    slides: state.quiz.slides
+                })
+            });
+            state.quiz = data.quiz;
+            state.dirty = false;
+            state.problems = { errors: [], warnings: data.warnings || [] };
+            $('quizProblems').innerHTML = problemsHtml([], data.warnings || []);
+            renderSlideList();
+            renderEditorMeta();
+            await loadQuizzes();
+            toast('Uložené', 'success');
+        } catch (error) {
+            const payload = error.payload || {};
+            state.problems = { errors: payload.errors || [], warnings: payload.warnings || [] };
+            $('quizProblems').innerHTML =
+                `<div class="problem error">${escapeHtml(error.message)}</div>` +
+                problemsHtml(state.problems.errors, state.problems.warnings);
+            renderSlideList();
+            toast('Neuložené - kvíz obsahuje chyby', 'error');
+        }
+    });
+
+    /**
+     * Your quizzes note alternatives in the explanation ("Uznaj aj: China, NYT").
+     * This lifts them into accepted_answers so scoring honours them automatically.
+     */
+    function acceptFromExplanations() {
+        if (!state.quiz) return;
+        let touched = 0;
+
+        state.quiz.slides.forEach(slide => {
+            if (slide.type !== 'question' || !slide.explanation) return;
+            const match = slide.explanation.match(/uzn[aá]v?a?j?\s*aj\s*:?\s*(.+)/i);
+            if (!match) return;
+
+            const extra = match[1].split(/[,;]/).map(item => item.trim()).filter(Boolean);
+            if (extra.length === 0) return;
+
+            const existing = new Set(slide.accepted_answers || []);
+            extra.forEach(item => existing.add(item));
+            slide.accepted_answers = Array.from(existing);
+            touched++;
+        });
+
+        if (touched === 0) {
+            toast('Nenašiel som žiadne "Uznaj aj:" vo vysvetleniach', 'info');
+            return;
+        }
+        state.dirty = true;
+        renderSlideEditor();
+        renderEditorMeta();
+        toast(`Doplnené u ${touched} otázok - skontroluj a ulož`, 'success');
+    }
+
+    // --------------------------------------------------------------- shuffle
+    /** Fisher-Yates, on a copy of the slice being shuffled. */
+    function shuffled(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    const isRoundTitle = (slide) =>
+        slide && slide.type === 'title' && slide.content && /\b(kolo|vlna)\b/i.test(slide.content);
+
+    /**
+     * Shuffles the question slides inside a range while leaving every other
+     * slide where it is: a round title, a review and the results must keep
+     * their place or the quiz stops making sense.
+     */
+    function shuffleQuestionsIn(from, to) {
+        const slides = state.quiz.slides;
+        const positions = [];
+        for (let i = from; i < to; i++) {
+            if (slides[i] && slides[i].type === 'question') positions.push(i);
+        }
+        if (positions.length < 2) return 0;
+
+        const picked = shuffled(positions.map(index => slides[index]));
+        positions.forEach((index, order) => { slides[index] = picked[order]; });
+        return positions.length;
+    }
+
+    /** The round the selected slide belongs to, as a [from, to) range. */
+    function currentRoundRange() {
+        const slides = state.quiz.slides;
+        let from = 0;
+        for (let i = Math.max(0, state.selected); i >= 0; i--) {
+            if (isRoundTitle(slides[i])) {
+                from = i + 1;
+                break;
+            }
+        }
+        let to = slides.length;
+        for (let i = Math.max(0, state.selected) + 1; i < slides.length; i++) {
+            if (isRoundTitle(slides[i])) {
+                to = i;
+                break;
+            }
+        }
+        return [from, to];
+    }
+
+    function afterShuffle(count, what) {
+        if (count === 0) {
+            toast('Niet čo miešať', 'info');
+            return;
+        }
+        state.dirty = true;
+        renderSlideList();
+        renderSlideEditor();
+        renderEditorMeta();
+        toast(`Zamiešané: ${what} (${count}) - skontroluj a ulož`, 'success');
+    }
+
+    /** Keeps correct_answer intact: only the order of the options changes. */
+    function shuffleOptionsOf(slide) {
+        if (!slide || slide.type !== 'question') return false;
+        if (!Array.isArray(slide.options) || slide.options.length < 2) return false;
+        slide.options = shuffled(slide.options);
+        return true;
+    }
+
+    // ----------------------------------------------------------- tools menu
+    const tools = {
+        validate: runValidate,
+        accept: acceptFromExplanations,
+        describe: () => $('describeModal').classList.add('show'),
+        export: () => {
+            if (state.quiz) window.open(`/api/admin/quizzes/${state.quiz.id}/export`, '_blank');
+        },
+        'shuffle-round': () => {
+            if (!state.quiz) return;
+            const [from, to] = currentRoundRange();
+            afterShuffle(shuffleQuestionsIn(from, to), 'otázky v kole');
+        },
+        'shuffle-all': () => {
+            if (!state.quiz) return;
+            afterShuffle(shuffleQuestionsIn(0, state.quiz.slides.length), 'otázky v kvíze');
+        },
+        'shuffle-options': () => {
+            if (!state.quiz) return;
+            const count = state.quiz.slides.filter(shuffleOptionsOf).length;
+            afterShuffle(count, 'možnosti');
+        }
+    };
+
+    function wireMenu(toggleId, panelId) {
+        const toggle = $(toggleId);
+        const panel = $(panelId);
+        if (!toggle || !panel) return;
+        toggle.onclick = (event) => {
+            event.stopPropagation();
+            document.querySelectorAll('.menu__panel.show').forEach(other => {
+                if (other !== panel) other.classList.remove('show');
+            });
+            panel.classList.toggle('show');
+        };
+        panel.addEventListener('click', (event) => event.stopPropagation());
+    }
+
+    wireMenu('toolsToggle', 'toolsPanel');
+    wireMenu('accountToggle', 'accountPanel');
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.menu__panel.show').forEach(panel => panel.classList.remove('show'));
+    });
+
+    document.querySelectorAll('[data-tool]').forEach(button => {
+        button.onclick = () => {
+            document.querySelectorAll('.menu__panel.show').forEach(panel => panel.classList.remove('show'));
+            const tool = tools[button.dataset.tool];
+            if (tool) tool();
+        };
+    });
+
+    document.querySelectorAll('[data-go]').forEach(button => {
+        button.onclick = () => window.open(button.dataset.go, '_blank');
+    });
+
+    on('describeClose', 'onclick', () => $('describeModal').classList.remove('show'));
+    on('describeDone', 'onclick', () => $('describeModal').classList.remove('show'));
+
+    document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+            event.preventDefault();
+            const save = $('saveQuizButton');
+            if (save) save.click();
+        }
+        if (event.key === 'Escape') {
+            document.querySelectorAll('.menu__panel.show').forEach(panel => panel.classList.remove('show'));
+            document.querySelectorAll('.admin-modal.show').forEach(modal => modal.classList.remove('show'));
+        }
+    });
+
+    // ----------------------------------------------------------- appearance
+    /**
+     * The look is stored on the quiz, so whoever may edit the quiz decides how
+     * it appears on the projector and on the phones. The preview below is the
+     * real stage markup with the same variables, not an approximation.
+     */
+    let theme = null;
+
+    const THEME_FALLBACK = {
+        palette: 'midnight', accent: '#4a9eff', font: 'system', fontScale: 1.25,
+        titleCase: 'none', optionColumns: 'auto', optionStyle: 'cards',
+        showTimer: true, showProgress: true, corners: 'round'
+    };
+
+    const PALETTE_SWATCH = {
+        midnight: '#0e1014', ink: '#07080a', slate: '#21262e',
+        plum: '#20172a', forest: '#14221d', daylight: '#f4f6fa'
+    };
+
+    function themeOptions() {
+        return (state.schema && state.schema.themeOptions) || {
+            palette: [], font: [], titleCase: [], optionColumns: [], optionStyle: [], corners: []
+        };
+    }
+
+    function renderLook() {
+        const controls = $('lookControls');
+        if (!state.quiz) {
+            $('lookQuizName').textContent = 'Vzhľad kvízu';
+            $('lookMeta').textContent = '';
+            controls.innerHTML = '<p class="empty">Najprv otvor kvíz v prehľade.</p>';
+            $('lookPreview').innerHTML = '';
+            return;
+        }
+
+        if (!theme) theme = Object.assign({}, THEME_FALLBACK, state.quiz.theme || {});
+        const options = themeOptions();
+        $('lookQuizName').textContent = state.quiz.name;
+        $('lookMeta').textContent = 'platí pre projektor aj telefóny';
+
+        const select = (key, label) => `
+            <div class="field">
+                <label for="t_${key}">${label}</label>
+                <select id="t_${key}" data-theme="${key}">
+                    ${(options[key] || []).map(option =>
+                        `<option value="${option.id}" ${theme[key] === option.id ? 'selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
+                </select>
+            </div>`;
+
+        const check = (key, label) => `
+            <label class="check"><input type="checkbox" data-theme-check="${key}" ${theme[key] ? 'checked' : ''}> ${label}</label>`;
+
+        controls.innerHTML = `
+            <div class="field">
+                <label>Farebná schéma</label>
+                <div class="swatches">
+                    ${(options.palette || []).map(option => `
+                        <button class="swatch ${theme.palette === option.id ? 'is-active' : ''}"
+                                data-palette="${option.id}" title="${escapeHtml(option.label)}"
+                                style="background: ${PALETTE_SWATCH[option.id] || '#222'}"></button>`).join('')}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="t_accent">Zvýrazňovacia farba</label>
+                    <input type="color" id="t_accent" value="${escapeHtml(theme.accent)}">
+                </div>
+                ${select('font', 'Písmo')}
+            </div>
+
+            <div class="field">
+                <label for="t_fontScale">Veľkosť písma na projektore</label>
+                <div class="range">
+                    <input type="range" id="t_fontScale" min="0.8" max="2.2" step="0.05" value="${theme.fontScale}">
+                    <span class="value" id="t_fontScaleValue">${Math.round(theme.fontScale * 100)} %</span>
+                </div>
+            </div>
+
+            <div class="field-row">
+                ${select('titleCase', 'Nadpisy')}
+                ${select('corners', 'Rohy')}
+            </div>
+
+            <div class="field-row">
+                ${select('optionColumns', 'Možnosti - stĺpce')}
+                ${select('optionStyle', 'Možnosti - štýl')}
+            </div>
+
+            <div class="field">
+                <label>Čo ukazovať na projektore</label>
+                <div class="btn-row">
+                    ${check('showTimer', 'Odpočet')}
+                    ${check('showProgress', 'Číslo slidu')}
+                </div>
+            </div>
+        `;
+
+        controls.querySelectorAll('[data-palette]').forEach(button => {
+            button.onclick = () => {
+                theme.palette = button.dataset.palette;
+                renderLook();
+            };
+        });
+        controls.querySelectorAll('[data-theme]').forEach(element => {
+            element.onchange = () => {
+                theme[element.dataset.theme] = element.value;
+                renderLook();
+            };
+        });
+        controls.querySelectorAll('[data-theme-check]').forEach(element => {
+            element.onchange = () => {
+                theme[element.dataset.themeCheck] = element.checked;
+                renderPreview();
+            };
+        });
+        on('t_accent', 'oninput', () => {
+            theme.accent = $('t_accent').value;
+            renderPreview();
+        });
+        on('t_fontScale', 'oninput', () => {
+            theme.fontScale = Number($('t_fontScale').value);
+            $('t_fontScaleValue').textContent = `${Math.round(theme.fontScale * 100)} %`;
+            renderPreview();
+        });
+
+        renderPreview();
+    }
+
+    function renderPreview() {
+        const preview = $('lookPreview');
+        if (!theme) return;
+
+        preview.dataset.palette = theme.palette;
+        preview.dataset.font = theme.font;
+        preview.dataset.corners = theme.corners;
+        preview.dataset.titleCase = theme.titleCase;
+        preview.dataset.optionColumns = theme.optionColumns;
+        preview.dataset.optionStyle = theme.optionStyle;
+        preview.style.setProperty('--accent', theme.accent);
+        // Scaled down so a projector-sized setting still fits the card.
+        preview.style.setProperty('--font-scale', Math.max(0.5, theme.fontScale * 0.52));
+
+        preview.innerHTML = `
+            <div class="theme-preview__bar">
+                <span>Ukážkový kvíz</span>
+                ${theme.showProgress ? '<span>· slide 4/21</span>' : ''}
+                <span style="margin-left: auto;">3/5 odpovedali</span>
+                ${theme.showTimer ? '<span class="timer" style="font-size: 0.7rem; padding: 1px 8px;">12s</span>' : ''}
+            </div>
+            <div class="stage theme-preview__screen" style="min-height: 240px; background: var(--bg);">
+                <div class="question-text">Ktorá rieka je najdlhšia na Slovensku?</div>
+                <div class="opts">
+                    <div class="opt">Dunaj</div>
+                    <div class="opt is-correct">Váh</div>
+                    <div class="opt">Hron</div>
+                    <div class="opt">Nitra</div>
+                </div>
+            </div>
+        `;
+    }
+
+    on('lookSaveButton', 'onclick', async () => {
+        if (!state.quiz || !theme) return;
+        try {
+            const data = await api(`/api/admin/quizzes/${state.quiz.id}/theme`, {
+                method: 'PUT',
+                body: JSON.stringify({ theme })
+            });
+            theme = data.theme;
+            state.quiz.theme = data.theme;
+            toast('Vzhľad uložený', 'success');
+            renderLook();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    });
+
+    on('lookResetButton', 'onclick', () => {
+        theme = Object.assign({}, THEME_FALLBACK);
+        renderLook();
+    });
+
+    // ---------------------------------------------------------------- history
+    const GAME_STATE = { finished: 'ukončená', running: 'beží', lobby: 'čakala' };
+
+    async function loadHistory() {
+        try {
+            const data = await api('/api/admin/games');
+            const list = $('historyList');
+            if (data.games.length === 0) {
+                list.innerHTML = '<p class="hint">Zatiaľ žiadne hry.</p>';
+                return;
+            }
+
+            list.innerHTML = `
+                <table class="history-table">
+                    <thead><tr><th>#</th><th>Kvíz</th><th>Kód</th><th>Stav</th><th>Hráči</th><th>Odpovedí</th><th>Kedy</th><th></th></tr></thead>
+                    <tbody>
+                        ${data.games.map(game => `
+                            <tr>
+                                <td>${game.id}</td>
+                                <td>${escapeHtml(game.quiz_name)}</td>
+                                <td>${escapeHtml(game.pin)}</td>
+                                <td>${game.isCurrent
+                                    ? '<span class="badge">AKTUÁLNA</span>'
+                                    : `<span class="badge mute">${escapeHtml(GAME_STATE[game.status] || game.status)}</span>`}</td>
+                                <td>${game.player_count}</td>
+                                <td>${game.answer_count}</td>
+                                <td>${new Date(game.created_at).toLocaleString('sk-SK')}</td>
+                                <td>
+                                    <button class="btn small" data-game="${game.id}">Detail</button>
+                                    ${game.isCurrent ? '' : `<button class="btn small danger" data-delgame="${game.id}">Zmazať</button>`}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            list.querySelectorAll('[data-game]').forEach(button => {
+                button.onclick = () => showGame(Number(button.dataset.game));
+            });
+            list.querySelectorAll('[data-delgame]').forEach(button => {
+                button.onclick = async () => {
+                    if (!confirm('Zmazať túto hru z histórie?')) return;
+                    try {
+                        await api(`/api/admin/games/${button.dataset.delgame}`, { method: 'DELETE' });
+                        toast('Hra zmazaná', 'success');
+                        $('historyDetail').style.display = 'none';
+                        loadHistory();
+                    } catch (error) {
+                        toast(error.message, 'error');
+                    }
+                };
+            });
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function showGame(id) {
+        try {
+            const data = await api(`/api/admin/games/${id}`);
+            const detail = $('historyDetail');
+            const scores = data.scores.map((entry, index) =>
+                `<span class="entry">${index + 1}. ${escapeHtml(entry.name)} — ${entry.score} b.</span>`).join('');
+
+            const byPlayer = {};
+            data.answers.forEach(answer => {
+                if (!byPlayer[answer.player_name]) byPlayer[answer.player_name] = [];
+                byPlayer[answer.player_name].push(answer);
+            });
+
+            detail.innerHTML = `
+                <h3>Hra #${data.game.id} · ${escapeHtml(data.game.quiz_name)}</h3>
+                <p class="hint">Kód ${escapeHtml(data.game.pin)} · ${new Date(data.game.created_at).toLocaleString('sk-SK')}
+                   ${data.game.finished_at ? ' → ' + new Date(data.game.finished_at).toLocaleString('sk-SK') : ''}</p>
+                <div class="scorelist" style="margin: 14px 0;">${scores || '<span class="entry">Žiadne skóre</span>'}</div>
+                <details>
+                    <summary style="cursor:pointer;margin-bottom:10px;">Všetky odpovede (${data.answers.length})</summary>
+                    ${Object.keys(byPlayer).map(name => `
+                        <div class="answer-item">
+                            <div class="answer-head"><span class="q">${escapeHtml(name)}</span></div>
+                            ${byPlayer[name].map(answer => `
+                                <div class="answer-row ${answer.is_correct ? 'correct-answer' : 'incorrect-answer'}">
+                                    <span class="who">#${answer.slide_index + 1}</span>
+                                    <span class="what">${escapeHtml(answer.answer || '—')}</span>
+                                    <span class="hint">(${escapeHtml(answer.correct_answer || '')})</span>
+                                </div>`).join('')}
+                        </div>`).join('')}
+                </details>
+            `;
+            detail.style.display = 'block';
+            detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    // ------------------------------------------------------------------- boot
+    async function boot() {
+        const session = await api('/api/admin/session');
+        if (!session.authenticated) {
+            showLogin();
+            return;
+        }
+
+        state.user = session.user;
+        showApp();
+
+        $('whoami').textContent = session.user.username;
+        $('usersTab').style.display = session.user.role === 'admin' ? '' : 'none';
+
+        state.schema = await api('/api/admin/schema');
+        await loadQuizzes();
+
+        // Preload the live quiz into the editor, but leave the user on the list.
+        if (state.activeQuizId) await openQuiz(state.activeQuizId, { switchTab: false });
+
+        // /admin#look opens straight on the appearance screen - the control
+        // panel links here.
+        const tab = (window.location.hash || '').replace('#', '');
+        if (tab) openTab(tab);
+    }
+
+    window.addEventListener('beforeunload', (event) => {
+        if (state.dirty) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
+
+    boot().catch(() => showLogin());
+})();
+</script>
+</body>
+</html>

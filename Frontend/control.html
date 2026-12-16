@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kvíz - ovládanie</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+    <div class="appbar">
+        <h1 id="quizName">Ovládanie kvízu</h1>
+        <span class="badge mute" id="stateBadge">lobby</span>
+        <span class="grow"></span>
+        <span class="stat">kód <b id="pinValue">—</b></span>
+
+        <div class="menu" id="menu">
+            <button class="btn ghost small" id="menuToggle">Nástroje</button>
+            <div class="menu__panel" id="menuPanel">
+                <div class="menu__group">
+                    <div class="menu__label">Projektor</div>
+                    <button class="menu__item" data-act="join" id="joinItem">Ukázať kód a QR na projektore<span class="key">Q</span></button>
+                    <button class="menu__item" data-act="copy">Kopírovať link pre hráčov</button>
+                    <button class="menu__item" data-act="tunnel" id="tunnelItem">Zapnúť verejný link</button>
+                </div>
+                <div class="menu__group">
+                    <div class="menu__label">Obrazovky</div>
+                    <button class="menu__item" data-act="stage">Otvoriť projektor</button>
+                    <button class="menu__item" data-act="editor">Editor kvízov</button>
+                    <button class="menu__item" data-act="look">Vzhľad kvízu</button>
+                </div>
+                <div class="menu__group">
+                    <div class="menu__label">Hra</div>
+                    <button class="menu__item" data-act="newgame">Nová hra (nový kód)</button>
+                    <button class="menu__item danger" data-act="reset">Reset kvízu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driving the quiz is the job this screen exists for, so it gets the top
+         of the page: the action, and the three numbers worth watching. -->
+    <div class="hero">
+        <div class="hero__actions">
+            <button class="btn primary hero__go" id="primaryButton">Spustiť kvíz</button>
+            <div class="hero__row">
+                <button class="btn" id="backButton">← Späť</button>
+                <button class="btn" id="repeatButton">Zopakovať</button>
+                <button class="btn" id="forwardButton">Ďalší →</button>
+            </div>
+        </div>
+        <div class="gauges">
+            <div class="gauge" id="gaugeAnswered">
+                <span class="k">odpovedalo</span>
+                <span class="v" id="answeredValue">0/0</span>
+            </div>
+            <div class="gauge" id="gaugeTime">
+                <span class="k">čas</span>
+                <span class="v" id="timeValue">—</span>
+            </div>
+            <div class="gauge" id="gaugePosition">
+                <span class="k" id="positionLabel">otázka</span>
+                <span class="v" id="positionValue">—</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="control-grid">
+        <aside class="control-side">
+            <div class="card tight">
+                <div class="card-head">
+                    <h3>Hráči</h3>
+                    <span class="hint" id="playersHint"></span>
+                </div>
+                <div id="playersBody"></div>
+            </div>
+
+            <div class="card tight">
+                <div class="card-head">
+                    <h3>Skóre</h3>
+                    <button class="btn ghost small" id="refreshScores">Obnoviť</button>
+                </div>
+                <div id="scoresBody"></div>
+            </div>
+
+            <details class="form-group">
+                <summary>Skok na slide<span class="tag" id="slideCount"></span></summary>
+                <div class="form-group__body" style="padding: 0;">
+                    <div class="navigator" id="navigator"></div>
+                </div>
+            </details>
+        </aside>
+
+        <main class="control-main">
+            <div class="card" id="currentCard"></div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h3 id="answersTitle">Kto čo odpovedal</h3>
+                    <span class="hint" id="answersHint"></span>
+                </div>
+                <div id="answersBody"></div>
+            </div>
+
+            <details class="form-group" id="prevBox" style="display: none;">
+                <summary id="prevSummary">Predošlá písaná otázka</summary>
+                <div class="form-group__body" id="prevBody"></div>
+            </details>
+
+            <button class="btn block" id="allAnswersButton">Prehľad všetkých odpovedí</button>
+        </main>
+    </div>
+</div>
+
+<div class="admin-modal" id="allModal">
+    <div class="admin-modal-content wide">
+        <button class="close-btn" data-close="allModal">&times;</button>
+        <h3>Prehľad odpovedí</h3>
+
+        <div class="field-row" style="margin-bottom: 14px;">
+            <div class="field">
+                <label for="roundFilter">Kolo</label>
+                <select id="roundFilter"></select>
+            </div>
+            <div class="field">
+                <label for="textFilter">Hľadať</label>
+                <input type="text" id="textFilter" placeholder="otázka, hráč alebo odpoveď">
+            </div>
+            <div class="field" style="flex: 0 0 auto; justify-content: flex-end;">
+                <label class="check"><input type="checkbox" id="typedOnly" checked> len písané</label>
+            </div>
+        </div>
+
+        <div id="allBody"></div>
+    </div>
+</div>
+
+<div class="admin-modal" id="askModal">
+    <div class="admin-modal-content" style="max-width: 440px;">
+        <button class="close-btn" data-close="askModal">&times;</button>
+        <h3 id="askTitle">Potvrdiť</h3>
+        <p id="askMessage"></p>
+        <div class="btn-row right" style="margin-top: 18px;">
+            <button class="btn ghost" data-close="askModal">Zrušiť</button>
+            <button class="btn primary" id="askConfirm">Potvrdiť</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const $ = (id) => document.getElementById(id);
+
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = window.location.port
+        ? `${protocol}//${window.location.hostname}:${window.location.port}`
+        : `${protocol}//${window.location.hostname}`;
+
+    let socket = null;
+    let slides = [];
+    let slide = null;
+    let status = { participants: [], answeredNames: [], currentAnswers: [], onlineCount: 0 };
+    let quizStarted = false;
+    let revealed = false;
+    let isQuestion = false;
+    let joinInfo = null;
+    let tunnel = null;
+    let joinOnStage = false;
+    let mediaPlaying = false;
+    let timeLeft = null;
+    let mode = 'start';
+    let allAnswers = null;          // player -> answers by slide index, for the overview
+    const slideAnswers = {};        // slide index -> [{ name, answer, isCorrect }]
+    const pendingAnswers = new Set();
+    let pingInterval = null;
+    let reconnectAttempts = 0;
+    let reconnectInterval = 2000;
+    let isReconnecting = false;
+    const maxReconnectAttempts = 10;
+
+    function escapeHtml(value) {
+        return String(value === null || value === undefined ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function send(payload) {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify(payload));
+            return true;
+        }
+        return false;
+    }
+
+    function notice(message, kind = 'info') {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        const div = document.createElement('div');
+        div.className = `toast ${kind}`;
+        div.textContent = message;
+        document.body.appendChild(div);
+        if (kind !== 'error') setTimeout(() => div.remove(), 2600);
+    }
+
+    function goToLogin() {
+        window.location.replace(`/login.html?next=${encodeURIComponent(window.location.pathname)}`);
+    }
+
+    function authedFetch(url, options) {
+        return fetch(url, options).then(response => {
+            if (response.status === 401) {
+                goToLogin();
+                throw new Error('Neprihlásený');
+            }
+            return response;
+        });
+    }
+
+    /** The panel keeps its own look; only the accent follows the quiz. */
+    fetch('/api/theme')
+        .then(response => response.json())
+        .then(data => {
+            if (data.theme && data.theme.accent) {
+                document.documentElement.style.setProperty('--accent', data.theme.accent);
+            }
+        })
+        .catch(() => {});
+
+    // ------------------------------------------------------------ connection
+    connect();
+    refreshJoinInfo();
+
+    function connect() {
+        if (socket && (socket.readyState === WebSocket.CONNECTING || socket.readyState === WebSocket.OPEN)) return;
+
+        socket = new WebSocket(wsUrl);
+
+        socket.onopen = () => {
+            reconnectAttempts = 0;
+            reconnectInterval = 2000;
+            if (isReconnecting) {
+                notice('Pripojenie obnovené', 'success');
+                isReconnecting = false;
+            }
+            // The control view: the server keeps the answer review off the
+            // projector while this screen is connected.
+            send({ type: 'join', name: 'Host', role: 'host', view: 'control' });
+            loadSlides();
+            pingInterval = setInterval(() => send({ type: 'ping', timestamp: Date.now() }), 25000);
+        };
+
+        socket.onmessage = (event) => {
+            let data;
+            try {
+                data = JSON.parse(event.data);
+            } catch (error) {
+                return;
+            }
+
+            switch (data.type) {
+                case 'host_state':
+                    quizStarted = !!data.state.quizInProgress;
+                    revealed = !!data.state.answerRevealed;
+                    joinOnStage = !!data.state.joinOverlay;
+                    if (data.state.quizName) $('quizName').textContent = data.state.quizName;
+                    if (data.state.slide) setSlide(data.state.slide);
+                    applyStatus(data.state);
+                    renderJoinItem();
+                    break;
+                case 'status': applyStatus(data.status); break;
+                case 'slide':
+                    mediaPlaying = false;
+                    setSlide(data.content);
+                    break;
+                case 'slide_answers':
+                    pendingAnswers.delete(data.slideIndex);
+                    slideAnswers[data.slideIndex] = data.answers || [];
+                    if (allAnswers) reloadOverview();
+                    renderPrevious();
+                    break;
+                case 'join_overlay_state':
+                    joinOnStage = !!data.show;
+                    renderJoinItem();
+                    break;
+                case 'media_state':
+                    mediaPlaying = !!data.playing;
+                    renderCurrent();
+                    break;
+                case 'new_question':
+                    revealed = false;
+                    break;
+                case 'timer_update':
+                    timeLeft = data.timeLeft;
+                    renderGauges();
+                    break;
+                case 'tunnel_status':
+                    tunnel = data.tunnel;
+                    renderTunnelItem();
+                    break;
+                case 'quiz_switched':
+                    notice(`Kvíz prepnutý na "${data.quizName}"`);
+                    loadSlides();
+                    send({ type: 'request_state' });
+                    break;
+                case 'quiz_reset':
+                    quizStarted = false;
+                    revealed = false;
+                    isQuestion = false;
+                    slide = null;
+                    allAnswers = null;
+                    renderAll();
+                    refreshJoinInfo();
+                    break;
+                case 'join_rejected':
+                    if (data.reason === 'auth_required') goToLogin();
+                    else notice(data.message || 'Pripojenie zamietnuté.', 'error');
+                    break;
+                default: break;
+            }
+        };
+
+        socket.onclose = (event) => {
+            stopPinging();
+            if (event.code === 1000 || event.code === 4000) return;
+            if (!isReconnecting) {
+                isReconnecting = true;
+                notice('Spojenie prerušené, pripájam znova...', 'warning');
+            }
+            reconnect();
+        };
+
+        socket.onerror = () => {
+            if (!isReconnecting) notice('Chyba pripojenia, skúšam znova...', 'error');
+        };
+    }
+
+    function reconnect() {
+        if (reconnectAttempts >= maxReconnectAttempts) {
+            notice('Nepodarilo sa pripojiť. Obnov stránku.', 'error');
+            return;
+        }
+        reconnectAttempts++;
+        isReconnecting = true;
+        const delay = reconnectInterval;
+        reconnectInterval = Math.min(reconnectInterval * 1.5 + Math.random() * 1000, 30000);
+        setTimeout(connect, delay);
+    }
+
+    function stopPinging() {
+        if (pingInterval) clearInterval(pingInterval);
+        pingInterval = null;
+    }
+
+    function loadSlides() {
+        authedFetch('/questions')
+            .then(response => response.json())
+            .then(data => {
+                slides = Array.isArray(data) ? data : [];
+                renderAll();
+            })
+            .catch(() => {});
+    }
+
+    // ----------------------------------------------------------------- state
+    function setSlide(next) {
+        slide = next;
+        isQuestion = !!next && next.type === 'question';
+        if (next && next.type === 'question') revealed = !!next.showCorrectAnswer;
+        if (!isQuestion) timeLeft = null;
+        // A new slide means the answers behind us may have changed.
+        pendingAnswers.clear();
+        renderAll();
+    }
+
+    function applyStatus(snapshot) {
+        if (!snapshot) return;
+        status = Object.assign({}, status, snapshot);
+        quizStarted = !!snapshot.quizInProgress;
+        if (typeof snapshot.isQuestion === 'boolean') isQuestion = snapshot.isQuestion;
+        if (typeof snapshot.answerRevealed === 'boolean') revealed = snapshot.answerRevealed;
+        if (snapshot.quizName) $('quizName').textContent = snapshot.quizName;
+        renderAll();
+    }
+
+    function online() {
+        return (status.participants || []).filter(player => player.online);
+    }
+
+    const isRoundTitle = (item) =>
+        item && item.type === 'title' && item.content && /\b(kolo|vlna)\b/i.test(item.content);
+
+    const isTyped = (item) =>
+        item && item.type === 'question' && !(Array.isArray(item.options) && item.options.length > 0);
+
+    /**
+     * Where we are counted in questions rather than slides: "7 z 21" is what a
+     * host says out loud, plus the round that question belongs to.
+     */
+    function position() {
+        const index = status.currentSlideIndex || 0;
+        const totals = { number: 0, total: 0, round: '', inRound: 0, roundTotal: 0 };
+        if (slides.length === 0) return totals;
+
+        let roundStart = -1;
+        for (let i = Math.min(index, slides.length - 1); i >= 0; i--) {
+            if (isRoundTitle(slides[i])) {
+                roundStart = i;
+                totals.round = slides[i].content;
+                break;
+            }
+        }
+        let roundEnd = slides.length;
+        for (let i = index + 1; i < slides.length; i++) {
+            if (isRoundTitle(slides[i])) {
+                roundEnd = i;
+                break;
+            }
+        }
+
+        slides.forEach((item, i) => {
+            if (item.type !== 'question') return;
+            totals.total++;
+            if (i <= index) totals.number = totals.total;
+            if (i > roundStart && i < roundEnd) {
+                totals.roundTotal++;
+                if (i <= index) totals.inRound = totals.roundTotal;
+            }
+        });
+        return totals;
+    }
+
+    function slideLabel(item) {
+        if (!item) return '';
+        if (item.type === 'question') return item.question || '(obrázková otázka)';
+        if (item.type === 'check_answers') return item.content || 'Vyhodnotenie odpovedí';
+        if (item.type === 'results') return item.content || 'Výsledky';
+        return item.content || 'Slide';
+    }
+
+    /** The typed question before this one - the one people come to argue about. */
+    function previousTypedIndex() {
+        const current = status.currentSlideIndex || 0;
+        for (let i = current - 1; i >= 0; i--) {
+            if (isTyped(slides[i])) return i;
+        }
+        return -1;
+    }
+
+    /**
+     * Asks for a slide's answers once. Called from the render, because the
+     * slide list may still be loading when the first state arrives.
+     */
+    function askForAnswers(index) {
+        if (index < 0 || pendingAnswers.has(index)) return;
+        if (send({ type: 'request_slide_answers', slideIndex: index })) pendingAnswers.add(index);
+    }
+
+    function renderAll() {
+        renderHeader();
+        renderGauges();
+        renderDrive();
+        renderCurrent();
+        renderNavigator();
+        renderAnswers();
+        renderPrevious();
+        renderPlayers();
+    }
+
+    function renderHeader() {
+        $('pinValue').textContent = status.pin || (joinInfo ? joinInfo.pin : '—');
+
+        const badge = $('stateBadge');
+        if (!quizStarted) {
+            badge.textContent = 'lobby';
+            badge.className = 'badge mute';
+        } else if (isQuestion && !revealed) {
+            badge.textContent = 'otázka beží';
+            badge.className = 'badge warn';
+        } else if (isQuestion) {
+            badge.textContent = 'odhalené';
+            badge.className = 'badge good';
+        } else {
+            badge.textContent = 'beží';
+            badge.className = 'badge good';
+        }
+    }
+
+    /** The three numbers a host glances at: answered, time, position. */
+    function renderGauges() {
+        const answered = (status.answeredNames || []).length;
+        const count = online().length;
+        const where = position();
+
+        $('answeredValue').textContent = isQuestion ? `${answered}/${count}` : '—';
+        $('gaugeAnswered').className = 'gauge' + (isQuestion && count > 0 && answered >= count ? ' is-good' : '');
+
+        let timeText = '—';
+        let timeClass = 'gauge';
+        if (isQuestion && !revealed) {
+            if (typeof timeLeft === 'number') {
+                timeText = timeLeft > 0 ? `${timeLeft}s` : 'koniec';
+                if (timeLeft <= 5) timeClass = 'gauge is-bad';
+                else if (timeLeft <= 10) timeClass = 'gauge is-warn';
+            } else {
+                timeText = slide && slide.time_limit ? `${slide.time_limit}s` : 'bez limitu';
+            }
+        } else if (isQuestion && revealed) {
+            timeText = 'odhalené';
+        }
+        $('timeValue').textContent = timeText;
+        $('gaugeTime').className = timeClass;
+
+        if (!quizStarted) {
+            $('positionLabel').textContent = 'stav';
+            $('positionValue').textContent = 'lobby';
+        } else if (isQuestion) {
+            $('positionLabel').textContent = where.round ? where.round.toLowerCase() : 'otázka';
+            $('positionValue').textContent = `${where.number} z ${where.total}`;
+        } else {
+            $('positionLabel').textContent = 'slide';
+            $('positionValue').textContent = `${(status.currentSlideIndex || 0) + 1} z ${status.totalSlides || slides.length}`;
+        }
+    }
+
+    function renderDrive() {
+        const button = $('primaryButton');
+
+        if (!quizStarted) {
+            button.textContent = 'Spustiť kvíz';
+            button.className = 'btn primary hero__go';
+            mode = 'start';
+        } else if (isQuestion && !revealed) {
+            button.textContent = 'Zobraziť správnu odpoveď';
+            button.className = 'btn warn hero__go';
+            mode = 'reveal';
+        } else {
+            button.textContent = 'Ďalší slide →';
+            button.className = 'btn primary hero__go';
+            mode = 'next';
+        }
+
+        $('backButton').disabled = !quizStarted || (status.currentSlideIndex || 0) === 0;
+        $('repeatButton').disabled = !isQuestion;
+    }
+
+    /**
+     * The slide on screen, in the detail the host needs while running it: the
+     * question, what counts as correct, what comes next, and the sound.
+     */
+    function renderCurrent() {
+        const box = $('currentCard');
+        const where = position();
+        const next = slides[(status.currentSlideIndex || 0) + 1];
+        const nextLine = quizStarted && next
+            ? `<p class="current__next">Ďalej: ${escapeHtml(slideLabel(next))}</p>`
+            : '';
+
+        if (!quizStarted || !slide) {
+            box.innerHTML = `
+                <div class="current">
+                    <span class="current__kind">Lobby</span>
+                    <p class="current__q">Kvíz ešte nebeží</p>
+                    <p class="hint">Kód hry ${escapeHtml(status.pin || (joinInfo ? joinInfo.pin : '—'))}</p>
+                    ${nextLine}
+                </div>`;
+            return;
+        }
+
+        if (slide.type !== 'question') {
+            const kinds = { title: 'Titul', check_answers: 'Vyhodnotenie odpovedí', results: 'Výsledky' };
+            box.innerHTML = `
+                <div class="current">
+                    <span class="current__kind">${escapeHtml(kinds[slide.type] || slide.type)}</span>
+                    <p class="current__q">${escapeHtml(slide.content || '')}</p>
+                    ${slide.type === 'check_answers'
+                        ? `<p class="hint">${slide.scope === 'final' ? 'Všetky otázky' : 'Len toto kolo'} · vidíš len ty</p>`
+                        : ''}
+                    ${nextLine}
+                </div>`;
+            return;
+        }
+
+        const hasOptions = Array.isArray(slide.options) && slide.options.length > 0;
+        const options = hasOptions
+            ? `<div class="current__options">${slide.options.map(option => `
+                   <span class="opt-chip ${option === slide.correct_answer ? 'is-correct' : ''}">${escapeHtml(option)}</span>
+               `).join('')}</div>`
+            : '';
+
+        // Audio comes out of the machine driving the projector, so it is steered
+        // from here rather than played here.
+        const media = slide.audio
+            ? `<div class="media-controls">
+                   <button class="btn small" id="mediaPlay">${mediaPlaying ? 'Pozastaviť zvuk' : 'Prehrať zvuk na projektore'}</button>
+                   <button class="btn small ghost" id="mediaRestart">Od začiatku</button>
+               </div>`
+            : '';
+
+        box.innerHTML = `
+            <div class="current">
+                <div class="current__top">
+                    <span class="current__kind">Otázka ${where.number} z ${where.total}</span>
+                    ${where.round ? `<span class="badge mute">${escapeHtml(where.round)} · ${where.inRound}/${where.roundTotal}</span>` : ''}
+                    <span class="badge ${revealed ? 'good' : 'warn'}">${revealed ? 'odhalené' : 'beží'}</span>
+                </div>
+
+                <p class="current__q">${escapeHtml(slide.question || '(obrázková otázka)')}</p>
+
+                <div class="current__answer">
+                    <span class="label">Správna odpoveď</span>
+                    <span class="value">${escapeHtml(slide.correct_answer || '')}</span>
+                </div>
+
+                ${slide.accepted_answers && slide.accepted_answers.length
+                    ? `<p class="hint">Uznáva sa aj: ${escapeHtml(slide.accepted_answers.join(', '))}</p>` : ''}
+                ${slide.explanation ? `<p class="current__note">${escapeHtml(slide.explanation)}</p>` : ''}
+                ${options}
+                ${media}
+
+                <div class="current__meta">
+                    <span>${hasOptions ? 'výber z možností' : 'písaná odpoveď'}</span>
+                    <span>${slide.time_limit ? `limit ${slide.time_limit}s` : 'bez limitu'}</span>
+                    ${slide.image ? '<span>obrázok</span>' : ''}
+                    ${slide.audio ? '<span>zvuk</span>' : ''}
+                </div>
+                ${nextLine}
+            </div>
+        `;
+
+        const play = $('mediaPlay');
+        if (play) play.onclick = () => send({ type: 'admin_media', action: mediaPlaying ? 'pause' : 'play' });
+        const restart = $('mediaRestart');
+        if (restart) restart.onclick = () => send({ type: 'admin_media', action: 'restart' });
+    }
+
+    function renderNavigator() {
+        const navigator = $('navigator');
+        $('slideCount').textContent = status.totalSlides
+            ? `${(status.currentSlideIndex || 0) + 1} / ${status.totalSlides}`
+            : '';
+
+        if (slides.length === 0) {
+            navigator.innerHTML = '<p class="empty">Kvíz sa načítava...</p>';
+            return;
+        }
+
+        const current = status.currentSlideIndex || 0;
+        let questionNumber = 0;
+
+        navigator.innerHTML = slides.map((item, index) => {
+            let kind = 'title';
+            if (item.type === 'question') {
+                kind = 'question';
+                questionNumber++;
+            } else if (item.type === 'check_answers') {
+                kind = 'check';
+            } else if (item.type === 'results') {
+                kind = 'results';
+            } else if (isRoundTitle(item)) {
+                questionNumber = 0;
+            }
+
+            const classes = ['nav-row', `kind-${kind}`];
+            if (index === current && quizStarted) classes.push('is-current');
+            else if (quizStarted && index < current) classes.push('is-done');
+
+            return `
+                <button class="${classes.join(' ')}" data-jump="${index}">
+                    <span class="n">${item.type === 'question' ? questionNumber : '·'}</span>
+                    <span class="t">${escapeHtml(slideLabel(item))}</span>
+                </button>
+            `;
+        }).join('');
+
+        navigator.querySelectorAll('[data-jump]').forEach(button => {
+            button.onclick = () => jumpTo(Number(button.dataset.jump));
+        });
+
+        // Scroll the list itself, never the page.
+        const active = navigator.querySelector('.is-current');
+        if (active) {
+            navigator.scrollTop = Math.max(0, active.offsetTop - navigator.clientHeight / 2 + active.offsetHeight / 2);
+        }
+    }
+
+    // --------------------------------------------------------------- answers
+    /**
+     * Grading lives here and only here: the projector never shows it, so typed
+     * answers can be judged while the room is still looking at the question.
+     */
+    function renderAnswers() {
+        const title = $('answersTitle');
+        const hint = $('answersHint');
+        const body = $('answersBody');
+
+        if (slide && slide.type === 'check_answers' && !slide.curtain) {
+            title.textContent = 'Vyhodnotenie odpovedí';
+            hint.textContent = slide.scope === 'final' ? 'všetky otázky' : 'toto kolo';
+            body.innerHTML = reviewHtml(slide);
+            wireMarks(body);
+            return;
+        }
+
+        if (!isQuestion || !slide || slide.type !== 'question') {
+            title.textContent = 'Kto čo odpovedal';
+            hint.textContent = '';
+            body.innerHTML = '<p class="empty">Na tomto slide sa neodpovedá.</p>';
+            return;
+        }
+
+        const typed = isTyped(slide);
+        title.textContent = 'Kto čo odpovedal';
+        hint.textContent = '';
+
+        const index = status.currentSlideIndex || 0;
+        const answers = status.currentAnswers || [];
+        const waiting = online().filter(player => !answers.some(row => row.name === player.name));
+
+        if (answers.length === 0 && waiting.length === 0) {
+            body.innerHTML = '<p class="empty">Zatiaľ nikto neodpovedal.</p>';
+            return;
+        }
+
+        const rows = answers.map(row => answerRow(row, index, typed)).join('');
+        const waitingHtml = waiting.length > 0
+            ? `<div class="hint" style="margin-top: 12px;">Čaká sa na: ${waiting.map(player => escapeHtml(player.name)).join(', ')}</div>`
+            : '';
+
+        body.innerHTML = `<div class="rows">${rows}</div>${waitingHtml}`;
+        wireMarks(body);
+    }
+
+    /** The typed question just before this one, ready to fix on the spot. */
+    function renderPrevious() {
+        const box = $('prevBox');
+        const index = previousTypedIndex();
+
+        if (index < 0 || !quizStarted) {
+            box.style.display = 'none';
+            return;
+        }
+
+        const question = slides[index];
+        const rows = slideAnswers[index];
+        box.style.display = '';
+        $('prevSummary').innerHTML = `Predošlá písaná otázka<span class="tag">${
+            escapeHtml((question.question || '').slice(0, 50))}</span>`;
+
+        if (!rows) {
+            askForAnswers(index);
+            $('prevBody').innerHTML = '<p class="empty">Načítavam odpovede...</p>';
+            return;
+        }
+
+        $('prevBody').innerHTML = `
+            <div class="current__answer">
+                <span class="label">Správna odpoveď</span>
+                <span class="value">${escapeHtml(question.correct_answer || '')}</span>
+            </div>
+            ${question.accepted_answers && question.accepted_answers.length
+                ? `<p class="hint">Uznáva sa aj: ${escapeHtml(question.accepted_answers.join(', '))}</p>` : ''}
+            <div class="rows">${rows.length
+                ? rows.map(row => answerRow(row, index, true)).join('')
+                : '<p class="empty">Nikto neodpovedal.</p>'}</div>
+        `;
+        wireMarks($('prevBody'));
+    }
+
+    function answerRow(row, slideIndex, gradable) {
+        const given = row.answer ? escapeHtml(row.answer) : 'bez odpovede';
+        // Someone who shouted the answer across the room, or whose phone dropped
+        // it, can still be given the point - so an empty answer is gradable too.
+        const toggle = gradable
+            ? `<span class="mark-toggle" data-player="${escapeHtml(row.name)}" data-index="${slideIndex}">
+                   <button type="button" data-mark="1" class="${row.isCorrect ? 'on' : ''}">uznať</button>
+                   <button type="button" data-mark="0" class="${row.isCorrect ? '' : 'on'}">nie</button>
+               </span>`
+            : `<span class="badge ${row.isCorrect ? 'good' : 'mute'}">${row.isCorrect ? 'správne' : '—'}</span>`;
+
+        return `
+            <div class="grade-row ${row.isCorrect ? 'ok' : 'no'}">
+                <span class="who">${escapeHtml(row.name)}</span>
+                <span class="what ${row.answer ? '' : 'is-empty'}">${given}</span>
+                ${toggle}
+            </div>
+        `;
+    }
+
+    function reviewHtml(payload) {
+        const questions = payload.questions || [];
+        const answers = payload.answers || {};
+        const names = Object.keys(answers).filter(name => name !== 'Host');
+
+        if (questions.length === 0) {
+            return `<p class="empty">V tomto rozsahu nie sú žiadne písané odpovede.${payload.skippedCount
+                ? ` (${payload.skippedCount} otázok s možnosťami sa hodnotí automaticky.)` : ''}</p>`;
+        }
+
+        const blocks = questions.map(question => {
+            const index = Number.isInteger(question.originalIndex) ? question.originalIndex : -1;
+            let correct = 0;
+
+            const rows = names.map(name => {
+                const entry = (index >= 0 && answers[name]) ? (answers[name][index] || null) : null;
+                const given = entry && entry.answer && entry.answer !== 'No answer provided.' ? entry.answer : null;
+                const isCorrect = entry ? !!entry.is_correct : false;
+                if (isCorrect) correct++;
+                return answerRow({ name, answer: given, isCorrect }, index, true);
+            }).join('');
+
+            return `
+                <div class="grade-q">
+                    <div class="grade-q__head">
+                        <span class="q">${escapeHtml(question.question || '(obrázková otázka)')}</span>
+                        <span class="solution">${escapeHtml(question.correct_answer || '')}</span>
+                        <span class="tally">${correct}/${names.length}</span>
+                    </div>
+                    ${rows}
+                </div>
+            `;
+        }).join('');
+
+        const skipped = payload.skippedCount
+            ? `<p class="hint" style="margin-top: 10px;">${payload.skippedCount} otázok s možnosťami sa hodnotí automaticky, nie sú tu.</p>`
+            : '';
+
+        return `<div class="grade-list">${blocks}</div>${skipped}`;
+    }
+
+    function wireMarks(scope) {
+        scope.querySelectorAll('.mark-toggle').forEach(group => {
+            group.querySelectorAll('button').forEach(button => {
+                button.onclick = () => {
+                    const isCorrect = button.dataset.mark === '1';
+                    send({
+                        type: 'update-answer',
+                        clientName: group.dataset.player,
+                        questionIndex: Number(group.dataset.index),
+                        isCorrect
+                    });
+                    group.querySelectorAll('button').forEach(other => other.classList.remove('on'));
+                    button.classList.add('on');
+                    const row = group.closest('.grade-row');
+                    if (row) row.classList.toggle('ok', isCorrect);
+                };
+            });
+        });
+    }
+
+    function renderPlayers() {
+        const players = status.participants || [];
+        const answered = new Set(status.answeredNames || []);
+        $('playersHint').textContent = `${online().length}/${players.length}`;
+
+        $('playersBody').innerHTML = players.length === 0
+            ? '<p class="empty">Nikto nie je pripojený.</p>'
+            : `<div class="rows">${players.map(player => `
+                <div class="row-item mini">
+                    <span class="dot ${!player.online ? 'off' : (answered.has(player.name) ? 'done' : 'wait')}"
+                          title="${!player.online ? 'odpojený' : (answered.has(player.name) ? 'odpovedal' : 'čaká')}"></span>
+                    <span class="grow name">${escapeHtml(player.name)}</span>
+                    <button class="btn danger small" data-kick="${escapeHtml(player.name)}" title="Odpojiť">×</button>
+                </div>`).join('')}</div>`;
+
+        $('playersBody').querySelectorAll('[data-kick]').forEach(button => {
+            button.onclick = () => {
+                const name = button.dataset.kick;
+                ask('Odpojiť hráča', `Naozaj odpojiť "${name}"?`, () => send({ type: 'admin_kick_player', name }));
+            };
+        });
+    }
+
+    function loadScores() {
+        authedFetch('/api/results')
+            .then(response => response.json())
+            .then(data => {
+                const sorted = [...(data.results || [])].sort((a, b) => b.score - a.score);
+                $('scoresBody').innerHTML = sorted.length === 0
+                    ? '<p class="empty">Zatiaľ nič.</p>'
+                    : `<div class="scoreboard mini">${sorted.map((entry, index) => `
+                        <div class="score-row ${index === 0 ? 'lead' : ''}">
+                            <span class="rank">${index + 1}.</span>
+                            <span class="who">${escapeHtml(entry.name)}</span>
+                            <span class="pts">${entry.score}</span>
+                        </div>`).join('')}</div>`;
+            })
+            .catch(() => {});
+    }
+
+    // ------------------------------------------------- overview of answers --
+    /**
+     * Every question with everyone's answer, filtered by round. This is what
+     * gets opened when a team comes over to ask whether their answer counted.
+     */
+    function openAllAnswers() {
+        $('allModal').classList.add('show');
+        $('menuPanel').classList.remove('show');
+        $('allBody').innerHTML = '<p class="empty">Načítavam...</p>';
+        buildRoundFilter();
+        reloadOverview();
+    }
+
+    function reloadOverview() {
+        authedFetch('/answers')
+            .then(response => response.json())
+            .then(data => {
+                allAnswers = data || {};
+                renderOverview();
+            })
+            .catch(error => {
+                $('allBody').innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
+            });
+    }
+
+    function rounds() {
+        const found = [];
+        slides.forEach((item, index) => {
+            if (isRoundTitle(item)) found.push({ index, name: item.content });
+        });
+        return found;
+    }
+
+    function buildRoundFilter() {
+        const select = $('roundFilter');
+        const list = rounds();
+        const current = select.value;
+        select.innerHTML = '<option value="all">Všetky kolá</option>'
+            + list.map(round => `<option value="${round.index}">${escapeHtml(round.name)}</option>`).join('');
+        if (current) select.value = current;
+    }
+
+    function renderOverview() {
+        if (!allAnswers) return;
+        const body = $('allBody');
+        const roundValue = $('roundFilter').value || 'all';
+        const needle = ($('textFilter').value || '').trim().toLowerCase();
+        const typedOnly = $('typedOnly').checked;
+        const names = Object.keys(allAnswers).filter(name => name !== 'Host');
+
+        let from = 0;
+        let to = slides.length;
+        if (roundValue !== 'all') {
+            from = Number(roundValue);
+            const after = rounds().find(round => round.index > from);
+            to = after ? after.index : slides.length;
+        }
+
+        const blocks = [];
+        let questionNumber = 0;
+
+        slides.forEach((item, index) => {
+            if (item.type === 'question') questionNumber++;
+            if (index < from || index >= to) return;
+            if (item.type !== 'question') return;
+            if (typedOnly && !isTyped(item)) return;
+
+            const rows = names.map(name => {
+                const entry = (allAnswers[name] || [])[index] || null;
+                const given = entry && entry.answer && entry.answer !== 'No answer provided.' ? entry.answer : null;
+                return { name, answer: given, isCorrect: entry ? !!entry.is_correct : false };
+            });
+
+            if (needle) {
+                const inQuestion = (item.question || '').toLowerCase().includes(needle)
+                    || (item.correct_answer || '').toLowerCase().includes(needle);
+                const inAnswers = rows.some(row => row.name.toLowerCase().includes(needle)
+                    || (row.answer || '').toLowerCase().includes(needle));
+                if (!inQuestion && !inAnswers) return;
+            }
+
+            const correct = rows.filter(row => row.isCorrect).length;
+            blocks.push(`
+                <details class="grade-q" ${needle ? 'open' : ''}>
+                    <summary class="grade-q__head">
+                        <span class="q">${questionNumber}. ${escapeHtml(item.question || '(obrázková otázka)')}</span>
+                        <span class="solution">${escapeHtml(item.correct_answer || '')}</span>
+                        <span class="tally">${correct}/${rows.length}</span>
+                    </summary>
+                    ${rows.map(row => answerRow(row, index, true)).join('')}
+                </details>
+            `);
+        });
+
+        body.innerHTML = blocks.length
+            ? `<div class="grade-list">${blocks.join('')}</div>`
+            : '<p class="empty">Nič sa nenašlo.</p>';
+        wireMarks(body);
+    }
+
+    $('allAnswersButton').onclick = openAllAnswers;
+    $('roundFilter').onchange = renderOverview;
+    $('typedOnly').onchange = renderOverview;
+    $('textFilter').oninput = renderOverview;
+
+    // -------------------------------------------------------------- controls
+    $('primaryButton').onclick = () => {
+        if (mode === 'reveal') return send({ type: 'admin_show_correct_answer' });
+
+        const endpoint = quizStarted ? '/next-slide' : '/start-quiz';
+        authedFetch(endpoint)
+            .then(response => response.json().then(data => ({ code: response.status, data })))
+            .then(({ code, data }) => {
+                if (code === 409 && data.reason === 'quiz_in_progress') {
+                    quizStarted = true;
+                    send({ type: 'request_state' });
+                    return;
+                }
+                if (code === 409 && data.reason === 'empty_quiz') {
+                    notice('Aktívny kvíz neobsahuje žiadne slidy.', 'error');
+                    return;
+                }
+                if (!data.success) notice(data.error || data.message || 'Neznáma chyba', 'error');
+            })
+            .catch(error => notice(error.message, 'error'));
+    };
+
+    $('forwardButton').onclick = () => {
+        if (!quizStarted) return $('primaryButton').click();
+        authedFetch('/next-slide').catch(error => notice(error.message, 'error'));
+    };
+
+    $('backButton').onclick = () => {
+        authedFetch('/api/previous-slide', { method: 'POST' }).catch(error => notice(error.message, 'error'));
+    };
+
+    $('repeatButton').onclick = () => {
+        authedFetch('/api/repeat-question', { method: 'POST' }).catch(error => notice(error.message, 'error'));
+    };
+
+    $('refreshScores').onclick = loadScores;
+
+    function jumpTo(index) {
+        authedFetch('/api/jump-slide', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slideIndex: index })
+        }).catch(error => notice(error.message, 'error'));
+    }
+
+    // ---------------------------------------------------------------- modals
+    document.querySelectorAll('[data-close]').forEach(button => {
+        button.onclick = () => $(button.dataset.close).classList.remove('show');
+    });
+
+    document.querySelectorAll('.admin-modal').forEach(modal => {
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) modal.classList.remove('show');
+        });
+    });
+
+    let askAction = null;
+
+    function ask(title, message, action) {
+        $('askTitle').textContent = title;
+        $('askMessage').textContent = message;
+        askAction = action;
+        $('askModal').classList.add('show');
+        $('menuPanel').classList.remove('show');
+    }
+
+    $('askConfirm').onclick = () => {
+        if (askAction) askAction();
+        askAction = null;
+        $('askModal').classList.remove('show');
+    };
+
+    function refreshJoinInfo() {
+        return fetch('/api/join-info')
+            .then(response => response.json())
+            .then(data => {
+                joinInfo = data;
+                tunnel = data.tunnel;
+                if (!status.pin) $('pinValue').textContent = data.pin;
+                renderTunnelItem();
+            })
+            .catch(() => {});
+    }
+
+    function renderJoinItem() {
+        const item = $('joinItem');
+        if (!item) return;
+        item.innerHTML = `${joinOnStage ? 'Skryť kód a QR na projektore' : 'Ukázať kód a QR na projektore'}<span class="key">Q</span>`;
+    }
+
+    function renderTunnelItem() {
+        const item = $('tunnelItem');
+        if (!item) return;
+        item.textContent = !tunnel ? 'Zapnúť verejný link'
+            : tunnel.state === 'running' ? 'Vypnúť verejný link'
+            : tunnel.state === 'starting' ? 'Spúšťa sa...'
+            : tunnel.state === 'unavailable' ? 'cloudflared chýba'
+            : 'Zapnúť verejný link';
+    }
+
+    // ------------------------------------------------------------------ menu
+    const actions = {
+        join: () => {
+            joinOnStage = !joinOnStage;
+            send({ type: 'admin_show_join', show: joinOnStage });
+            renderJoinItem();
+            notice(joinOnStage ? 'Kód a QR sú na projektore' : 'Kód a QR na projektore skryté');
+        },
+        copy: () => {
+            if (!joinInfo) return;
+            navigator.clipboard.writeText(joinInfo.joinUrl)
+                .then(() => notice('Link skopírovaný', 'success'))
+                .catch(() => notice(joinInfo.joinUrl));
+        },
+        tunnel: () => {
+            const starting = !tunnel || tunnel.state !== 'running';
+            notice(starting ? 'Spúšťam verejný link...' : 'Vypínam verejný link...');
+            fetch(starting ? '/api/tunnel/start' : '/api/tunnel/stop', { method: 'POST' })
+                .then(response => {
+                    if (response.status === 401) {
+                        goToLogin();
+                        return null;
+                    }
+                    if (response.status === 403) {
+                        notice('Verejný link môže zapnúť iba admin.', 'error');
+                        return null;
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data) return;
+                    tunnel = data.tunnel;
+                    if (starting && !data.success) {
+                        notice((data.tunnel && data.tunnel.message) || 'Tunel sa nepodarilo spustiť.', 'error');
+                    }
+                    refreshJoinInfo();
+                })
+                .catch(error => notice(error.message, 'error'));
+        },
+        stage: () => window.open('/host.html', '_blank'),
+        editor: () => window.open('/admin', '_blank'),
+        look: () => window.open('/admin#look', '_blank'),
+        newgame: () => ask('Nová hra', 'Spustiť novú hru s novým kódom?', () => {
+            authedFetch('/api/new-game', { method: 'POST' })
+                .then(() => refreshJoinInfo())
+                .catch(error => notice(error.message, 'error'));
+        }),
+        reset: () => ask('Reset kvízu', 'Vrátiť kvíz na začiatok a vymazať odpovede?', () => {
+            authedFetch('/api/reset-quiz', { method: 'POST' }).catch(error => notice(error.message, 'error'));
+        })
+    };
+
+    $('menuPanel').querySelectorAll('[data-act]').forEach(button => {
+        button.onclick = () => {
+            $('menuPanel').classList.remove('show');
+            const action = actions[button.dataset.act];
+            if (action) action();
+        };
+    });
+
+    $('menuToggle').onclick = (event) => {
+        event.stopPropagation();
+        $('menuPanel').classList.toggle('show');
+    };
+
+    document.addEventListener('click', () => $('menuPanel').classList.remove('show'));
+    $('menuPanel').addEventListener('click', (event) => event.stopPropagation());
+
+    // ------------------------------------------------------------- shortcuts
+    document.addEventListener('keydown', (event) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+        if (event.key === 'ArrowRight' || event.key === ' ') {
+            event.preventDefault();
+            $('primaryButton').click();
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            $('backButton').click();
+        } else if (event.key.toLowerCase() === 'r') {
+            $('repeatButton').click();
+        } else if (event.key.toLowerCase() === 'q') {
+            actions.join();
+        } else if (event.key.toLowerCase() === 'a') {
+            openAllAnswers();
+        } else if (event.key === 'Escape') {
+            $('menuPanel').classList.remove('show');
+            document.querySelectorAll('.admin-modal.show').forEach(modal => modal.classList.remove('show'));
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        if (!socket || socket.readyState === WebSocket.CLOSED || socket.readyState === WebSocket.CLOSING) {
+            reconnectAttempts = 0;
+            reconnectInterval = 2000;
+            reconnect();
+        } else if (socket.readyState === WebSocket.OPEN) {
+            send({ type: 'request_state' });
+        }
+    });
+
+    window.addEventListener('beforeunload', () => {
+        if (socket && socket.readyState === WebSocket.OPEN) socket.close(1000, 'Page unload');
+        stopPinging();
+    });
+
+    renderAll();
+    loadScores();
+    setInterval(loadScores, 20000);
+})();
+</script>
+</body>
+</html>

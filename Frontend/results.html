@@ -1,36 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Results</title>
+    <title>Výsledky</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-
 </head>
 <body>
-<div id="results-content"></div>
+<div class="app">
+    <div class="appbar">
+        <h1>Výsledky</h1>
+        <span class="grow"></span>
+        <button class="btn ghost small" id="refresh">Obnoviť</button>
+        <a class="btn ghost small" href="/control.html">Ovládanie</a>
+    </div>
+    <div class="admin-panel active">
+        <div class="card" id="board"><p class="empty">Načítavam...</p></div>
+    </div>
+</div>
 
 <script>
-    const resultsData = JSON.parse(sessionStorage.getItem('resultsData'));
-
-    if (resultsData) {
-        const resultsDiv = document.getElementById('results-content');
-        
-        // Zoraď výsledky podľa skóre (zostupne)
-        const sortedResults = [...resultsData.results].sort((a, b) => b.score - a.score);
-        
-        let resultsTable = `<h2>${resultsData.heading}</h2><table><thead><tr><th>Poradie</th><th>Tím</th><th>Skóre</th></tr></thead><tbody>`;
-
-        sortedResults.forEach((result, index) => {
-            resultsTable += `<tr><td>${index + 1}.</td><td>${result.name}</td><td><strong>${result.score}</strong></td></tr>`;
-        });
-
-        resultsTable += `</tbody></table>`;
-        resultsDiv.innerHTML = resultsTable;
-    } else {
-        document.getElementById('results-content').innerHTML = "<p>Results not available.</p>";
+    function escapeHtml(value) {
+        return String(value === null || value === undefined ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    /** A standalone scoreboard, for a second screen or a quick check. */
+    function load() {
+        fetch('/api/results')
+            .then(response => {
+                if (response.status === 401) {
+                    window.location.replace('/login.html?next=%2Fresults.html');
+                    throw new Error('Neprihlásený');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const sorted = [...(data.results || [])].sort((a, b) => b.score - a.score);
+                document.getElementById('board').innerHTML = sorted.length === 0
+                    ? '<p class="empty">Zatiaľ žiadne odpovede.</p>'
+                    : `<div class="scoreboard">${sorted.map((entry, index) => `
+                        <div class="score-row ${index === 0 ? 'lead' : ''}">
+                            <span class="rank">${index + 1}.</span>
+                            <span class="who">${escapeHtml(entry.name)}</span>
+                            <span class="pts">${entry.score}</span>
+                        </div>`).join('')}</div>`;
+            })
+            .catch(() => {});
+    }
+
+    document.getElementById('refresh').onclick = load;
+    load();
+    setInterval(load, 15000);
 </script>
 </body>
 </html>
